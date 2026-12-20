@@ -15,6 +15,11 @@ darunter tragen den Inhalt.
 Auftragsstufen entstehen nicht aus einer einzelnen Datei, sondern aus der
 Kopie von `Auftraege/_vorlage/`.
 
+Für einen Übernahmevorschlag gelten die Pflege-Vorlagen des Wissens-Bundles
+(`_templates/pflege-auftrag.md`, `_templates/pflege-analyse.md`) und der
+Ablauf in [pflege/CONTEXT.md](../../pflege/CONTEXT.md). Sie werden nicht in
+diesen Ordner kopiert.
+
 Ein Mensch beantwortet eine offene Entscheidung, indem er im selben Dokument
 den Abschnitt „Antwort des Menschen“ ausfüllt und oben `status: entschieden`
 setzt. Beim Prüfhinweis heißt der Wert `status: erledigt`. Der nächste Lauf

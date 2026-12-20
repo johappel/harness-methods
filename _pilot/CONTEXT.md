@@ -5,11 +5,15 @@ Interpretable Context Methodology. Ordner tragen Reihenfolge und Zustand,
 Markdown-Dateien sind die Übergaben, ein Mensch entscheidet an den markierten
 Stellen. Ein Lauf folgt [AGENTS.md](AGENTS.md).
 
-**Testdaten statt Echtbetrieb.** Dieser Pilot ist Stufe 1: Der Agent erzeugt nur
-Dateien unter `_pilot/` und hat keine Werkzeuge für Versand, Upload, Netzwerk
-oder Zahlungen. Die Schreibgrenze ist eine Harness-Regel, keine geprüfte
-Rechteisolierung. Deshalb zunächst nur erfundene Testfälle einlegen – keine
-vertraulichen Ausschreibungen, Preise, Personendaten oder Rechteunterlagen.
+**Testdaten statt Echtbetrieb.** Dieser Pilot ist Stufe 1: Der Agent arbeitet
+unter `_pilot/` und hat keine Werkzeuge für Versand, Upload, Netzwerk oder
+Zahlungen. Einzige Ausnahme ist der optionale Übernahmevorschlag: Er legt einen
+Pflegefall unter `pflege/anfragen/` und dessen Analyse unter
+`pflege/01_analyse/output/` an, verändert aber keine Wissensnotizen, Claims,
+Quellen oder Beziehungen. Die Schreibgrenze ist eine Harness-Regel, keine
+geprüfte Rechteisolierung. Deshalb zunächst nur erfundene Testfälle einlegen –
+keine vertraulichen Ausschreibungen, Preise, Personendaten oder
+Rechteunterlagen.
 
 ## Landkarte
 
@@ -50,10 +54,29 @@ geführt wird die Übersicht über die Dateien oder auf Nachfrage im Harness.
    `status: erledigt` setzen. Sie blockieren die Arbeit nicht.
 6. Am Ende steht der Abschlussbericht unter `Abschluesse/<id>.md`, und
    `UEBERSICHT.md` zeigt den neuen Stand.
+7. Trägt das Ergebnis allgemein in den Wissensbestand, kann der Agent
+   „Übernahme vorschlagen“: Er legt nach den Pflege-Regeln einen Pflegefall an
+   und schreibt die 01-Analyse, die auf Freigabe wartet.
 
 Alle Rollen- und Zustandsangaben stehen im Frontmatter der jeweiligen Datei.
 Ein Fakt hat einen Ort; die Stufe schreibt ihre Ergebnisse in `output/`, der
 Abschlussbericht verlinkt sie, statt Inhalte zu kopieren.
+
+## Übernahme in den Wissensbestand
+
+Ein abgeschlossener Auftrag kann einen Übernahmevorschlag auslösen. Der Agent
+legt dann nach den [Pflege-Regeln](../pflege/CONTEXT.md) einen Pflegefall an
+und führt die [01-Analyse](../pflege/01_analyse/CONTEXT.md) bis zur
+Freigabegrenze: `pflege/anfragen/<id>.md` und
+`pflege/01_analyse/output/<id>.md` mit `status: wartet_auf_freigabe` und
+`## Freigabe` → `entscheidung: offen`. Der Vorschlag verlinkt die Pilotbelege,
+statt sie zu kopieren.
+
+Das ist der einzige Schreibweg aus dem Pilot in den Bestand hinein. Erst ein
+Mensch (oder ein getrennt benannter Prüf-Agent) erteilt die Freigabe; ein
+separater Lauf setzt ausschließlich das freigegebene Delta um. Der Pilot-Lauf
+selbst ändert keine Konzept-, Quellen- oder Claim-Notiz, keine Beziehung und
+kein `log.md`.
 
 ## Was dieser Pilot nicht kann
 
@@ -65,6 +88,8 @@ Abschlussbericht verlinkt sie, statt Inhalte zu kopieren.
   Redaktionssysteme oder Uploads bleiben außen vor.
 - Keine Garantie für inhaltliche Qualität: Prüfungen sind Modellprüfungen nach
   Vertrag. Recht, Budget und kreative Auswahl prüft und verantwortet ein Mensch.
+- Keine automatische Wissensübernahme: Ein Übernahmevorschlag wartet auf
+  Freigabe und wird erst in einem getrennten Pflege-Lauf angewendet.
 
 Zum Ausprobieren: [synthetischer Pitch-Testfall](beispiele/pitch-test.md) nach
 `Eingang/neu/` kopieren und einen Lauf auslösen.

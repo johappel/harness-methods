@@ -1,25 +1,26 @@
 # Pilot – Übersicht
 
-Erzeugt am 2026-12-20 14:27 Mitteleuropäische Zeit durch `python -I _pilot/_tools/uebersicht.py`. Nicht von Hand bearbeiten.
+Erzeugt am 2026-12-20 14:52 Mitteleuropäische Zeit durch `python -I _pilot/_tools/uebersicht.py`. Nicht von Hand bearbeiten.
 
 Leitfaden: [Pilot-Landkarte](CONTEXT.md)
 
 ## Eingang
-- neu: [Wie weit passt LLM-Wiki zu den Konzepten in harness-methods?](<Eingang/neu/20261220-llm-wiki-abgleich.md>)
+- neu: keine
 - unklar: keine
-- verarbeitet: 0
+- verarbeitet: 1
 
 ## Aufträge
-- keine Aufträge
+- [20261220-llm-wiki-abgleich – Wie weit passt LLM-Wiki zu den Konzepten in harness-methods?](<Auftraege/20261220-llm-wiki-abgleich/auftrag.md>) · Status abgeschlossen · Übernahmevorschlag wartet auf Freigabe
 
 ## Offene Entscheidungen
 - keine
 
 ## Prüfhinweise
-- keine
+- [Nutzenversprechen von LLM-Wiki sind nicht empirisch belegt](<Pruefhinweise/offen/20261220-llm-wiki-abgleich--01.md>) · Schwere mittel · Ort Auftraege/20261220-llm-wiki-abgleich/02_bearbeiten/output/llm-wiki-abgleich.md#5-offene-fragen-und-quellenlücken
+- [Begriffsumfang: nur Karpathys Idea File geprüft](<Pruefhinweise/offen/20261220-llm-wiki-abgleich--02.md>) · Schwere niedrig · Ort Auftraege/20261220-llm-wiki-abgleich/02_bearbeiten/output/llm-wiki-abgleich.md#1-was-ist-llm-wiki-belegt
 
 ## Abschlussberichte
-- keine
+- [Wie weit passt LLM-Wiki zu den Konzepten in harness-methods?](<Abschluesse/20261220-llm-wiki-abgleich.md>)
 
 ## Letzte Läufe
-- keine
+- [20261220-143952](<Laeufe/20261220-143952.md>)

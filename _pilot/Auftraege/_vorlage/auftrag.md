@@ -8,6 +8,7 @@ erstellt: "<JJJJ-MM-TT>"
 aktualisiert: "<JJJJ-MM-TT>"
 frist: ""
 auftragsart: "<z. B. pitch_vorbereitung>"
+uebernahme: ""
 ---
 
 # <ID> – <TITEL>
@@ -31,3 +32,6 @@ auftragsart: "<z. B. pitch_vorbereitung>"
 
 ## Prüfhinweise
 - noch keine
+
+## Übernahme in den Wissensbestand
+- nicht vorgeschlagen

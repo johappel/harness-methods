@@ -107,6 +107,8 @@ def main() -> int:
             parts = [f"Status {data.get('status', '?')}"]
             if data.get("frist"):
                 parts.append(f"Frist {data['frist']}")
+            if data.get("uebernahme"):
+                parts.append("Übernahmevorschlag wartet auf Freigabe")
             label = f"{task.name} – {data.get('titel', 'ohne Titel')}"
             lines.append(f"- {link(task / 'auftrag.md', label)} · " + " · ".join(parts))
     else:

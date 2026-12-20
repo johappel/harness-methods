@@ -28,5 +28,8 @@ abgeschlossen_am: "<JJJJ-MM-TT>"
 ## Offen und bewusst nicht getan
 - <Was fehlt, was wurde nicht recherchiert, welche Annahme steht noch?>
 
+## Übernahme in den Wissensbestand
+- <nicht vorgeschlagen | Pflegefall `<pfad>` angelegt; Analyse `<pfad>` liegt mit `wartet_auf_freigabe` vor>
+
 ## Nächster Schritt
 <Wer tut was?>

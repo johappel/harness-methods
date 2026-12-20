@@ -1,0 +1,2 @@
+pass
+Das verlangte Ergebnis liegt unter `output/llm-wiki-abgleich.md`: belegte Beschreibung, Abgleich mit allen fünf genannten Konzepten, getrennte Pilot-Einschätzung sowie offene Fragen und Quellenlücken. Außenaussagen sind mit Q1/Q2 und Abrufdatum belegt; Analyse und Vorschläge sind als Annahme gekennzeichnet, Ungeklärtes als offen. Zwei nicht blockierende Unsicherheiten wurden als Prüfhinweise --01 und --02 angelegt; es gibt keine blockierende Frage.
