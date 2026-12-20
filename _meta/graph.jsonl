@@ -1,0 +1,245 @@
+{"root": ".."}
+{"node": "AGENTS.md", "type": "", "title": "KI-gestützte Softwareentwicklung – Einstieg", "description": "", "tags": ""}
+{"node": "CLAUDE.md", "type": "", "title": "CLAUDE", "description": "", "tags": ""}
+{"node": "concepts/01_produktabsicht.md", "type": "concept", "title": "01 Produktabsicht – Nutzen vor Code", "description": "", "tags": ""}
+{"node": "concepts/02_spec-first.md", "type": "concept", "title": "02 Spec-first – Absicht prüfbar machen", "description": "", "tags": ""}
+{"node": "concepts/03_kontext-kuratierung.md", "type": "concept", "title": "03 Kontext-Kuratierung – Wenige starke Signale", "description": "", "tags": ""}
+{"node": "concepts/04_repo-als-gedaechtnis.md", "type": "concept", "title": "04 Repository als Gedächtnis – Wissen versionieren", "description": "", "tags": ""}
+{"node": "concepts/05_kleine-batches.md", "type": "concept", "title": "05 Kleine Batches – Geschwindigkeit reviewbar halten", "description": "", "tags": ""}
+{"node": "concepts/06_architektur-invarianten.md", "type": "concept", "title": "06 Architektur-Invarianten – Grenzen mechanisch prüfen", "description": "", "tags": ""}
+{"node": "concepts/07_autonomiestufen.md", "type": "concept", "title": "07 Autonomiestufen – Verantwortung nach Risiko staffeln", "description": "", "tags": ""}
+{"node": "concepts/08_ausfuehrbare-pruefungen.md", "type": "concept", "title": "08 Ausführbare Prüfungen – Fertig heißt bestanden", "description": "", "tags": ""}
+{"node": "concepts/09_deterministische-leitplanken.md", "type": "concept", "title": "09 Deterministische Leitplanken – Regeln, die nicht nur bitten", "description": "", "tags": ""}
+{"node": "concepts/10_sicherheit-als-pflichtpruefung.md", "type": "concept", "title": "10 Sicherheit als Pflichtprüfung – Generierten Code nicht vertrauen", "description": "", "tags": ""}
+{"node": "concepts/11_menschliche-verantwortung.md", "type": "concept", "title": "11 Menschliche Verantwortung – Prüfen, entscheiden, lernen", "description": "", "tags": ""}
+{"node": "concepts/12_pflege-durch-reparatur.md", "type": "concept", "title": "12 Pflege als Reparatur und Aufräumen – Nicht alles neu generieren", "description": "", "tags": ""}
+{"node": "concepts/13_wirkung-statt-output.md", "type": "concept", "title": "13 Wirkung statt Output – Das Gesamtsystem messen", "description": "", "tags": ""}
+{"node": "concepts/14_graph-orchestrierung.md", "type": "concept", "title": "14 Graph-Orchestrierung – Runtime-Option, nicht Voraussetzung für Zustand und Verzweigung", "description": "", "tags": ""}
+{"node": "concepts/15_agenten-schwaerme.md", "type": "concept", "title": "15 Agenten-Schwärme – Mehr Agenten nur für unabhängige Arbeit", "description": "", "tags": ""}
+{"node": "concepts/16_interpretable-context-methodology.md", "type": "concept", "title": "16 Interpretable Context Methodology (ICM) – Ordnerstruktur als Orchestrierung", "description": "", "tags": ""}
+{"node": "concepts/_index.md", "type": "", "title": "Konzepte", "description": "", "tags": ""}
+{"node": "concepts/CONTEXT.md", "type": "", "title": "concepts – Das Wissen", "description": "", "tags": ""}
+{"node": "CONTEXT.md", "type": "", "title": "Landkarte – KI-gestützte Softwareentwicklung", "description": "", "tags": ""}
+{"node": "GEMINI.md", "type": "", "title": "GEMINI", "description": "", "tags": ""}
+{"node": "log.md", "type": "", "title": "Pflege-Log", "description": "", "tags": ""}
+{"node": "README.md", "type": "", "title": "Einstieg", "description": "", "tags": ""}
+{"edge": ["AGENTS.md", "CONTEXT.md"]}
+{"edge": ["AGENTS.md", "concepts/01_produktabsicht.md"]}
+{"edge": ["AGENTS.md", "concepts/12_pflege-durch-reparatur.md"]}
+{"edge": ["AGENTS.md", "concepts/13_wirkung-statt-output.md"]}
+{"edge": ["AGENTS.md", "concepts/09_deterministische-leitplanken.md"]}
+{"edge": ["AGENTS.md", "concepts/_index.md"]}
+{"edge": ["AGENTS.md", "_meta/beziehungen.md"]}
+{"edge": ["AGENTS.md", "claims/_index.md"]}
+{"edge": ["AGENTS.md", "sources/CONTEXT.md"]}
+{"edge": ["AGENTS.md", "concepts/CONTEXT.md"]}
+{"edge": ["AGENTS.md", "pflege/CONTEXT.md"]}
+{"edge": ["AGENTS.md", "_meta/check.md"]}
+{"edge": ["AGENTS.md", "_meta/schema.md"]}
+{"edge": ["CLAUDE.md", "AGENTS.md"]}
+{"edge": ["concepts/01_produktabsicht.md", "sources/dora-ai-capabilities.md"]}
+{"edge": ["concepts/01_produktabsicht.md", "claims/ki-als-verstaerker.md"]}
+{"edge": ["concepts/01_produktabsicht.md", "concepts/02_spec-first.md"]}
+{"edge": ["concepts/01_produktabsicht.md", "concepts/13_wirkung-statt-output.md"]}
+{"edge": ["concepts/01_produktabsicht.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["concepts/02_spec-first.md", "sources/spec-kit.md"]}
+{"edge": ["concepts/02_spec-first.md", "claims/spec-first-reifegrad.md"]}
+{"edge": ["concepts/02_spec-first.md", "sources/dora-ai-capabilities.md"]}
+{"edge": ["concepts/02_spec-first.md", "sources/claude-code.md"]}
+{"edge": ["concepts/02_spec-first.md", "concepts/01_produktabsicht.md"]}
+{"edge": ["concepts/02_spec-first.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/02_spec-first.md", "concepts/04_repo-als-gedaechtnis.md"]}
+{"edge": ["concepts/02_spec-first.md", "concepts/05_kleine-batches.md"]}
+{"edge": ["concepts/03_kontext-kuratierung.md", "claims/kontext-ist-endlich.md"]}
+{"edge": ["concepts/03_kontext-kuratierung.md", "sources/anthropic-context.md"]}
+{"edge": ["concepts/03_kontext-kuratierung.md", "sources/claude-code.md"]}
+{"edge": ["concepts/03_kontext-kuratierung.md", "sources/openai-harness.md"]}
+{"edge": ["concepts/03_kontext-kuratierung.md", "concepts/04_repo-als-gedaechtnis.md"]}
+{"edge": ["concepts/03_kontext-kuratierung.md", "concepts/02_spec-first.md"]}
+{"edge": ["concepts/03_kontext-kuratierung.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/03_kontext-kuratierung.md", "concepts/15_agenten-schwaerme.md"]}
+{"edge": ["concepts/04_repo-als-gedaechtnis.md", "sources/openai-harness.md"]}
+{"edge": ["concepts/04_repo-als-gedaechtnis.md", "claims/harness-einzelfall.md"]}
+{"edge": ["concepts/04_repo-als-gedaechtnis.md", "sources/claude-code.md"]}
+{"edge": ["concepts/04_repo-als-gedaechtnis.md", "sources/spec-kit.md"]}
+{"edge": ["concepts/04_repo-als-gedaechtnis.md", "concepts/03_kontext-kuratierung.md"]}
+{"edge": ["concepts/04_repo-als-gedaechtnis.md", "concepts/02_spec-first.md"]}
+{"edge": ["concepts/04_repo-als-gedaechtnis.md", "concepts/06_architektur-invarianten.md"]}
+{"edge": ["concepts/04_repo-als-gedaechtnis.md", "concepts/12_pflege-durch-reparatur.md"]}
+{"edge": ["concepts/05_kleine-batches.md", "claims/kleine-batches.md"]}
+{"edge": ["concepts/05_kleine-batches.md", "claims/durchsatz-und-instabilitaet.md"]}
+{"edge": ["concepts/05_kleine-batches.md", "sources/dora-ai-capabilities.md"]}
+{"edge": ["concepts/05_kleine-batches.md", "sources/dora-2025.md"]}
+{"edge": ["concepts/05_kleine-batches.md", "sources/claude-code.md"]}
+{"edge": ["concepts/05_kleine-batches.md", "concepts/06_architektur-invarianten.md"]}
+{"edge": ["concepts/05_kleine-batches.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/05_kleine-batches.md", "concepts/12_pflege-durch-reparatur.md"]}
+{"edge": ["concepts/05_kleine-batches.md", "concepts/13_wirkung-statt-output.md"]}
+{"edge": ["concepts/06_architektur-invarianten.md", "sources/openai-harness.md"]}
+{"edge": ["concepts/06_architektur-invarianten.md", "claims/harness-einzelfall.md"]}
+{"edge": ["concepts/06_architektur-invarianten.md", "sources/claude-code.md"]}
+{"edge": ["concepts/06_architektur-invarianten.md", "concepts/04_repo-als-gedaechtnis.md"]}
+{"edge": ["concepts/06_architektur-invarianten.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/06_architektur-invarianten.md", "concepts/09_deterministische-leitplanken.md"]}
+{"edge": ["concepts/06_architektur-invarianten.md", "concepts/12_pflege-durch-reparatur.md"]}
+{"edge": ["concepts/07_autonomiestufen.md", "sources/stackoverflow-2025.md"]}
+{"edge": ["concepts/07_autonomiestufen.md", "claims/nutzung-und-vertrauen.md"]}
+{"edge": ["concepts/07_autonomiestufen.md", "sources/claude-code.md"]}
+{"edge": ["concepts/07_autonomiestufen.md", "sources/openai-harness.md"]}
+{"edge": ["concepts/07_autonomiestufen.md", "sources/dora-ai-capabilities.md"]}
+{"edge": ["concepts/07_autonomiestufen.md", "concepts/09_deterministische-leitplanken.md"]}
+{"edge": ["concepts/07_autonomiestufen.md", "concepts/10_sicherheit-als-pflichtpruefung.md"]}
+{"edge": ["concepts/07_autonomiestufen.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["concepts/07_autonomiestufen.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "sources/claude-code.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/durchsatz-und-instabilitaet.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "sources/openai-harness.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "sources/dora-2025.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "concepts/02_spec-first.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "concepts/06_architektur-invarianten.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "concepts/09_deterministische-leitplanken.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "concepts/10_sicherheit-als-pflichtpruefung.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["concepts/09_deterministische-leitplanken.md", "sources/claude-code.md"]}
+{"edge": ["concepts/09_deterministische-leitplanken.md", "sources/dora-ai-capabilities.md"]}
+{"edge": ["concepts/09_deterministische-leitplanken.md", "sources/openai-harness.md"]}
+{"edge": ["concepts/09_deterministische-leitplanken.md", "concepts/07_autonomiestufen.md"]}
+{"edge": ["concepts/09_deterministische-leitplanken.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/09_deterministische-leitplanken.md", "concepts/10_sicherheit-als-pflichtpruefung.md"]}
+{"edge": ["concepts/09_deterministische-leitplanken.md", "concepts/06_architektur-invarianten.md"]}
+{"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "claims/sicherheit-generierter-code.md"]}
+{"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "sources/veracode-2025.md"]}
+{"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "sources/claude-code.md"]}
+{"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "sources/dora-ai-capabilities.md"]}
+{"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "concepts/09_deterministische-leitplanken.md"]}
+{"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "concepts/07_autonomiestufen.md"]}
+{"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["concepts/11_menschliche-verantwortung.md", "claims/durchsatz-und-instabilitaet.md"]}
+{"edge": ["concepts/11_menschliche-verantwortung.md", "claims/nutzung-und-vertrauen.md"]}
+{"edge": ["concepts/11_menschliche-verantwortung.md", "sources/dora-2025.md"]}
+{"edge": ["concepts/11_menschliche-verantwortung.md", "sources/stackoverflow-2025.md"]}
+{"edge": ["concepts/11_menschliche-verantwortung.md", "sources/claude-code.md"]}
+{"edge": ["concepts/11_menschliche-verantwortung.md", "sources/openai-harness.md"]}
+{"edge": ["concepts/11_menschliche-verantwortung.md", "concepts/01_produktabsicht.md"]}
+{"edge": ["concepts/11_menschliche-verantwortung.md", "concepts/05_kleine-batches.md"]}
+{"edge": ["concepts/11_menschliche-verantwortung.md", "concepts/07_autonomiestufen.md"]}
+{"edge": ["concepts/11_menschliche-verantwortung.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/11_menschliche-verantwortung.md", "concepts/10_sicherheit-als-pflichtpruefung.md"]}
+{"edge": ["concepts/11_menschliche-verantwortung.md", "concepts/13_wirkung-statt-output.md"]}
+{"edge": ["concepts/12_pflege-durch-reparatur.md", "claims/agentische-wartung.md"]}
+{"edge": ["concepts/12_pflege-durch-reparatur.md", "sources/openai-harness.md"]}
+{"edge": ["concepts/12_pflege-durch-reparatur.md", "claims/harness-einzelfall.md"]}
+{"edge": ["concepts/12_pflege-durch-reparatur.md", "sources/arxiv-issue-resolution.md"]}
+{"edge": ["concepts/12_pflege-durch-reparatur.md", "sources/claude-code.md"]}
+{"edge": ["concepts/12_pflege-durch-reparatur.md", "sources/spec-kit.md"]}
+{"edge": ["concepts/12_pflege-durch-reparatur.md", "concepts/04_repo-als-gedaechtnis.md"]}
+{"edge": ["concepts/12_pflege-durch-reparatur.md", "concepts/05_kleine-batches.md"]}
+{"edge": ["concepts/12_pflege-durch-reparatur.md", "concepts/06_architektur-invarianten.md"]}
+{"edge": ["concepts/12_pflege-durch-reparatur.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/12_pflege-durch-reparatur.md", "concepts/13_wirkung-statt-output.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "claims/ki-als-verstaerker.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "claims/durchsatz-und-instabilitaet.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "claims/nutzung-und-vertrauen.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "claims/harness-einzelfall.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "sources/dora-2025.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "sources/dora-ai-capabilities.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "sources/stackoverflow-2025.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "sources/openai-harness.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "concepts/01_produktabsicht.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "concepts/05_kleine-batches.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "concepts/12_pflege-durch-reparatur.md"]}
+{"edge": ["concepts/14_graph-orchestrierung.md", "claims/langgraph-rolle.md"]}
+{"edge": ["concepts/14_graph-orchestrierung.md", "sources/langgraph-docs.md"]}
+{"edge": ["concepts/14_graph-orchestrierung.md", "concepts/16_interpretable-context-methodology.md"]}
+{"edge": ["concepts/14_graph-orchestrierung.md", "_meta/beziehungen.md"]}
+{"edge": ["concepts/14_graph-orchestrierung.md", "concepts/04_repo-als-gedaechtnis.md"]}
+{"edge": ["concepts/14_graph-orchestrierung.md", "concepts/05_kleine-batches.md"]}
+{"edge": ["concepts/14_graph-orchestrierung.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/14_graph-orchestrierung.md", "concepts/09_deterministische-leitplanken.md"]}
+{"edge": ["concepts/14_graph-orchestrierung.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["concepts/14_graph-orchestrierung.md", "concepts/15_agenten-schwaerme.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "claims/orchestrator-worker.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "sources/anthropic-multiagent.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "claims/schwarm-kosten.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "claims/schwarm-grenzen.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "concepts/03_kontext-kuratierung.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "concepts/14_graph-orchestrierung.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "claims/delegationsauftrag.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "claims/schwarm-aufwand.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "claims/artefakt-uebergabe.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "concepts/04_repo-als-gedaechtnis.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "concepts/09_deterministische-leitplanken.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "concepts/10_sicherheit-als-pflichtpruefung.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "claims/schwarm-synchronitaet.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "claims/schwarm-eval.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "_meta/beziehungen.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "claims/icm-methode.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "sources/icm-paper.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "claims/icm-stufenvertrag.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "AGENTS.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "CONTEXT.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/03_kontext-kuratierung.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/09_deterministische-leitplanken.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/04_repo-als-gedaechtnis.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "claims/icm-grenzen.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/14_graph-orchestrierung.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "claims/icm-evidenz.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/10_sicherheit-als-pflichtpruefung.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "_meta/beziehungen.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/05_kleine-batches.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/15_agenten-schwaerme.md"]}
+{"edge": ["concepts/_index.md", "concepts/01_produktabsicht.md"]}
+{"edge": ["concepts/_index.md", "concepts/02_spec-first.md"]}
+{"edge": ["concepts/_index.md", "concepts/03_kontext-kuratierung.md"]}
+{"edge": ["concepts/_index.md", "concepts/04_repo-als-gedaechtnis.md"]}
+{"edge": ["concepts/_index.md", "concepts/05_kleine-batches.md"]}
+{"edge": ["concepts/_index.md", "concepts/06_architektur-invarianten.md"]}
+{"edge": ["concepts/_index.md", "concepts/07_autonomiestufen.md"]}
+{"edge": ["concepts/_index.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/_index.md", "concepts/09_deterministische-leitplanken.md"]}
+{"edge": ["concepts/_index.md", "concepts/10_sicherheit-als-pflichtpruefung.md"]}
+{"edge": ["concepts/_index.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["concepts/_index.md", "concepts/12_pflege-durch-reparatur.md"]}
+{"edge": ["concepts/_index.md", "concepts/13_wirkung-statt-output.md"]}
+{"edge": ["concepts/_index.md", "concepts/14_graph-orchestrierung.md"]}
+{"edge": ["concepts/_index.md", "concepts/15_agenten-schwaerme.md"]}
+{"edge": ["concepts/_index.md", "concepts/16_interpretable-context-methodology.md"]}
+{"edge": ["concepts/CONTEXT.md", "concepts/_index.md"]}
+{"edge": ["concepts/CONTEXT.md", "CONTEXT.md"]}
+{"edge": ["concepts/CONTEXT.md", "_meta/beziehungen.md"]}
+{"edge": ["CONTEXT.md", "sources/CONTEXT.md"]}
+{"edge": ["CONTEXT.md", "claims/CONTEXT.md"]}
+{"edge": ["CONTEXT.md", "concepts/CONTEXT.md"]}
+{"edge": ["CONTEXT.md", "concepts/_index.md"]}
+{"edge": ["CONTEXT.md", "_meta/beziehungen.md"]}
+{"edge": ["CONTEXT.md", "_meta/schema.md"]}
+{"edge": ["CONTEXT.md", "pflege/CONTEXT.md"]}
+{"edge": ["CONTEXT.md", "log.md"]}
+{"edge": ["CONTEXT.md", "concepts/01_produktabsicht.md"]}
+{"edge": ["CONTEXT.md", "concepts/02_spec-first.md"]}
+{"edge": ["CONTEXT.md", "concepts/03_kontext-kuratierung.md"]}
+{"edge": ["CONTEXT.md", "concepts/04_repo-als-gedaechtnis.md"]}
+{"edge": ["CONTEXT.md", "concepts/05_kleine-batches.md"]}
+{"edge": ["CONTEXT.md", "concepts/06_architektur-invarianten.md"]}
+{"edge": ["CONTEXT.md", "concepts/07_autonomiestufen.md"]}
+{"edge": ["CONTEXT.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["CONTEXT.md", "concepts/10_sicherheit-als-pflichtpruefung.md"]}
+{"edge": ["CONTEXT.md", "concepts/09_deterministische-leitplanken.md"]}
+{"edge": ["CONTEXT.md", "concepts/15_agenten-schwaerme.md"]}
+{"edge": ["CONTEXT.md", "concepts/12_pflege-durch-reparatur.md"]}
+{"edge": ["CONTEXT.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["CONTEXT.md", "concepts/13_wirkung-statt-output.md"]}
+{"edge": ["CONTEXT.md", "concepts/16_interpretable-context-methodology.md"]}
+{"edge": ["CONTEXT.md", "pflege/01_analyse/CONTEXT.md"]}
+{"edge": ["CONTEXT.md", "pflege/02_anwenden/CONTEXT.md"]}
+{"edge": ["GEMINI.md", "AGENTS.md"]}
+{"edge": ["log.md", "pflege/02_anwenden/CONTEXT.md"]}
+{"edge": ["log.md", "_meta/check.md"]}
+{"edge": ["README.md", "AGENTS.md"]}
+{"edge": ["README.md", "CONTEXT.md"]}

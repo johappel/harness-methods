@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inhaltliche Beziehungen – KI-gestützte Softwareentwicklung</title>
+  <style>
+    :root {
+      --bg: #f5f3ee; --paper: #ffffff; --ink: #18212f; --muted: #596879;
+      --line: #d9dee7; --shadow: 0 12px 34px rgba(24,33,47,.075);
+      --blue: #2563eb; --teal: #0d9488; --green: #65a30d; --orange: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); background: linear-gradient(180deg, #f8f6f1 0%, #eef2f5 100%);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.5;
+    }
+    .page { max-width: 1560px; margin: 0 auto; padding: 28px 24px 32px; }
+    header { margin-bottom: 18px; }
+    .kicker { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: #8a5a18; font-weight: 700; margin-bottom: 7px; }
+    h1 { font-size: clamp(30px, 4vw, 43px); margin: 0 0 8px; letter-spacing: -.03em; line-height: 1.08; }
+    .lead { color: #52606f; max-width: 950px; margin: 0; font-size: 15px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 18px; align-items: start; }
+    .canvas-card, .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+    .canvas-card { padding: 14px 14px 10px; min-width: 0; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; padding: 3px 5px 11px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn {
+      display: inline-flex; align-items: center; gap: 7px; border: 1px solid #cbd5e1; background: #fff;
+      color: #334155; border-radius: 999px; padding: 6px 11px; font: 600 12.5px/1.2 "Segoe UI", system-ui, sans-serif;
+      cursor: pointer; transition: background .12s, opacity .12s, border-color .12s;
+    }
+    .filter-btn:hover { border-color: #64748b; }
+    .filter-btn[aria-pressed="true"] { background: #f1f5f9; border-color: #94a3b8; color: #0f172a; }
+    .filter-btn[aria-pressed="false"] { opacity: .42; text-decoration: line-through; background: #fff; }
+    .filter-btn .swatch { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid var(--c); }
+    .filter-btn .swatch-bedacht_in { border-top-style: dotted; }
+    .filter-btn .swatch-verstaerkt, .filter-btn .swatch-spannt { border-top-style: dashed; }
+    .filter-count { color: #64748b; font-weight: 600; font-size: 11.5px; background: #f1f5f9; border-radius: 999px; padding: 1px 6px; }
+    .filter-btn[aria-pressed="false"] .filter-count { background: transparent; }
+    .reset-btn {
+      border: 0; background: transparent; color: #64748b; cursor: pointer; font: 600 12.5px "Segoe UI", system-ui, sans-serif;
+      padding: 6px 4px; text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 3px;
+    }
+    .reset-btn:hover { color: #0f172a; }
+    .graph-wrap { border-radius: 14px; overflow: hidden; background: #fbfcfe; border: 1px solid #e8edf4; }
+    .graph-wrap svg { display: block; width: 100%; height: auto; }
+    .hint { color: #66768a; font-size: 12.5px; margin: 10px 5px 2px; }
+    .panel { padding: 22px 22px 24px; min-height: 674px; position: sticky; top: 18px; }
+    .eyebrow { font-size: 11px; letter-spacing: .13em; text-transform: uppercase; color: #7b8797; font-weight: 700; margin-bottom: 6px; }
+    .panel h2 { font-size: 23px; margin: 0 0 8px; letter-spacing: -.025em; line-height: 1.18; }
+    .panel h3 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .11em; color: #6b7a8c; margin: 24px 0 8px; }
+    .panel p { margin: 0 0 10px; }
+    .panel .muted { color: #607085; font-size: 13px; }
+    .open-link { display: inline-block; font-size: 13px; font-weight: 700; color: #8a4b08; text-decoration: none; margin: 4px 0 2px; }
+    .open-link:hover { text-decoration: underline; }
+    .clear-focus { display: block; border: 0; padding: 0; background: transparent; color: #64748b; font: 500 12.5px "Segoe UI", system-ui, sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; margin: 6px 0 0; }
+    .clear-focus:hover { color: #0f172a; }
+    .rel-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+    .rel-item { border-left: 3px solid var(--c); background: #f8fafc; border-radius: 0 11px 11px 0; padding: 10px 11px 10px 12px; }
+    .rel-item.rel-baut_auf { --c: #2563eb; }
+    .rel-item.rel-bedacht_in { --c: #0d9488; }
+    .rel-item.rel-verstaerkt { --c: #65a30d; }
+    .rel-item.rel-spannt { --c: #d97706; }
+    .rel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 5px; }
+    .type-pill { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+    .pill-baut_auf { color: #1d4ed8; background: #eaf2ff; }
+    .pill-bedacht_in { color: #0f766e; background: #e3f7f3; }
+    .pill-verstaerkt { color: #4d7c0f; background: #eef8dc; }
+    .pill-spannt { color: #b45309; background: #fff2dc; }
+    .rel-target { border: 0; padding: 0; background: transparent; color: #1e293b; font: 700 13.5px/1.3 "Segoe UI", system-ui, sans-serif; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 3px; }
+    .rel-target:hover { color: #0f172a; text-decoration-color: #0f172a; }
+    .why { color: #526273; font-size: 12.8px; line-height: 1.48; margin: 0; }
+    .empty-state .lead { color: #526273; font-size: 14px; max-width: none; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0 6px; }
+    .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px 10px; }
+    .stat strong { display: block; font-size: 23px; line-height: 1.1; letter-spacing: -.03em; }
+    .stat span { display: block; color: #69788a; font-size: 11px; line-height: 1.25; margin-top: 4px; }
+    .tips { margin: 10px 0 0; padding-left: 18px; color: #526273; font-size: 13px; }
+    .tips li { margin-bottom: 6px; }
+    .endpoint { font-size: 15px; margin: 0 0 5px; }
+    .edge-statement { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 9px 0 12px; }
+    .edge-symbol { font-size: 17px; font-weight: 700; color: #64748b; }
+    .legend-foot { color: #7b8797; font-size: 12px; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e8edf4; }
+    .legend-foot code { font: 12px Consolas, monospace; color: #526273; }
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+      .panel { position: static; min-height: 0; }
+      .empty-state .stats { max-width: 520px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="kicker">ICM-Wissensbundle · Beziehungsregister</div>
+      <h1>Konzepte hängen zusammen – aber nicht alle gleich.</h1>
+      <p class="lead">16 Konzepte, 48 typisierte Beziehungen: Manche Konzepte bauen auf anderen auf, manche sind Querschnittsanliegen, die in vielen anderen bedacht werden müssen. Wieder andere verstärken sich gegenseitig oder stehen in Spannung. Die Pfeile zeigen die Richtung der Aussage; ein Klick auf Knoten oder Kante erklärt sie.</p>
+    </header>
+    <div class="layout">
+      <main class="canvas-card">
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Beziehungstypen filtern">
+            <button class="filter-btn" type="button" data-type="all" aria-pressed="true" style="--c:#64748b"><span>Alle</span><span class="filter-count">48</span></button>
+<button class="filter-btn" type="button" data-type="baut_auf" aria-pressed="true" style="--c:#2563eb"><span class="swatch swatch-baut_auf"></span><span>baut auf</span><span class="filter-count">19</span></button>
+<button class="filter-btn" type="button" data-type="bedacht_in" aria-pressed="true" style="--c:#0d9488"><span class="swatch swatch-bedacht_in"></span><span>bedacht in</span><span class="filter-count">19</span></button>
+<button class="filter-btn" type="button" data-type="verstaerkt" aria-pressed="true" style="--c:#65a30d"><span class="swatch swatch-verstaerkt"></span><span>verstärkt</span><span class="filter-count">6</span></button>
+<button class="filter-btn" type="button" data-type="spannt" aria-pressed="true" style="--c:#d97706"><span class="swatch swatch-spannt"></span><span>Spannung</span><span class="filter-count">4</span></button>
+          </div>
+          <button class="reset-btn" id="reset" type="button">Alles zurücksetzen</button>
+        </div>
+        <div class="graph-wrap">
+          <svg id="graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 946" role="img" aria-labelledby="graph-title graph-desc">
+<title id="graph-title">Inhaltliche Beziehungen zwischen 16 Konzepten</title>
+<desc id="graph-desc">16 Konzeptknoten in vier Clustern, verbunden durch 48 typisierte Beziehungen.</desc>
+<style>
+    #graph { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    .cluster-bg { stroke-width: 1.3; }
+    .cluster-label { font-size: 16px; font-weight: 700; letter-spacing: .02em; pointer-events: none; }
+    .svg-caption { font-size: 13px; font-weight: 600; fill: #364152; letter-spacing: .01em; }
+    .svg-legend { font-size: 12px; fill: #536273; }
+    .node { cursor: pointer; outline: none; transition: opacity .12s ease; }
+    .node-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.4; transition: stroke .12s ease, stroke-width .12s ease; }
+    .node:hover .node-card, .node:focus .node-card { stroke: #0f172a; stroke-width: 2; }
+    .node.is-selected .node-card { stroke: #0f172a; stroke-width: 2.5; }
+    .node.is-dim { opacity: .28; }
+    .node-nr { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+    .node-label { font-size: 13.2px; font-weight: 600; fill: #1e293b; }
+    .edge { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .34; transition: opacity .12s ease, stroke-width .12s ease; }
+    .edge.type-baut_auf { stroke: #2563eb; }
+    .edge.type-bedacht_in { stroke: #0d9488; stroke-dasharray: 2 7; }
+    .edge.type-verstaerkt { stroke: #65a30d; stroke-dasharray: 10 5; }
+    .edge.type-spannt { stroke: #d97706; stroke-dasharray: 5 6; }
+    .edge-hit { fill: none; stroke: transparent; stroke-width: 15; pointer-events: stroke; cursor: pointer; }
+    .edge-group:hover .edge { opacity: .95; stroke-width: 2.8; }
+    #graph.has-focus .edge { opacity: .07; }
+    #graph.has-focus .edge.is-active { opacity: 1; stroke-width: 3.2; }
+    #graph.has-focus .node:not(.is-selected):not(.is-neighbor) { opacity: .28; }
+    </style>
+<defs>
+<filter id="card-shadow" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.3" flood-color="#0f172a" flood-opacity="0.10"/></filter>
+<marker id="arrow-baut_auf" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker>
+<marker id="arrow-bedacht_in" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488"/></marker>
+<marker id="arrow-verstaerkt" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#65a30d"/></marker>
+</defs>
+<text class="svg-caption" x="24" y="49">16 Konzepte · 48 typisierte Beziehungen</text>
+<line x1="752" y1="44" x2="778" y2="44" stroke="#2563eb" stroke-width="2.2"/>
+<text class="svg-legend" x="785" y="48">baut auf</text>
+<line x1="866" y1="44" x2="892" y2="44" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="2 7"/>
+<text class="svg-legend" x="899" y="48">bedacht in</text>
+<line x1="993" y1="44" x2="1019" y2="44" stroke="#65a30d" stroke-width="2.2" stroke-dasharray="10 5"/>
+<text class="svg-legend" x="1026" y="48">verstärkt</text>
+<line x1="1113" y1="44" x2="1139" y2="44" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5 6"/>
+<text class="svg-legend" x="1146" y="48">Spannung</text>
+<rect class="cluster-bg" data-cluster="richtung" x="24" y="96" width="440" height="368" rx="22" fill="#eef4ff" stroke="#c7d8f7"/>
+<text class="cluster-label" x="44" y="127" fill="#2563eb">Richtung</text>
+<rect class="cluster-bg" data-cluster="arbeitsweise" x="484" y="96" width="836" height="368" rx="22" fill="#eff8f2" stroke="#c5e3cf"/>
+<text class="cluster-label" x="504" y="127" fill="#16803c">Arbeitsweise</text>
+<rect class="cluster-bg" data-cluster="qualitaet" x="24" y="478" width="756" height="436" rx="22" fill="#fff6ec" stroke="#f0d7ba"/>
+<text class="cluster-label" x="44" y="509" fill="#c2610c">Qualität</text>
+<rect class="cluster-bg" data-cluster="pflege" x="800" y="478" width="520" height="436" rx="22" fill="#f6f1ff" stroke="#d8c9f3"/>
+<text class="cluster-label" x="820" y="509" fill="#7c3aed">Pflege</text>
+<g class="edges">
+<g class="edge-group" data-edge="0" data-from="spec-first" data-to="produktabsicht" data-type="baut_auf"><path class="edge type-baut_auf" d="M 250.0,220.0 Q 240.0,237.0 230.0,220.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 250.0,220.0 Q 240.0,237.0 230.0,220.0"/><title>Spec-first baut auf Produktabsicht – Die Spezifikation macht die Produktabsicht prüfbar; ohne geklärten Nutzen bleibt sie eine Formalie.</title></g>
+<g class="edge-group" data-edge="1" data-from="kontext-kuratierung" data-to="spec-first" data-type="baut_auf"><path class="edge type-baut_auf" d="M 262.7,347.0 Q 308.2,309.1 327.3,253.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 262.7,347.0 Q 308.2,309.1 327.3,253.0"/><title>Kontext- Kuratierung baut auf Spec-first – Ziel, Abnahmekriterien und Nicht-Ziele bestimmen, welcher Kontext überhaupt relevant ist.</title></g>
+<g class="edge-group" data-edge="2" data-from="kontext-kuratierung" data-to="repo-als-gedaechtnis" data-type="baut_auf"><path class="edge type-baut_auf" d="M 312.2,347.0 Q 400.9,269.1 517.8,253.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 312.2,347.0 Q 400.9,269.1 517.8,253.0"/><title>Kontext- Kuratierung baut auf Repository- Gedächtnis – Gerade rechtzeitig abrufbarer Kontext braucht ein versioniertes, navigierbares Repository-Gedächtnis.</title></g>
+<g class="edge-group" data-edge="3" data-from="spec-first" data-to="repo-als-gedaechtnis" data-type="baut_auf"><path class="edge type-baut_auf" d="M 450.0,220.0 Q 470.0,204.0 490.0,220.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 450.0,220.0 Q 470.0,204.0 490.0,220.0"/><title>Spec-first baut auf Repository- Gedächtnis – Eine lebende Spezifikation braucht einen versionierten Ort, an dem Entscheidungen und Änderungen nachvollziehbar bleiben.</title></g>
+<g class="edge-group" data-edge="4" data-from="ausfuehrbare-pruefungen" data-to="spec-first" data-type="baut_auf"><path class="edge type-baut_auf" d="M 359.1,567.0 Q 371.0,409.6 350.9,253.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 359.1,567.0 Q 371.0,409.6 350.9,253.0"/><title>Ausführbare Prüfungen baut auf Spec-first – Abnahmekriterien und Beispiele aus der Spezifikation liefern die erwarteten Prüfsignale.</title></g>
+<g class="edge-group" data-edge="5" data-from="kleine-batches" data-to="architektur-invarianten" data-type="baut_auf"><path class="edge type-baut_auf" d="M 905.0,220.0 Q 912.5,204.0 920.0,220.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 905.0,220.0 Q 912.5,204.0 920.0,220.0"/><title>Kleine Batches baut auf Architektur- Invarianten – Kleine Scheiben lassen sich nur sicher schneiden, wenn Schnittstellen und Abhängigkeitsgrenzen die Änderung lokal halten.</title></g>
+<g class="edge-group" data-edge="6" data-from="kleine-batches" data-to="ausfuehrbare-pruefungen" data-type="baut_auf"><path class="edge type-baut_auf" d="M 766.4,253.0 Q 592.9,422.2 398.6,567.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 766.4,253.0 Q 592.9,422.2 398.6,567.0"/><title>Kleine Batches baut auf Ausführbare Prüfungen – Schnelle Rückmeldung macht kleine Änderungen prüfbar und verhindert, dass Prüflast die Batches wieder vergrößert.</title></g>
+<g class="edge-group" data-edge="7" data-from="ausfuehrbare-pruefungen" data-to="deterministische-leitplanken" data-type="baut_auf"><path class="edge type-baut_auf" d="M 460.0,600.0 Q 495.0,616.0 530.0,600.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 460.0,600.0 Q 495.0,616.0 530.0,600.0"/><title>Ausführbare Prüfungen baut auf Deterministische Leitplanken – Verlässliche Gates brauchen Werkzeuge, die Prüfungen unabhängig von der Stimmung des Agenten erzwingen.</title></g>
+<g class="edge-group" data-edge="8" data-from="autonomiestufen" data-to="deterministische-leitplanken" data-type="baut_auf"><path class="edge type-baut_auf" d="M 1123.0,413.0 Q 926.0,505.9 717.0,567.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 1123.0,413.0 Q 926.0,505.9 717.0,567.0"/><title>Autonomiestufen baut auf Deterministische Leitplanken – Mehr Autonomie setzt mechanisch begrenzte Rechte, Sandbox und Eskalationsregeln voraus.</title></g>
+<g class="edge-group" data-edge="9" data-from="autonomiestufen" data-to="ausfuehrbare-pruefungen" data-type="baut_auf"><path class="edge type-baut_auf" d="M 1110.0,405.9 Q 789.0,505.5 460.0,574.1" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 1110.0,405.9 Q 789.0,505.5 460.0,574.1"/><title>Autonomiestufen baut auf Ausführbare Prüfungen – Ein Agent kann nur dort unbeaufsichtigt arbeiten, wo ein belastbares Bestehen/Fehlschlagen-Signal existiert.</title></g>
+<g class="edge-group" data-edge="10" data-from="pflege-durch-reparatur" data-to="ausfuehrbare-pruefungen" data-type="baut_auf"><path class="edge type-baut_auf" d="M 820.0,620.5 Q 639.3,628.5 460.0,604.5" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 820.0,620.5 Q 639.3,628.5 460.0,604.5"/><title>Pflege &amp; Aufräumen baut auf Ausführbare Prüfungen – Gezielte Reparatur braucht Reproduktion und Regressionstests, die das gewünschte Verhalten festhalten.</title></g>
+<g class="edge-group" data-edge="11" data-from="pflege-durch-reparatur" data-to="architektur-invarianten" data-type="baut_auf"><path class="edge type-baut_auf" d="M 928.1,592.0 Q 954.5,418.7 1011.9,253.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 928.1,592.0 Q 954.5,418.7 1011.9,253.0"/><title>Pflege &amp; Aufräumen baut auf Architektur- Invarianten – Grenzen und Invarianten zeigen, was eine lokale Änderung erhalten muss und wo eine Ersetzung tragfähig ist.</title></g>
+<g class="edge-group" data-edge="12" data-from="pflege-durch-reparatur" data-to="repo-als-gedaechtnis" data-type="baut_auf"><path class="edge type-baut_auf" d="M 893.1,592.0 Q 767.4,412.4 616.9,253.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 893.1,592.0 Q 767.4,412.4 616.9,253.0"/><title>Pflege &amp; Aufräumen baut auf Repository- Gedächtnis – Entscheidungen, bekannte Schulden und frühere Pläne sind der Kontext, aus dem Pflege ihre Nebenwirkungen abschätzt.</title></g>
+<g class="edge-group" data-edge="13" data-from="wirkung-statt-output" data-to="produktabsicht" data-type="baut_auf"><path class="edge type-baut_auf" d="M 1082.5,767.0 Q 627.0,523.9 187.5,253.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 1082.5,767.0 Q 627.0,523.9 187.5,253.0"/><title>Wirkung statt Output baut auf Produktabsicht – Wirkungsmessung braucht eine vorher definierte Nutzer- oder Produktabsicht als Maßstab.</title></g>
+<g class="edge-group" data-edge="14" data-from="produktabsicht" data-to="spec-first" data-type="verstaerkt"><path class="edge type-verstaerkt" d="M 230.0,220.0 Q 240.0,237.0 250.0,220.0" marker-end="url(#arrow-verstaerkt)"/><path class="edge-hit" d="M 230.0,220.0 Q 240.0,237.0 250.0,220.0"/><title>Produktabsicht verstärkt Spec-first – Eine geschärfte Produktabsicht verbessert die Qualität der Spezifikation, weil Prioritäten, Nicht-Ziele und Erfolgssignale klarer werden.</title></g>
+<g class="edge-group" data-edge="15" data-from="sicherheit-als-pflichtpruefung" data-to="spec-first" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 149.1,567.0 Q 253.8,418.0 330.9,253.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 149.1,567.0 Q 253.8,418.0 330.9,253.0"/><title>Sicherheit als Pflichtprüfung wird bedacht in Spec-first – Sicherheitsanforderungen, Datenklassen und Missbrauchsszenarien gehören in die Spezifikation, nicht ans Ende.</title></g>
+<g class="edge-group" data-edge="16" data-from="sicherheit-als-pflichtpruefung" data-to="architektur-invarianten" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 207.3,567.0 Q 568.7,395.3 942.7,253.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 207.3,567.0 Q 568.7,395.3 942.7,253.0"/><title>Sicherheit als Pflichtprüfung wird bedacht in Architektur- Invarianten – Vertrauensgrenzen und Datenflüsse müssen in der Architektur sichtbar sein, damit Prüfungen greifen.</title></g>
+<g class="edge-group" data-edge="17" data-from="sicherheit-als-pflichtpruefung" data-to="deterministische-leitplanken" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 230.0,600.0 Q 380.0,584.0 530.0,600.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 230.0,600.0 Q 380.0,584.0 530.0,600.0"/><title>Sicherheit als Pflichtprüfung wird bedacht in Deterministische Leitplanken – Keine Produktionszugänge, keine Geheimnisse im Repo und Paketregeln werden als harte Leitplanken erzwungen.</title></g>
+<g class="edge-group" data-edge="18" data-from="sicherheit-als-pflichtpruefung" data-to="autonomiestufen" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 230.0,579.6 Q 666.8,474.3 1110.0,400.4" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 230.0,579.6 Q 666.8,474.3 1110.0,400.4"/><title>Sicherheit als Pflichtprüfung wird bedacht in Autonomiestufen – Risiko, Datenzugriff und Schadenshöhe bestimmen, welche Autonomiestufe vertretbar ist.</title></g>
+<g class="edge-group" data-edge="19" data-from="sicherheit-als-pflichtpruefung" data-to="ausfuehrbare-pruefungen" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 230.0,600.0 Q 245.0,584.0 260.0,600.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 230.0,600.0 Q 245.0,584.0 260.0,600.0"/><title>Sicherheit als Pflichtprüfung wird bedacht in Ausführbare Prüfungen – Secret-, Abhängigkeits- und statische Sicherheitsprüfungen werden Teil der ausführbaren Prüfkette.</title></g>
+<g class="edge-group" data-edge="20" data-from="sicherheit-als-pflichtpruefung" data-to="pflege-durch-reparatur" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 230.0,603.2 Q 525.5,596.5 820.0,621.8" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 230.0,603.2 Q 525.5,596.5 820.0,621.8"/><title>Sicherheit als Pflichtprüfung wird bedacht in Pflege &amp; Aufräumen – Patchzyklen, Abhängigkeitshygiene und technische Schulden müssen sicherheitspriorisiert gepflegt werden.</title></g>
+<g class="edge-group" data-edge="21" data-from="menschliche-verantwortung" data-to="autonomiestufen" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 424.5,782.0 Q 777.7,583.3 1145.5,413.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 424.5,782.0 Q 777.7,583.3 1145.5,413.0"/><title>Menschliche Verantwortung wird bedacht in Autonomiestufen – Autonomieentscheidungen brauchen einen benannten Eigentümer und menschliche Freigabe für hohe Risiken.</title></g>
+<g class="edge-group" data-edge="22" data-from="menschliche-verantwortung" data-to="ausfuehrbare-pruefungen" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 360.0,782.0 Q 344.0,707.5 360.0,633.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 360.0,782.0 Q 344.0,707.5 360.0,633.0"/><title>Menschliche Verantwortung wird bedacht in Ausführbare Prüfungen – Ob Tests die Absicht treffen und ob Änderungen an ihnen statthaft sind, bleibt menschliches Urteil.</title></g>
+<g class="edge-group" data-edge="23" data-from="menschliche-verantwortung" data-to="wirkung-statt-output" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 460.0,813.1 Q 750.3,823.5 1040.0,801.9" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 460.0,813.1 Q 750.3,823.5 1040.0,801.9"/><title>Menschliche Verantwortung wird bedacht in Wirkung statt Output – Wirkungsmessung muss Prüfzeit, Lernen und Expertise erhalten und darf Menschen nicht auf Output trimmen.</title></g>
+<g class="edge-group" data-edge="24" data-from="menschliche-verantwortung" data-to="pflege-durch-reparatur" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 457.3,782.0 Q 645.1,735.2 822.7,658.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 457.3,782.0 Q 645.1,735.2 822.7,658.0"/><title>Menschliche Verantwortung wird bedacht in Pflege &amp; Aufräumen – Pflege braucht Eigentümerschaft, Erklärbarkeit und Lernzeit, sonst wird Aufräumen zur beliebigen Churn.</title></g>
+<g class="edge-group" data-edge="25" data-from="deterministische-leitplanken" data-to="architektur-invarianten" data-type="verstaerkt"><path class="edge type-verstaerkt" d="M 663.9,567.0 Q 813.8,398.5 986.1,253.0" marker-end="url(#arrow-verstaerkt)"/><path class="edge-hit" d="M 663.9,567.0 Q 813.8,398.5 986.1,253.0"/><title>Deterministische Leitplanken verstärkt Architektur- Invarianten – Linter, strukturelle Tests und CI machen Architekturregeln dauerhaft wirksam statt nur dokumentiert.</title></g>
+<g class="edge-group" data-edge="26" data-from="ausfuehrbare-pruefungen" data-to="architektur-invarianten" data-type="verstaerkt"><path class="edge type-verstaerkt" d="M 417.3,567.0 Q 682.0,396.1 962.7,253.0" marker-end="url(#arrow-verstaerkt)"/><path class="edge-hit" d="M 417.3,567.0 Q 682.0,396.1 962.7,253.0"/><title>Ausführbare Prüfungen verstärkt Architektur- Invarianten – Ausführbare strukturelle Tests und schnelle Prüfungen halten die Grenzen auch nach vielen Agentenläufen stabil.</title></g>
+<g class="edge-group" data-edge="27" data-from="kontext-kuratierung" data-to="ausfuehrbare-pruefungen" data-type="verstaerkt"><path class="edge type-verstaerkt" d="M 258.0,413.0 Q 314.0,482.3 342.0,567.0" marker-end="url(#arrow-verstaerkt)"/><path class="edge-hit" d="M 258.0,413.0 Q 314.0,482.3 342.0,567.0"/><title>Kontext- Kuratierung verstärkt Ausführbare Prüfungen – Kurzer, aufgabenbezogener Kontext mit den genauen Prüfbefehlen senkt Fehlversuche und macht Prüfläufe gezielter.</title></g>
+<g class="edge-group" data-edge="28" data-from="repo-als-gedaechtnis" data-to="kontext-kuratierung" data-type="verstaerkt"><path class="edge type-verstaerkt" d="M 517.8,253.0 Q 415.0,300.0 312.2,347.0" marker-end="url(#arrow-verstaerkt)"/><path class="edge-hit" d="M 517.8,253.0 Q 415.0,300.0 312.2,347.0"/><title>Repository- Gedächtnis verstärkt Kontext- Kuratierung – Kurze Einstiegskarten, benannte Pfade und versionierte Pläne machen das selektive Laden erst effizient.</title></g>
+<g class="edge-group" data-edge="29" data-from="kleine-batches" data-to="wirkung-statt-output" data-type="verstaerkt"><path class="edge type-verstaerkt" d="M 824.1,253.0 Q 987.2,501.5 1120.9,767.0" marker-end="url(#arrow-verstaerkt)"/><path class="edge-hit" d="M 824.1,253.0 Q 987.2,501.5 1120.9,767.0"/><title>Kleine Batches verstärkt Wirkung statt Output – Kleine Scheiben verringern Rework und machen die Wirkung von Änderungen schneller sichtbar.</title></g>
+<g class="edge-group" data-edge="30" data-from="kontext-kuratierung" data-to="repo-als-gedaechtnis" data-type="spannt"><path class="edge type-spannt" d="M 312.2,347.0 Q 429.1,330.9 517.8,253.0"/><path class="edge-hit" d="M 312.2,347.0 Q 429.1,330.9 517.8,253.0"/><title>Kontext- Kuratierung steht in Spannung mit Repository- Gedächtnis – Mehr versioniertes Wissen ist nicht automatisch besserer Kontext: Auswahl, Aktualität und Auffindbarkeit müssen gegen Überladung ausbalanciert werden.</title></g>
+<g class="edge-group" data-edge="31" data-from="deterministische-leitplanken" data-to="autonomiestufen" data-type="spannt"><path class="edge type-spannt" d="M 717.0,567.0 Q 926.0,505.9 1123.0,413.0"/><path class="edge-hit" d="M 717.0,567.0 Q 926.0,505.9 1123.0,413.0"/><title>Deterministische Leitplanken steht in Spannung mit Autonomiestufen – Harte Regeln ermöglichen Autonomie, begrenzen sie aber auch; zu viele Ausnahmen oder Verbote ersticken legitime Arbeit.</title></g>
+<g class="edge-group" data-edge="32" data-from="kleine-batches" data-to="wirkung-statt-output" data-type="spannt"><path class="edge type-spannt" d="M 824.1,253.0 Q 957.8,518.5 1120.9,767.0"/><path class="edge-hit" d="M 824.1,253.0 Q 957.8,518.5 1120.9,767.0"/><title>Kleine Batches steht in Spannung mit Wirkung statt Output – Kleine Batches verbessern Produktwirkung und Reibung, können aber den gefühlten persönlichen Durchsatz senken; Erfolg darf nicht nur am Individualtempo gemessen werden.</title></g>
+<g class="edge-group" data-edge="33" data-from="graph-orchestrierung" data-to="ausfuehrbare-pruefungen" data-type="baut_auf"><path class="edge type-baut_auf" d="M 738.2,413.0 Q 589.6,504.3 426.8,567.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 738.2,413.0 Q 589.6,504.3 426.8,567.0"/><title>Graph- Orchestrierung baut auf Ausführbare Prüfungen – Persistente Schleifen und Verzweigungen brauchen Tests und Evaluationen, sonst schleppen Zustände Fehler über viele Schritte weiter.</title></g>
+<g class="edge-group" data-edge="34" data-from="kontext-kuratierung" data-to="graph-orchestrierung" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 340.0,380.0 Q 522.5,364.0 705.0,380.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 340.0,380.0 Q 522.5,364.0 705.0,380.0"/><title>Kontext- Kuratierung wird bedacht in Graph- Orchestrierung – Checkpoints, Nachrichtenverlauf und Werkzeugergebnisse können den Kontext fluten; auch eine Runtime braucht Auswahl, Verdichtung und Begrenzung.</title></g>
+<g class="edge-group" data-edge="35" data-from="deterministische-leitplanken" data-to="graph-orchestrierung" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 656.2,567.0 Q 730.0,500.0 778.8,413.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 656.2,567.0 Q 730.0,500.0 778.8,413.0"/><title>Deterministische Leitplanken wird bedacht in Graph- Orchestrierung – Werkzeuge, Budgets und Übergänge brauchen harte Berechtigungen und Abbruchregeln, nicht nur Modellvertrauen.</title></g>
+<g class="edge-group" data-edge="36" data-from="sicherheit-als-pflichtpruefung" data-to="graph-orchestrierung" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 230.0,567.4 Q 462.5,474.8 705.0,412.6" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 230.0,567.4 Q 462.5,474.8 705.0,412.6"/><title>Sicherheit als Pflichtprüfung wird bedacht in Graph- Orchestrierung – Werkzeugzugriff, Geheimnisse und Persistenz müssen pro Knoten und Laufzeit isoliert und geprüft werden.</title></g>
+<g class="edge-group" data-edge="37" data-from="menschliche-verantwortung" data-to="graph-orchestrierung" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 393.8,782.0 Q 571.3,586.1 771.2,413.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 393.8,782.0 Q 571.3,586.1 771.2,413.0"/><title>Menschliche Verantwortung wird bedacht in Graph- Orchestrierung – Human-in-the-loop-Unterbrechungen brauchen klare Eigentümer und Freigabekriterien für sensible Zustandsänderungen.</title></g>
+<g class="edge-group" data-edge="38" data-from="agenten-schwaerme" data-to="kontext-kuratierung" data-type="baut_auf"><path class="edge type-baut_auf" d="M 490.0,380.0 Q 415.0,364.0 340.0,380.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 490.0,380.0 Q 415.0,364.0 340.0,380.0"/><title>Agenten- Schwärme baut auf Kontext- Kuratierung – Getrennte Agentenkontexte entlasten den Lead nur, wenn jeder Teilauftrag knapp, vollständig und auf sein Ergebnisformat kuratiert ist.</title></g>
+<g class="edge-group" data-edge="39" data-from="agenten-schwaerme" data-to="ausfuehrbare-pruefungen" data-type="baut_auf"><path class="edge type-baut_auf" d="M 555.5,413.0 Q 463.9,478.4 394.5,567.0" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 555.5,413.0 Q 463.9,478.4 394.5,567.0"/><title>Agenten- Schwärme baut auf Ausführbare Prüfungen – Parallele oder getrennte Agentenbeiträge werden erst integrierbar, wenn Tests und Abnahmekriterien sie unabhängig prüfen.</title></g>
+<g class="edge-group" data-edge="40" data-from="sicherheit-als-pflichtpruefung" data-to="agenten-schwaerme" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 199.0,567.0 Q 353.1,475.6 521.0,413.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 199.0,567.0 Q 353.1,475.6 521.0,413.0"/><title>Sicherheit als Pflichtprüfung wird bedacht in Agenten- Schwärme – Mehr Agenten mit Werkzeugzugriff vergrößern die Angriffsfläche; Rechte, Datenzugriffe und Budgets müssen pro Agent und Pfad begrenzt sein.</title></g>
+<g class="edge-group" data-edge="41" data-from="deterministische-leitplanken" data-to="agenten-schwaerme" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 624.0,567.0 Q 594.3,492.9 596.0,413.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 624.0,567.0 Q 594.3,492.9 596.0,413.0"/><title>Deterministische Leitplanken wird bedacht in Agenten- Schwärme – Konkurrierende Agenten brauchen mechanische Grenzen für Dateien, Werkzeuge und Budgets; Anweisungen ersetzen keine Sperren.</title></g>
+<g class="edge-group" data-edge="42" data-from="menschliche-verantwortung" data-to="agenten-schwaerme" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 377.4,782.0 Q 460.9,590.0 572.6,413.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 377.4,782.0 Q 460.9,590.0 572.6,413.0"/><title>Menschliche Verantwortung wird bedacht in Agenten- Schwärme – Auch bei vielen Agenten braucht es einen benannten Eigentümer, der Zuschnitt, Freigabe und Ergebnis verantwortet.</title></g>
+<g class="edge-group" data-edge="43" data-from="interpretable-context-methodology" data-to="kontext-kuratierung" data-type="baut_auf"><path class="edge type-baut_auf" d="M 920.0,310.3 Q 628.4,324.1 340.0,369.7" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 920.0,310.3 Q 628.4,324.1 340.0,369.7"/><title>ICM – Kontextmethodik baut auf Kontext- Kuratierung – ICM schneidet den Kontext je Stufe über Stufenverträge zu und trennt stabiles Referenzmaterial von Arbeitsartefakten; ohne diese Kuratierung tragen die Ordner keine Orientierung.</title></g>
+<g class="edge-group" data-edge="44" data-from="interpretable-context-methodology" data-to="repo-als-gedaechtnis" data-type="baut_auf"><path class="edge type-baut_auf" d="M 920.0,281.4 Q 807.9,244.3 690.0,238.6" marker-end="url(#arrow-baut_auf)"/><path class="edge-hit" d="M 920.0,281.4 Q 807.9,244.3 690.0,238.6"/><title>ICM – Kontextmethodik baut auf Repository- Gedächtnis – Ordner, Markdown-Dateien und versionierbare Zwischenstände sind bei ICM Zustand und Übergabe; das Repository ist sein Orchestrierungsmedium.</title></g>
+<g class="edge-group" data-edge="45" data-from="ausfuehrbare-pruefungen" data-to="interpretable-context-methodology" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 432.6,567.0 Q 696.6,464.6 947.4,333.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 432.6,567.0 Q 696.6,464.6 947.4,333.0"/><title>Ausführbare Prüfungen wird bedacht in ICM – Kontextmethodik – Auch eine Stufenfolge braucht ein belastbares Fertig-/Nicht-fertig-Signal; lokale Skripte können mechanische Prüfungen übernehmen, menschliche Sichtprüfung allein trägt nicht alle Abnahmekriterien.</title></g>
+<g class="edge-group" data-edge="46" data-from="menschliche-verantwortung" data-to="interpretable-context-methodology" data-type="bedacht_in"><path class="edge type-bedacht_in" d="M 402.3,782.0 Q 680.2,544.9 977.7,333.0" marker-end="url(#arrow-bedacht_in)"/><path class="edge-hit" d="M 402.3,782.0 Q 680.2,544.9 977.7,333.0"/><title>Menschliche Verantwortung wird bedacht in ICM – Kontextmethodik – ICM macht jeden Stufenoutput zur les- und bearbeitbaren Datei und setzt Prüfung an den Stufengrenzen voraus; Verantwortung ist Teil der Methode, nicht Nacharbeit.</title></g>
+<g class="edge-group" data-edge="47" data-from="interpretable-context-methodology" data-to="graph-orchestrierung" data-type="spannt"><path class="edge type-spannt" d="M 931.3,333.0 Q 918.1,355.0 893.7,347.0"/><path class="edge-hit" d="M 931.3,333.0 Q 918.1,355.0 893.7,347.0"/><title>ICM – Kontextmethodik steht in Spannung mit Graph- Orchestrierung – ICM ist sequenziell und dateibasiert; eine Graph-Runtime lohnt sich für Nebenläufigkeit, automatische Verzweigungen und Ausführungsgarantien. Die Wahl bleibt eine Abwägung, keine pauschale Ersetzung.</title></g>
+</g>
+<g class="nodes">
+<g class="node" data-node="produktabsicht" transform="translate(130,220)" tabindex="0" role="button" aria-label="01 Produktabsicht, Cluster Richtung"><title>01 Produktabsicht – Nutzen vor Code</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#2563eb"/><text class="node-nr" x="-68" y="4" text-anchor="middle">01</text><text class="node-label" x="-42" y="4.5">Produktabsicht</text></g>
+<g class="node" data-node="spec-first" transform="translate(350,220)" tabindex="0" role="button" aria-label="02 Spec-first, Cluster Richtung"><title>02 Spec-first – Absicht prüfbar machen</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#2563eb"/><text class="node-nr" x="-68" y="4" text-anchor="middle">02</text><text class="node-label" x="-42" y="4.5">Spec-first</text></g>
+<g class="node" data-node="kontext-kuratierung" transform="translate(240,380)" tabindex="0" role="button" aria-label="03 Kontext- Kuratierung, Cluster Richtung"><title>03 Kontext-Kuratierung – Wenige starke Signale</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#2563eb"/><text class="node-nr" x="-68" y="4" text-anchor="middle">03</text><text class="node-label" x="-42" y="-3"><tspan x="-42" dy="0">Kontext-</tspan><tspan x="-42" dy="16">Kuratierung</tspan></text></g>
+<g class="node" data-node="repo-als-gedaechtnis" transform="translate(590,220)" tabindex="0" role="button" aria-label="04 Repository- Gedächtnis, Cluster Arbeitsweise"><title>04 Repository als Gedächtnis – Wissen versionieren</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#16803c"/><text class="node-nr" x="-68" y="4" text-anchor="middle">04</text><text class="node-label" x="-42" y="-3"><tspan x="-42" dy="0">Repository-</tspan><tspan x="-42" dy="16">Gedächtnis</tspan></text></g>
+<g class="node" data-node="kleine-batches" transform="translate(805,220)" tabindex="0" role="button" aria-label="05 Kleine Batches, Cluster Arbeitsweise"><title>05 Kleine Batches – Geschwindigkeit reviewbar halten</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#16803c"/><text class="node-nr" x="-68" y="4" text-anchor="middle">05</text><text class="node-label" x="-42" y="4.5">Kleine Batches</text></g>
+<g class="node" data-node="architektur-invarianten" transform="translate(1020,220)" tabindex="0" role="button" aria-label="06 Architektur- Invarianten, Cluster Arbeitsweise"><title>06 Architektur-Invarianten – Grenzen mechanisch prüfen</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#16803c"/><text class="node-nr" x="-68" y="4" text-anchor="middle">06</text><text class="node-label" x="-42" y="-3"><tspan x="-42" dy="0">Architektur-</tspan><tspan x="-42" dy="16">Invarianten</tspan></text></g>
+<g class="node" data-node="autonomiestufen" transform="translate(1210,380)" tabindex="0" role="button" aria-label="07 Autonomiestufen, Cluster Arbeitsweise"><title>07 Autonomiestufen – Verantwortung nach Risiko staffeln</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#16803c"/><text class="node-nr" x="-68" y="4" text-anchor="middle">07</text><text class="node-label" x="-42" y="4.5">Autonomiestufen</text></g>
+<g class="node" data-node="ausfuehrbare-pruefungen" transform="translate(360,600)" tabindex="0" role="button" aria-label="08 Ausführbare Prüfungen, Cluster Qualität"><title>08 Ausführbare Prüfungen – Fertig heißt bestanden</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#c2610c"/><text class="node-nr" x="-68" y="4" text-anchor="middle">08</text><text class="node-label" x="-42" y="-3"><tspan x="-42" dy="0">Ausführbare</tspan><tspan x="-42" dy="16">Prüfungen</tspan></text></g>
+<g class="node" data-node="deterministische-leitplanken" transform="translate(630,600)" tabindex="0" role="button" aria-label="09 Deterministische Leitplanken, Cluster Qualität"><title>09 Deterministische Leitplanken – Regeln, die nicht nur bitten</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#c2610c"/><text class="node-nr" x="-68" y="4" text-anchor="middle">09</text><text class="node-label" x="-42" y="-3"><tspan x="-42" dy="0">Deterministische</tspan><tspan x="-42" dy="16">Leitplanken</tspan></text></g>
+<g class="node" data-node="sicherheit-als-pflichtpruefung" transform="translate(130,600)" tabindex="0" role="button" aria-label="10 Sicherheit als Pflichtprüfung, Cluster Qualität"><title>10 Sicherheit als Pflichtprüfung – Generierten Code nicht vertrauen</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#c2610c"/><text class="node-nr" x="-68" y="4" text-anchor="middle">10</text><text class="node-label" x="-42" y="-3"><tspan x="-42" dy="0">Sicherheit als</tspan><tspan x="-42" dy="16">Pflichtprüfung</tspan></text></g>
+<g class="node" data-node="menschliche-verantwortung" transform="translate(360,815)" tabindex="0" role="button" aria-label="11 Menschliche Verantwortung, Cluster Qualität"><title>11 Menschliche Verantwortung – Prüfen, entscheiden, lernen</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#c2610c"/><text class="node-nr" x="-68" y="4" text-anchor="middle">11</text><text class="node-label" x="-42" y="-3"><tspan x="-42" dy="0">Menschliche</tspan><tspan x="-42" dy="16">Verantwortung</tspan></text></g>
+<g class="node" data-node="pflege-durch-reparatur" transform="translate(920,625)" tabindex="0" role="button" aria-label="12 Pflege &amp; Aufräumen, Cluster Pflege"><title>12 Pflege als Reparatur und Aufräumen – Nicht alles neu generieren</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#7c3aed"/><text class="node-nr" x="-68" y="4" text-anchor="middle">12</text><text class="node-label" x="-42" y="-3"><tspan x="-42" dy="0">Pflege &amp;</tspan><tspan x="-42" dy="16">Aufräumen</tspan></text></g>
+<g class="node" data-node="wirkung-statt-output" transform="translate(1140,800)" tabindex="0" role="button" aria-label="13 Wirkung statt Output, Cluster Pflege"><title>13 Wirkung statt Output – Das Gesamtsystem messen</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#7c3aed"/><text class="node-nr" x="-68" y="4" text-anchor="middle">13</text><text class="node-label" x="-42" y="-3"><tspan x="-42" dy="0">Wirkung statt</tspan><tspan x="-42" dy="16">Output</tspan></text></g>
+<g class="node" data-node="graph-orchestrierung" transform="translate(805,380)" tabindex="0" role="button" aria-label="14 Graph- Orchestrierung, Cluster Arbeitsweise"><title>14 Graph-Orchestrierung – Runtime-Option, nicht Voraussetzung für Zustand und Verzweigung</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#16803c"/><text class="node-nr" x="-68" y="4" text-anchor="middle">14</text><text class="node-label" x="-42" y="-3"><tspan x="-42" dy="0">Graph-</tspan><tspan x="-42" dy="16">Orchestrierung</tspan></text></g>
+<g class="node" data-node="agenten-schwaerme" transform="translate(590,380)" tabindex="0" role="button" aria-label="15 Agenten- Schwärme, Cluster Arbeitsweise"><title>15 Agenten-Schwärme – Mehr Agenten nur für unabhängige Arbeit</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#16803c"/><text class="node-nr" x="-68" y="4" text-anchor="middle">15</text><text class="node-label" x="-42" y="-3"><tspan x="-42" dy="0">Agenten-</tspan><tspan x="-42" dy="16">Schwärme</tspan></text></g>
+<g class="node" data-node="interpretable-context-methodology" transform="translate(1020,300)" tabindex="0" role="button" aria-label="16 ICM – Kontextmethodik, Cluster Arbeitsweise"><title>16 Interpretable Context Methodology (ICM) – Ordnerstruktur als Orchestrierung</title><rect class="node-card" x="-96" y="-29" width="192" height="58" rx="14" filter="url(#card-shadow)"/><circle cx="-68" cy="0" r="18" fill="#16803c"/><text class="node-nr" x="-68" y="4" text-anchor="middle">16</text><text class="node-label" x="-42" y="-3"><tspan x="-42" dy="0">ICM –</tspan><tspan x="-42" dy="16">Kontextmethodik</tspan></text></g>
+</g>
+</svg>
+        </div>
+        <p class="hint">Knoten anklicken: ein- und ausgehende Beziehungen mit Begründung. Kante anklicken: einzelne Beziehung. Typen oben ein-/ausblenden.</p>
+      </main>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+  <script>
+  const DATA = {"concepts":[{"id":"produktabsicht","nr":"01","title":"01 Produktabsicht – Nutzen vor Code","short":"Produktabsicht","labelLines":["Produktabsicht"],"cluster":"richtung","clusterLabel":"Richtung","file":"01_produktabsicht.md"},{"id":"spec-first","nr":"02","title":"02 Spec-first – Absicht prüfbar machen","short":"Spec-first","labelLines":["Spec-first"],"cluster":"richtung","clusterLabel":"Richtung","file":"02_spec-first.md"},{"id":"kontext-kuratierung","nr":"03","title":"03 Kontext-Kuratierung – Wenige starke Signale","short":"Kontext- Kuratierung","labelLines":["Kontext-","Kuratierung"],"cluster":"richtung","clusterLabel":"Richtung","file":"03_kontext-kuratierung.md"},{"id":"repo-als-gedaechtnis","nr":"04","title":"04 Repository als Gedächtnis – Wissen versionieren","short":"Repository- Gedächtnis","labelLines":["Repository-","Gedächtnis"],"cluster":"arbeitsweise","clusterLabel":"Arbeitsweise","file":"04_repo-als-gedaechtnis.md"},{"id":"kleine-batches","nr":"05","title":"05 Kleine Batches – Geschwindigkeit reviewbar halten","short":"Kleine Batches","labelLines":["Kleine Batches"],"cluster":"arbeitsweise","clusterLabel":"Arbeitsweise","file":"05_kleine-batches.md"},{"id":"architektur-invarianten","nr":"06","title":"06 Architektur-Invarianten – Grenzen mechanisch prüfen","short":"Architektur- Invarianten","labelLines":["Architektur-","Invarianten"],"cluster":"arbeitsweise","clusterLabel":"Arbeitsweise","file":"06_architektur-invarianten.md"},{"id":"autonomiestufen","nr":"07","title":"07 Autonomiestufen – Verantwortung nach Risiko staffeln","short":"Autonomiestufen","labelLines":["Autonomiestufen"],"cluster":"arbeitsweise","clusterLabel":"Arbeitsweise","file":"07_autonomiestufen.md"},{"id":"ausfuehrbare-pruefungen","nr":"08","title":"08 Ausführbare Prüfungen – Fertig heißt bestanden","short":"Ausführbare Prüfungen","labelLines":["Ausführbare","Prüfungen"],"cluster":"qualitaet","clusterLabel":"Qualität","file":"08_ausfuehrbare-pruefungen.md"},{"id":"deterministische-leitplanken","nr":"09","title":"09 Deterministische Leitplanken – Regeln, die nicht nur bitten","short":"Deterministische Leitplanken","labelLines":["Deterministische","Leitplanken"],"cluster":"qualitaet","clusterLabel":"Qualität","file":"09_deterministische-leitplanken.md"},{"id":"sicherheit-als-pflichtpruefung","nr":"10","title":"10 Sicherheit als Pflichtprüfung – Generierten Code nicht vertrauen","short":"Sicherheit als Pflichtprüfung","labelLines":["Sicherheit als","Pflichtprüfung"],"cluster":"qualitaet","clusterLabel":"Qualität","file":"10_sicherheit-als-pflichtpruefung.md"},{"id":"menschliche-verantwortung","nr":"11","title":"11 Menschliche Verantwortung – Prüfen, entscheiden, lernen","short":"Menschliche Verantwortung","labelLines":["Menschliche","Verantwortung"],"cluster":"qualitaet","clusterLabel":"Qualität","file":"11_menschliche-verantwortung.md"},{"id":"pflege-durch-reparatur","nr":"12","title":"12 Pflege als Reparatur und Aufräumen – Nicht alles neu generieren","short":"Pflege & Aufräumen","labelLines":["Pflege &","Aufräumen"],"cluster":"pflege","clusterLabel":"Pflege","file":"12_pflege-durch-reparatur.md"},{"id":"wirkung-statt-output","nr":"13","title":"13 Wirkung statt Output – Das Gesamtsystem messen","short":"Wirkung statt Output","labelLines":["Wirkung statt","Output"],"cluster":"pflege","clusterLabel":"Pflege","file":"13_wirkung-statt-output.md"},{"id":"graph-orchestrierung","nr":"14","title":"14 Graph-Orchestrierung – Runtime-Option, nicht Voraussetzung für Zustand und Verzweigung","short":"Graph- Orchestrierung","labelLines":["Graph-","Orchestrierung"],"cluster":"arbeitsweise","clusterLabel":"Arbeitsweise","file":"14_graph-orchestrierung.md"},{"id":"agenten-schwaerme","nr":"15","title":"15 Agenten-Schwärme – Mehr Agenten nur für unabhängige Arbeit","short":"Agenten- Schwärme","labelLines":["Agenten-","Schwärme"],"cluster":"arbeitsweise","clusterLabel":"Arbeitsweise","file":"15_agenten-schwaerme.md"},{"id":"interpretable-context-methodology","nr":"16","title":"16 Interpretable Context Methodology (ICM) – Ordnerstruktur als Orchestrierung","short":"ICM – Kontextmethodik","labelLines":["ICM –","Kontextmethodik"],"cluster":"arbeitsweise","clusterLabel":"Arbeitsweise","file":"16_interpretable-context-methodology.md"}],"relations":[{"index":0,"from":"spec-first","to":"produktabsicht","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Die Spezifikation macht die Produktabsicht prüfbar; ohne geklärten Nutzen bleibt sie eine Formalie."},{"index":1,"from":"kontext-kuratierung","to":"spec-first","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Ziel, Abnahmekriterien und Nicht-Ziele bestimmen, welcher Kontext überhaupt relevant ist."},{"index":2,"from":"kontext-kuratierung","to":"repo-als-gedaechtnis","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Gerade rechtzeitig abrufbarer Kontext braucht ein versioniertes, navigierbares Repository-Gedächtnis."},{"index":3,"from":"spec-first","to":"repo-als-gedaechtnis","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Eine lebende Spezifikation braucht einen versionierten Ort, an dem Entscheidungen und Änderungen nachvollziehbar bleiben."},{"index":4,"from":"ausfuehrbare-pruefungen","to":"spec-first","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Abnahmekriterien und Beispiele aus der Spezifikation liefern die erwarteten Prüfsignale."},{"index":5,"from":"kleine-batches","to":"architektur-invarianten","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Kleine Scheiben lassen sich nur sicher schneiden, wenn Schnittstellen und Abhängigkeitsgrenzen die Änderung lokal halten."},{"index":6,"from":"kleine-batches","to":"ausfuehrbare-pruefungen","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Schnelle Rückmeldung macht kleine Änderungen prüfbar und verhindert, dass Prüflast die Batches wieder vergrößert."},{"index":7,"from":"ausfuehrbare-pruefungen","to":"deterministische-leitplanken","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Verlässliche Gates brauchen Werkzeuge, die Prüfungen unabhängig von der Stimmung des Agenten erzwingen."},{"index":8,"from":"autonomiestufen","to":"deterministische-leitplanken","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Mehr Autonomie setzt mechanisch begrenzte Rechte, Sandbox und Eskalationsregeln voraus."},{"index":9,"from":"autonomiestufen","to":"ausfuehrbare-pruefungen","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Ein Agent kann nur dort unbeaufsichtigt arbeiten, wo ein belastbares Bestehen/Fehlschlagen-Signal existiert."},{"index":10,"from":"pflege-durch-reparatur","to":"ausfuehrbare-pruefungen","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Gezielte Reparatur braucht Reproduktion und Regressionstests, die das gewünschte Verhalten festhalten."},{"index":11,"from":"pflege-durch-reparatur","to":"architektur-invarianten","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Grenzen und Invarianten zeigen, was eine lokale Änderung erhalten muss und wo eine Ersetzung tragfähig ist."},{"index":12,"from":"pflege-durch-reparatur","to":"repo-als-gedaechtnis","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Entscheidungen, bekannte Schulden und frühere Pläne sind der Kontext, aus dem Pflege ihre Nebenwirkungen abschätzt."},{"index":13,"from":"wirkung-statt-output","to":"produktabsicht","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Wirkungsmessung braucht eine vorher definierte Nutzer- oder Produktabsicht als Maßstab."},{"index":14,"from":"produktabsicht","to":"spec-first","type":"verstaerkt","typeLabel":"verstärkt","label":"verstärkt","inverse":"wird verstärkt von","color":"#65a30d","why":"Eine geschärfte Produktabsicht verbessert die Qualität der Spezifikation, weil Prioritäten, Nicht-Ziele und Erfolgssignale klarer werden."},{"index":15,"from":"sicherheit-als-pflichtpruefung","to":"spec-first","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Sicherheitsanforderungen, Datenklassen und Missbrauchsszenarien gehören in die Spezifikation, nicht ans Ende."},{"index":16,"from":"sicherheit-als-pflichtpruefung","to":"architektur-invarianten","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Vertrauensgrenzen und Datenflüsse müssen in der Architektur sichtbar sein, damit Prüfungen greifen."},{"index":17,"from":"sicherheit-als-pflichtpruefung","to":"deterministische-leitplanken","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Keine Produktionszugänge, keine Geheimnisse im Repo und Paketregeln werden als harte Leitplanken erzwungen."},{"index":18,"from":"sicherheit-als-pflichtpruefung","to":"autonomiestufen","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Risiko, Datenzugriff und Schadenshöhe bestimmen, welche Autonomiestufe vertretbar ist."},{"index":19,"from":"sicherheit-als-pflichtpruefung","to":"ausfuehrbare-pruefungen","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Secret-, Abhängigkeits- und statische Sicherheitsprüfungen werden Teil der ausführbaren Prüfkette."},{"index":20,"from":"sicherheit-als-pflichtpruefung","to":"pflege-durch-reparatur","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Patchzyklen, Abhängigkeitshygiene und technische Schulden müssen sicherheitspriorisiert gepflegt werden."},{"index":21,"from":"menschliche-verantwortung","to":"autonomiestufen","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Autonomieentscheidungen brauchen einen benannten Eigentümer und menschliche Freigabe für hohe Risiken."},{"index":22,"from":"menschliche-verantwortung","to":"ausfuehrbare-pruefungen","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Ob Tests die Absicht treffen und ob Änderungen an ihnen statthaft sind, bleibt menschliches Urteil."},{"index":23,"from":"menschliche-verantwortung","to":"wirkung-statt-output","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Wirkungsmessung muss Prüfzeit, Lernen und Expertise erhalten und darf Menschen nicht auf Output trimmen."},{"index":24,"from":"menschliche-verantwortung","to":"pflege-durch-reparatur","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Pflege braucht Eigentümerschaft, Erklärbarkeit und Lernzeit, sonst wird Aufräumen zur beliebigen Churn."},{"index":25,"from":"deterministische-leitplanken","to":"architektur-invarianten","type":"verstaerkt","typeLabel":"verstärkt","label":"verstärkt","inverse":"wird verstärkt von","color":"#65a30d","why":"Linter, strukturelle Tests und CI machen Architekturregeln dauerhaft wirksam statt nur dokumentiert."},{"index":26,"from":"ausfuehrbare-pruefungen","to":"architektur-invarianten","type":"verstaerkt","typeLabel":"verstärkt","label":"verstärkt","inverse":"wird verstärkt von","color":"#65a30d","why":"Ausführbare strukturelle Tests und schnelle Prüfungen halten die Grenzen auch nach vielen Agentenläufen stabil."},{"index":27,"from":"kontext-kuratierung","to":"ausfuehrbare-pruefungen","type":"verstaerkt","typeLabel":"verstärkt","label":"verstärkt","inverse":"wird verstärkt von","color":"#65a30d","why":"Kurzer, aufgabenbezogener Kontext mit den genauen Prüfbefehlen senkt Fehlversuche und macht Prüfläufe gezielter."},{"index":28,"from":"repo-als-gedaechtnis","to":"kontext-kuratierung","type":"verstaerkt","typeLabel":"verstärkt","label":"verstärkt","inverse":"wird verstärkt von","color":"#65a30d","why":"Kurze Einstiegskarten, benannte Pfade und versionierte Pläne machen das selektive Laden erst effizient."},{"index":29,"from":"kleine-batches","to":"wirkung-statt-output","type":"verstaerkt","typeLabel":"verstärkt","label":"verstärkt","inverse":"wird verstärkt von","color":"#65a30d","why":"Kleine Scheiben verringern Rework und machen die Wirkung von Änderungen schneller sichtbar."},{"index":30,"from":"kontext-kuratierung","to":"repo-als-gedaechtnis","type":"spannt","typeLabel":"Spannung","label":"steht in Spannung mit","inverse":"steht in Spannung mit","color":"#d97706","why":"Mehr versioniertes Wissen ist nicht automatisch besserer Kontext: Auswahl, Aktualität und Auffindbarkeit müssen gegen Überladung ausbalanciert werden."},{"index":31,"from":"deterministische-leitplanken","to":"autonomiestufen","type":"spannt","typeLabel":"Spannung","label":"steht in Spannung mit","inverse":"steht in Spannung mit","color":"#d97706","why":"Harte Regeln ermöglichen Autonomie, begrenzen sie aber auch; zu viele Ausnahmen oder Verbote ersticken legitime Arbeit."},{"index":32,"from":"kleine-batches","to":"wirkung-statt-output","type":"spannt","typeLabel":"Spannung","label":"steht in Spannung mit","inverse":"steht in Spannung mit","color":"#d97706","why":"Kleine Batches verbessern Produktwirkung und Reibung, können aber den gefühlten persönlichen Durchsatz senken; Erfolg darf nicht nur am Individualtempo gemessen werden."},{"index":33,"from":"graph-orchestrierung","to":"ausfuehrbare-pruefungen","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Persistente Schleifen und Verzweigungen brauchen Tests und Evaluationen, sonst schleppen Zustände Fehler über viele Schritte weiter."},{"index":34,"from":"kontext-kuratierung","to":"graph-orchestrierung","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Checkpoints, Nachrichtenverlauf und Werkzeugergebnisse können den Kontext fluten; auch eine Runtime braucht Auswahl, Verdichtung und Begrenzung."},{"index":35,"from":"deterministische-leitplanken","to":"graph-orchestrierung","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Werkzeuge, Budgets und Übergänge brauchen harte Berechtigungen und Abbruchregeln, nicht nur Modellvertrauen."},{"index":36,"from":"sicherheit-als-pflichtpruefung","to":"graph-orchestrierung","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Werkzeugzugriff, Geheimnisse und Persistenz müssen pro Knoten und Laufzeit isoliert und geprüft werden."},{"index":37,"from":"menschliche-verantwortung","to":"graph-orchestrierung","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Human-in-the-loop-Unterbrechungen brauchen klare Eigentümer und Freigabekriterien für sensible Zustandsänderungen."},{"index":38,"from":"agenten-schwaerme","to":"kontext-kuratierung","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Getrennte Agentenkontexte entlasten den Lead nur, wenn jeder Teilauftrag knapp, vollständig und auf sein Ergebnisformat kuratiert ist."},{"index":39,"from":"agenten-schwaerme","to":"ausfuehrbare-pruefungen","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Parallele oder getrennte Agentenbeiträge werden erst integrierbar, wenn Tests und Abnahmekriterien sie unabhängig prüfen."},{"index":40,"from":"sicherheit-als-pflichtpruefung","to":"agenten-schwaerme","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Mehr Agenten mit Werkzeugzugriff vergrößern die Angriffsfläche; Rechte, Datenzugriffe und Budgets müssen pro Agent und Pfad begrenzt sein."},{"index":41,"from":"deterministische-leitplanken","to":"agenten-schwaerme","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Konkurrierende Agenten brauchen mechanische Grenzen für Dateien, Werkzeuge und Budgets; Anweisungen ersetzen keine Sperren."},{"index":42,"from":"menschliche-verantwortung","to":"agenten-schwaerme","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Auch bei vielen Agenten braucht es einen benannten Eigentümer, der Zuschnitt, Freigabe und Ergebnis verantwortet."},{"index":43,"from":"interpretable-context-methodology","to":"kontext-kuratierung","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"ICM schneidet den Kontext je Stufe über Stufenverträge zu und trennt stabiles Referenzmaterial von Arbeitsartefakten; ohne diese Kuratierung tragen die Ordner keine Orientierung."},{"index":44,"from":"interpretable-context-methodology","to":"repo-als-gedaechtnis","type":"baut_auf","typeLabel":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","why":"Ordner, Markdown-Dateien und versionierbare Zwischenstände sind bei ICM Zustand und Übergabe; das Repository ist sein Orchestrierungsmedium."},{"index":45,"from":"ausfuehrbare-pruefungen","to":"interpretable-context-methodology","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"Auch eine Stufenfolge braucht ein belastbares Fertig-/Nicht-fertig-Signal; lokale Skripte können mechanische Prüfungen übernehmen, menschliche Sichtprüfung allein trägt nicht alle Abnahmekriterien."},{"index":46,"from":"menschliche-verantwortung","to":"interpretable-context-methodology","type":"bedacht_in","typeLabel":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","why":"ICM macht jeden Stufenoutput zur les- und bearbeitbaren Datei und setzt Prüfung an den Stufengrenzen voraus; Verantwortung ist Teil der Methode, nicht Nacharbeit."},{"index":47,"from":"interpretable-context-methodology","to":"graph-orchestrierung","type":"spannt","typeLabel":"Spannung","label":"steht in Spannung mit","inverse":"steht in Spannung mit","color":"#d97706","why":"ICM ist sequenziell und dateibasiert; eine Graph-Runtime lohnt sich für Nebenläufigkeit, automatische Verzweigungen und Ausführungsgarantien. Die Wahl bleibt eine Abwägung, keine pauschale Ersetzung."}],"relationTypes":{"baut_auf":{"short":"baut auf","label":"baut auf","inverse":"wird vorausgesetzt von","color":"#2563eb","arrow":true,"dash":""},"bedacht_in":{"short":"bedacht in","label":"wird bedacht in","inverse":"wird bedacht von","color":"#0d9488","arrow":true,"dash":"2 7"},"verstaerkt":{"short":"verstärkt","label":"verstärkt","inverse":"wird verstärkt von","color":"#65a30d","arrow":true,"dash":"10 5"},"spannt":{"short":"Spannung","label":"steht in Spannung mit","inverse":"steht in Spannung mit","color":"#d97706","arrow":false,"dash":"5 6"}},"stats":{"concepts":16,"relations":48,"types":4},"hubs":[{"id":"ausfuehrbare-pruefungen","degree":12},{"id":"kontext-kuratierung","degree":8},{"id":"sicherheit-als-pflichtpruefung","degree":8},{"id":"deterministische-leitplanken","degree":7}]};
+  const REL = DATA.relationTypes;
+  const concepts = new Map(DATA.concepts.map(c => [c.id, c]));
+  const relations = DATA.relations;
+  const ALL_TYPES = Object.keys(REL);
+  const state = { node: null, edge: null, types: new Set(ALL_TYPES) };
+  const svg = document.getElementById('graph');
+  const panel = document.getElementById('panel');
+
+  function make(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function conceptButton(id) {
+    const c = concepts.get(id);
+    const button = make('button', 'rel-target', c.nr + ' ' + c.short);
+    button.type = 'button';
+    button.dataset.node = id;
+    button.addEventListener('click', () => selectNode(id));
+    return button;
+  }
+  function clearSelection() {
+    state.node = null;
+    state.edge = null;
+    applyFocus();
+    renderPanel();
+  }
+  function selectNode(id) {
+    state.node = id;
+    state.edge = null;
+    applyFocus();
+    renderPanel();
+  }
+  function selectEdge(index) {
+    state.edge = index;
+    state.node = null;
+    applyFocus();
+    renderPanel();
+  }
+  function applyFocus() {
+    const hasFocus = state.node !== null || state.edge !== null;
+    svg.classList.toggle('has-focus', hasFocus);
+    const activeNodes = new Set();
+    document.querySelectorAll('.edge-group').forEach(group => {
+      const index = Number(group.dataset.edge);
+      const edge = relations[index];
+      const allowed = state.types.has(edge.type);
+      group.style.display = allowed ? '' : 'none';
+      let related = false;
+      if (allowed) {
+        if (state.edge !== null) related = index === state.edge;
+        else if (state.node !== null) related = edge.from === state.node || edge.to === state.node;
+      }
+      group.classList.toggle('is-active', related);
+      if (related) {
+        activeNodes.add(edge.from);
+        activeNodes.add(edge.to);
+      }
+    });
+    if (hasFocus && state.node !== null) activeNodes.add(state.node);
+    document.querySelectorAll('.node').forEach(node => {
+      const id = node.dataset.node;
+      node.classList.toggle('is-selected', state.node === id);
+      node.classList.toggle('is-neighbor', activeNodes.has(id));
+      node.classList.toggle('is-dim', hasFocus && !activeNodes.has(id));
+    });
+  }
+  function syncFilters() {
+    document.querySelectorAll('.filter-btn').forEach(button => {
+      const type = button.dataset.type;
+      const on = type === 'all' ? state.types.size === ALL_TYPES.length : state.types.has(type);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function addRelationList(title, items, outgoing) {
+    panel.append(make('h3', '', title + ' (' + items.length + ')'));
+    if (!items.length) {
+      panel.append(make('p', 'muted', 'Keine Beziehung dieses Typs.'));
+      return;
+    }
+    const list = make('ul', 'rel-list');
+    items.forEach(edge => {
+      const item = make('li', 'rel-item rel-' + edge.type);
+      const head = make('div', 'rel-head');
+      head.append(make('span', 'type-pill pill-' + edge.type, outgoing ? edge.label : edge.inverse));
+      head.append(conceptButton(outgoing ? edge.to : edge.from));
+      item.append(head);
+      item.append(make('p', 'why', edge.why));
+      list.append(item);
+    });
+    panel.append(list);
+  }
+  function renderEmptyPanel() {
+    const box = make('div', 'empty-state');
+    box.append(make('div', 'eyebrow', 'Orientierung'));
+    box.append(make('h2', '', 'Konzept oder Kante wählen'));
+    box.append(make('p', 'lead', 'Die Grafik zeigt nicht nur „siehe auch“, sondern die Art der inhaltlichen Abhängigkeit. Wähle einen Knoten für alle ein- und ausgehenden Beziehungen oder eine Kante für eine einzelne Begründung.'));
+    const stats = make('div', 'stats');
+    [['Konzepte', DATA.stats.concepts], ['Beziehungen', DATA.stats.relations], ['Typen', DATA.stats.types]].forEach(pair => {
+      const item = make('div', 'stat');
+      item.append(make('strong', '', pair[1]));
+      item.append(make('span', '', pair[0]));
+      stats.append(item);
+    });
+    box.append(stats);
+    const tips = make('ul', 'tips');
+    DATA.hubs.forEach(hub => {
+      const c = concepts.get(hub.id);
+      const li = make('li');
+      li.append(document.createTextNode('Am häufigsten verknüpft: '));
+      li.append(conceptButton(hub.id));
+      li.append(document.createTextNode(' (' + hub.degree + ')'));
+      tips.append(li);
+    });
+    box.append(tips);
+    const foot = make('p', 'legend-foot');
+    foot.append(document.createTextNode('Register: '));
+    const link = make('a', 'open-link', 'alle Beziehungen als Tabelle');
+    link.href = 'beziehungen.md';
+    foot.append(link);
+    box.append(foot);
+    panel.replaceChildren(box);
+  }
+  function renderNodePanel(c) {
+    panel.replaceChildren();
+    panel.append(make('div', 'eyebrow', 'Konzept · ' + c.clusterLabel));
+    panel.append(make('h2', '', c.nr + ' ' + c.short));
+    const meta = make('p', 'muted', c.clusterLabel + ' · ' + c.title);
+    panel.append(meta);
+    const link = make('a', 'open-link', 'Konzeptnotiz öffnen ↗');
+    link.href = '../concepts/' + c.file;
+    panel.append(link);
+    const clear = make('button', 'clear-focus', 'Fokus aufheben');
+    clear.type = 'button';
+    clear.addEventListener('click', clearSelection);
+    panel.append(clear);
+    const outgoing = relations.filter(edge => edge.from === c.id);
+    const incoming = relations.filter(edge => edge.to === c.id);
+    addRelationList('Ausgehend', outgoing, true);
+    addRelationList('Eingehend', incoming, false);
+  }
+  function renderEdgePanel(edge) {
+    panel.replaceChildren();
+    panel.append(make('div', 'eyebrow', 'Beziehung · ' + edge.typeLabel));
+    panel.append(make('h2', '', edge.typeLabel));
+    const from = concepts.get(edge.from);
+    const to = concepts.get(edge.to);
+    const fr = make('p', 'endpoint');
+    fr.append(conceptButton(from.id));
+    const statement = make('div', 'edge-statement');
+    statement.append(make('span', 'edge-symbol', edge.type === 'spannt' ? '↔' : '→'));
+    statement.append(make('span', 'type-pill pill-' + edge.type, edge.label));
+    statement.append(conceptButton(to.id));
+    const clear = make('button', 'clear-focus', 'Fokus aufheben');
+    clear.type = 'button';
+    clear.addEventListener('click', clearSelection);
+    panel.append(fr, statement, make('p', 'why', edge.why));
+    panel.append(clear);
+    const links = make('p', 'muted');
+    links.style.marginTop = '14px';
+    links.append(document.createTextNode('Im Register: '));
+    const link = make('a', 'open-link', 'beziehungen.md');
+    link.href = 'beziehungen.md';
+    links.append(link);
+    panel.append(links);
+  }
+  function renderPanel() {
+    if (state.edge !== null) {
+      renderEdgePanel(relations[state.edge]);
+    } else if (state.node !== null) {
+      renderNodePanel(concepts.get(state.node));
+    } else {
+      renderEmptyPanel();
+    }
+  }
+
+  document.querySelectorAll('.node').forEach(node => {
+    const id = node.dataset.node;
+    node.addEventListener('click', event => {
+      event.stopPropagation();
+      selectNode(id);
+    });
+    node.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectNode(id);
+      }
+    });
+  });
+  document.querySelectorAll('.edge-group').forEach(group => {
+    const index = Number(group.dataset.edge);
+    group.addEventListener('click', event => {
+      event.stopPropagation();
+      selectEdge(index);
+    });
+  });
+  svg.addEventListener('click', event => {
+    if (event.target === svg || event.target.classList.contains('cluster-bg')) clearSelection();
+  });
+  document.querySelectorAll('.filter-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const type = button.dataset.type;
+      if (type === 'all') {
+        state.types = new Set(ALL_TYPES);
+      } else {
+        if (state.types.has(type)) state.types.delete(type);
+        else state.types.add(type);
+        if (!state.types.size) state.types.add(type);
+      }
+      syncFilters();
+      applyFocus();
+    });
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    state.node = null;
+    state.edge = null;
+    state.types = new Set(ALL_TYPES);
+    syncFilters();
+    applyFocus();
+    renderPanel();
+  });
+  syncFilters();
+  applyFocus();
+  renderPanel();
+  </script>
+</body>
+</html>

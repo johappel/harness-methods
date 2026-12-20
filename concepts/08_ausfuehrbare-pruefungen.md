@@ -1,0 +1,57 @@
+---
+type: concept
+id: ausfuehrbare-pruefungen
+titel: "08 Ausführbare Prüfungen – Fertig heißt bestanden"
+cluster: qualitaet
+reife: bewaehrt
+beleglage: mittel
+status: aktuell
+aktualisiert: 2026-12-20
+quellen: [claude-code, openai-harness, dora-2025]
+---
+# 08 Ausführbare Prüfungen – Fertig heißt bestanden
+
+> **Kurz gesagt:** Ein Agent ist erst fertig, wenn ein unabhängiges Signal –
+> Test, Build, Linter oder Laufzeitprüfung – den Zielzustand bestätigt, nicht
+> wenn seine Antwort überzeugend klingt.
+
+## Worum es geht
+
+Claude Code hält an, sobald die Arbeit „fertig aussieht“. Gibt man ihm dagegen
+eine Prüfung mit Bestehen/Fehlschlagen, kann es die Schleife aus Ändern, Prüfen,
+Lesen und Nachbessern selbst schließen
+([Quelle](../sources/claude-code.md#kernaussagen)). Im OpenAI-Bericht nutzen
+Agenten Tests, Linter, CI, Browsersteuerung sowie Logs und Metriken, um Bugs zu
+reproduzieren und Fixes zu belegen. Ausführbare Prüfungen verwandeln
+Absichtserklärungen in überprüfbare Fakten und entlasten menschliche Reviews
+von mechanischer Fehlersuche.
+
+## So setzt man es um
+
+1. **„Fertig“ definieren:** Welche genauen Befehle müssen grün sein? Welche
+   Abnahmekriterien aus der Spezifikation werden wodurch geprüft?
+2. **Reproduzieren vor reparieren:** Bei einem Fehler zuerst einen
+   fehlschlagenden Test oder eine reproduzierbare Prüfung schreiben, dann die
+   kleinste Änderung machen und den Test grün laufen lassen.
+3. **Prüfpyramide nutzen:** Schnelle Format-, Typ- und Unit-Prüfungen zuerst,
+   danach Integration, End-to-End-Verhalten und bei Bedarf Laufzeit- oder
+   Lastgrenzen. Kritische Nutzerpfade auch wirklich in der laufenden Anwendung prüfen.
+4. **Prüfungen nicht weichspülen:** Tests nicht löschen, überspringen oder
+   Erwartungen anpassen, nur damit der Agent fertig wird. Änderungen an Tests
+   sind Teil des Reviews.
+5. **Flakiness und Lücken sichtbar halten:** Wiederholte Fehlschläge,
+   ungetestete Annahmen und nicht abgedeckte Spezifikationspunkte dokumentieren.
+
+## Wo es endet
+
+Tests können falsch, unvollständig oder selbst KI-generiert sein. Ein Agent kann
+auf einen Test hin optimieren, ohne die Absicht zu erfüllen. Grüne Tests
+beweisen weder Sicherheit noch Nutzerwert noch Wartbarkeit. Mehr Prüfungen
+kosten Zeit und Rechenleistung. Claude- und OpenAI-Dokumente sind
+Praxiserfahrungen, kein Nachweis, dass Tests allein ausreichen.
+
+## Belege und Verbindungen
+
+- [Claim: Durchsatz und Instabilität](../claims/durchsatz-und-instabilitaet.md)
+- [Quelle: Claude Code Best Practices](../sources/claude-code.md) · [OpenAI Harness Engineering](../sources/openai-harness.md) · [DORA 2025](../sources/dora-2025.md)
+- [02 Spec-first](02_spec-first.md) · [06 Architektur-Invarianten](06_architektur-invarianten.md) · [09 Deterministische Leitplanken](09_deterministische-leitplanken.md) · [10 Sicherheit als Pflichtprüfung](10_sicherheit-als-pflichtpruefung.md) · [11 Menschliche Verantwortung](11_menschliche-verantwortung.md)

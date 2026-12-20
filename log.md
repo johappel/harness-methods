@@ -1,0 +1,50 @@
+# Pflege-Log
+
+Chronologisches Protokoll abgeschlossener Pflegefälle. Einträge werden von
+[02_anwenden](pflege/02_anwenden/CONTEXT.md) angehängt; die Prüfung steht im
+jeweiligen Vorgang und in [_meta/check.md](_meta/check.md).
+
+## 2026-12-20 — 2026-12-20-agenten-schwaerme-mehr-agenten-nur-fuer-unabhaen
+
+- **Änderung:** Neues Konzept „15 Agenten-Schwärme – Mehr Agenten nur für
+  unabhängige Arbeit“ mit neuer Quelle `anthropic-multiagent`, acht Claims,
+  fünf typisierten Beziehungen und Routenverweisen; `_tools/index.py` um zwei
+  Darstellungseinträge für den neuen Knoten ergänzt (Nachtrag vom getrennten
+  Prüf-Agenten freigegeben); `CONTEXT.md` nennt 43 Beziehungen, und beide
+  Vorschaubilder (`_meta/beziehungen-vorschau.png`, `_meta/viz-vorschau.png`)
+  wurden aus den neu gebauten HTML-Dateien neu erzeugt (weiterer Nachtrag).
+- **Dateien:** `concepts/15_agenten-schwaerme.md`, `sources/anthropic-multiagent.md`,
+  `sources/raw/anthropic-multiagent.md`, die acht Claims in `claims/`, Register,
+  `CONTEXT.md`, Konzepte 03 und 14, `_tools/index.py`, neu gebaute Kataloge und
+  Visualisierungen.
+- **Prüfung:** `python -I _tools/check.py` – PASS: 44 veröffentlichte Notizen,
+  40 Blockzitate, 43 typisierte Beziehungen, 15 Konzeptknoten, 0 Fehler.
+- **Freigabe:** getrennter Prüf-Agent `pruefer`, 2026-12-20; zwei Auflagen
+  erfüllt (achter Claim `schwarm-eval`; Wortlautpräzisierungen).
+- **Nachkontrolle:** erste Runde FAIL wegen zweier Altstände (Zahl 38 in
+  `CONTEXT.md`, veraltete Vorschaubilder); drei freigegebene Korrekturen
+  umgesetzt; abschließende Runde **PASS** durch `pruefer`, 2026-12-20.
+
+## 2026-12-20 — 2026-12-20-icm-als-eigenes-konzept
+
+- **Änderung:** Neues Konzept „16 Interpretable Context Methodology (ICM) –
+  Ordnerstruktur als Orchestrierung“ mit neuer Quelle `icm-paper`, vier
+  Claims, fünf typisierten Beziehungen und einem Routenverweis; Konzept 14
+  verlinkt nun auf das neue Konzept; `_tools/index.py` um zwei
+  Darstellungseinträge für den neuen Knoten ergänzt; `CONTEXT.md` nennt
+  16 Konzepte und 48 Beziehungen; beide Vorschaubilder aus den neu gebauten
+  HTML-Dateien neu erzeugt.
+- **Dateien:** `concepts/16_interpretable-context-methodology.md`,
+  `sources/icm-paper.md`, `sources/raw/icm-paper.md`, die vier neuen Claims
+  in `claims/`, `_meta/beziehungen.md`, `CONTEXT.md`,
+  `concepts/14_graph-orchestrierung.md`, `_tools/index.py`, neu gebaute
+  Kataloge und Visualisierungen.
+- **Prüfung:** `python -I _tools/check.py` – PASS: 50 veröffentlichte Notizen,
+  53 Blockzitate, 48 typisierte Beziehungen, 16 Konzeptknoten im Linkgraphen,
+  0 Fehler.
+- **Freigabe:** getrennter Prüf-Agent `pruefer`, 2026-12-20; drei Auflagen
+  erfüllt (alle fünf Prinzipien im Rohauszug; Delegation in Konzept 16 nicht
+  ausgeschlossen; Evidenz- und Grenzaussagen als Autorenaussagen attributiert
+  und die fünf Schichten an `icm-stufenvertrag` angebunden).
+- **Nachkontrolle:** **PASS** durch `pruefer`, 2026-12-20; Delta vollständig,
+  keine unfreigegebene Änderung, beide Vorschauen aktuell und visuell geprüft.
