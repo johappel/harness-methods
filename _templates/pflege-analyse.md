@@ -1,7 +1,7 @@
 ---
 type: pflege-analyse
 id: <id>
-status: wartet_auf_freigabe
+status: vorschlag
 analysiert: YYYY-MM-DD
 auftrag: "../../anfragen/<id>.md"
 ---
@@ -42,11 +42,8 @@ und Querschnittsanliegen prüfen.>
 
 <Erwarteter Umfang, betroffene Leserouten, Prüfrisiken.>
 
-## Freigabe
+## Übergabe
 
-<!-- Diesen Abschnitt füllt ausschließlich die freigebende Person oder ein getrennt benannter Prüf-Agent aus. -->
-
-entscheidung: offen
-freigegeben_von:
-freigegeben_am:
-anmerkung:
+Der aktuelle Entscheidungsstand dieses Vorschlags steht im Entscheidungsblatt
+`../../entscheidungen/<id>.md`. Die Analyse ist die angebotene Fassung; ihre
+Freigabe wird nicht mehr in diesem Dokument eingetragen.

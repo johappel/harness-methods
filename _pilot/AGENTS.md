@@ -55,7 +55,9 @@ Diese Anleitung gilt für den Testbetrieb unter `_pilot/`. Die Landkarte steht i
      `pflege/anfragen/<id>.md` ausfüllen und auf die Pilotbelege verlinken;
    - die Stufe 01_analyse nach ihrem Vertrag ausführen;
      `pflege/01_analyse/output/<id>.md` aus der Vorlage schreiben,
-     `status: wartet_auf_freigabe`, `## Freigabe` bleibt `entscheidung: offen`;
+     `status: vorschlag`, und das Entscheidungsblatt
+     `pflege/entscheidungen/<id>.md` nach seinem Vertrag anlegen;
+     dort `status: wartet_auf_freigabe`;
    - in `Auftraege/<id>/auftrag.md` das Feld `uebernahme` auf den Pfad der
      Analyse setzen und in `auftrag.md` und im Abschlussbericht unter
      „Übernahme“ den Pflegefall verlinken;

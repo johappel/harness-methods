@@ -2,7 +2,7 @@
 type: pflege-auftrag
 id: 2026-12-20-icm-als-eigenes-konzept
 titel: "ICM als eigenes Konzept"
-status: neu
+status: eingegangen
 erstellt: 2026-12-20
 ausloeser: "Nutzerhinweis am 2026-12-20: ICM gehört mit zu den Methoden und sollte als eigenes Konzept im Bestand erwähnt werden."
 betroffen: [interpretable-context-methodology]

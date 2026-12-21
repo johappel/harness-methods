@@ -41,7 +41,7 @@ Außerhalb von `_pilot/` wurde nichts geändert. Es gab keinen Versand und keine
 - Die Wissensnotizen, Quellen, Claims und Beziehungen des Bundles wurden nicht geändert; ein Übernahmevorschlag liegt getrennt davon als Pflegefall vor.
 
 ## Übernahme in den Wissensbestand
-- [Übernahmevorschlag: LLM-Wiki als Konzept aufnehmen](../../pflege/01_analyse/output/2026-12-20-llm-wiki-als-konzept-aufnehmen.md) – Pflegefall `2026-12-20-llm-wiki-als-konzept-aufnehmen`; Status `wartet_auf_freigabe`, `## Freigabe` noch offen. Der Vorschlag nennt Quellen, Claims, Konzept und Beziehungen als Delta; angewendet ist nichts.
+- [Übernahmevorschlag: LLM-Wiki als Konzept aufnehmen](../../pflege/01_analyse/output/2026-12-20-llm-wiki-als-konzept-aufnehmen.md) – Pflegefall `2026-12-20-llm-wiki-als-konzept-aufnehmen`; [Entscheidungsblatt](../../pflege/entscheidungen/2026-12-20-llm-wiki-als-konzept-aufnehmen.md) mit Status `wartet_auf_freigabe`. Der Vorschlag nennt Quellen, Claims, Konzept und Beziehungen als Delta; angewendet ist nichts.
 
 ## Nächster Schritt
 Ein Mensch kann den Übernahmevorschlag prüfen und über die Freigabe entscheiden; außerdem sind die beiden Prüfhinweise offen. Ein Vollausbau ist nach der Einschätzung derzeit nicht nötig; falls ein Wiki-Versuch erwogen wird, sollte der Mensch ihn zuvor auf einen kleinen, getrennt geführten Test mit ausdrücklichen Kriterien und unter Beibehaltung von `check.md`, Entscheidungen und menschlicher Verantwortung begrenzen.

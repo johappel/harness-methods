@@ -1,4 +1,36 @@
 {"root": ".."}
+{"node": "_pilot/_shared/CONTEXT.md", "type": "", "title": "Geteiltes Referenzmaterial", "description": "", "tags": ""}
+{"node": "_pilot/_vorlagen/abschlussbericht.md", "type": "", "title": "Abschlussbericht – <Titel des Auftrags>", "description": "", "tags": ""}
+{"node": "_pilot/_vorlagen/CONTEXT.md", "type": "", "title": "Vorlagen", "description": "", "tags": ""}
+{"node": "_pilot/_vorlagen/eingang.md", "type": "", "title": "Kurztitel des Eingangs", "description": "", "tags": ""}
+{"node": "_pilot/_vorlagen/entscheidung.md", "type": "", "title": "<Kurzfrage in einer Zeile>", "description": "", "tags": ""}
+{"node": "_pilot/_vorlagen/lauf.md", "type": "", "title": "Lauf <YYYYMMDD-HHMMSS>", "description": "", "tags": ""}
+{"node": "_pilot/_vorlagen/pruefhinweis.md", "type": "", "title": "<Kurzer Befund>", "description": "", "tags": ""}
+{"node": "_pilot/Abschluesse/20261220-llm-wiki-abgleich.md", "type": "", "title": "Abschlussbericht – Wie weit passt LLM-Wiki zu den Konzepten in harness-methods?", "description": "", "tags": ""}
+{"node": "_pilot/AGENTS.md", "type": "", "title": "Pilot – ein Lauf", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/20261220-llm-wiki-abgleich/01_verstehen/check.md", "type": "", "title": "check", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/20261220-llm-wiki-abgleich/01_verstehen/CONTEXT.md", "type": "", "title": "01 Verstehen", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/20261220-llm-wiki-abgleich/01_verstehen/output/verstaendnis.md", "type": "", "title": "Verständnis – 20261220-llm-wiki-abgleich", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/20261220-llm-wiki-abgleich/02_bearbeiten/check.md", "type": "", "title": "check", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/20261220-llm-wiki-abgleich/02_bearbeiten/CONTEXT.md", "type": "", "title": "02 Bearbeiten", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/20261220-llm-wiki-abgleich/02_bearbeiten/output/llm-wiki-abgleich.md", "type": "", "title": "LLM-Wiki – belegter Abgleich mit harness-methods", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/20261220-llm-wiki-abgleich/03_abschluss/check.md", "type": "", "title": "check", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/20261220-llm-wiki-abgleich/03_abschluss/CONTEXT.md", "type": "", "title": "03 Abschluss", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/20261220-llm-wiki-abgleich/auftrag.md", "type": "", "title": "20261220-llm-wiki-abgleich – Wie weit passt LLM-Wiki zu den Konzepten in harness-methods?", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/20261220-llm-wiki-abgleich/CONTEXT.md", "type": "", "title": "Auftrag – Landkarte und Stufen", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/_vorlage/01_verstehen/CONTEXT.md", "type": "", "title": "01 Verstehen", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/_vorlage/02_bearbeiten/CONTEXT.md", "type": "", "title": "02 Bearbeiten", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/_vorlage/03_abschluss/CONTEXT.md", "type": "", "title": "03 Abschluss", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/_vorlage/auftrag.md", "type": "", "title": "<ID> – <TITEL>", "description": "", "tags": ""}
+{"node": "_pilot/Auftraege/_vorlage/CONTEXT.md", "type": "", "title": "Auftrag – Landkarte und Stufen", "description": "", "tags": ""}
+{"node": "_pilot/beispiele/CONTEXT.md", "type": "", "title": "Beispiele", "description": "", "tags": ""}
+{"node": "_pilot/beispiele/pitch-test.md", "type": "", "title": "Testauftrag – Pitch-Skizze", "description": "", "tags": ""}
+{"node": "_pilot/CONTEXT.md", "type": "", "title": "Pilot – Eingang, Entscheidung, Abschluss", "description": "", "tags": ""}
+{"node": "_pilot/Eingang/verarbeitet/20261220-llm-wiki-abgleich.md", "type": "", "title": "Wie weit passt LLM-Wiki zu den Konzepten in harness-methods?", "description": "", "tags": ""}
+{"node": "_pilot/Laeufe/20261220-143952.md", "type": "", "title": "Lauf 20261220-143952", "description": "", "tags": ""}
+{"node": "_pilot/Pruefhinweise/offen/20261220-llm-wiki-abgleich--01.md", "type": "", "title": "Nutzenversprechen von LLM-Wiki sind nicht empirisch belegt", "description": "", "tags": ""}
+{"node": "_pilot/Pruefhinweise/offen/20261220-llm-wiki-abgleich--02.md", "type": "", "title": "Begriffsumfang: nur Karpathys Idea File geprüft", "description": "", "tags": ""}
+{"node": "_pilot/UEBERSICHT.md", "type": "", "title": "Pilot – Übersicht", "description": "", "tags": ""}
 {"node": "AGENTS.md", "type": "", "title": "KI-gestützte Softwareentwicklung – Einstieg", "description": "", "tags": ""}
 {"node": "CLAUDE.md", "type": "", "title": "CLAUDE", "description": "", "tags": ""}
 {"node": "concepts/01_produktabsicht.md", "type": "concept", "title": "01 Produktabsicht – Nutzen vor Code", "description": "", "tags": ""}
@@ -23,6 +55,60 @@
 {"node": "GEMINI.md", "type": "", "title": "GEMINI", "description": "", "tags": ""}
 {"node": "log.md", "type": "", "title": "Pflege-Log", "description": "", "tags": ""}
 {"node": "README.md", "type": "", "title": "Einstieg", "description": "", "tags": ""}
+{"edge": ["_pilot/_shared/CONTEXT.md", "_pilot/CONTEXT.md"]}
+{"edge": ["_pilot/_vorlagen/CONTEXT.md", "_pilot/_vorlagen/eingang.md"]}
+{"edge": ["_pilot/_vorlagen/CONTEXT.md", "_pilot/_vorlagen/entscheidung.md"]}
+{"edge": ["_pilot/_vorlagen/CONTEXT.md", "_pilot/_vorlagen/pruefhinweis.md"]}
+{"edge": ["_pilot/_vorlagen/CONTEXT.md", "_pilot/_vorlagen/abschlussbericht.md"]}
+{"edge": ["_pilot/_vorlagen/CONTEXT.md", "_pilot/_vorlagen/lauf.md"]}
+{"edge": ["_pilot/_vorlagen/CONTEXT.md", "pflege/CONTEXT.md"]}
+{"edge": ["_pilot/Abschluesse/20261220-llm-wiki-abgleich.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/02_bearbeiten/output/llm-wiki-abgleich.md"]}
+{"edge": ["_pilot/Abschluesse/20261220-llm-wiki-abgleich.md", "_pilot/Eingang/verarbeitet/20261220-llm-wiki-abgleich.md"]}
+{"edge": ["_pilot/Abschluesse/20261220-llm-wiki-abgleich.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/CONTEXT.md"]}
+{"edge": ["_pilot/Abschluesse/20261220-llm-wiki-abgleich.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/auftrag.md"]}
+{"edge": ["_pilot/Abschluesse/20261220-llm-wiki-abgleich.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/01_verstehen/output/verstaendnis.md"]}
+{"edge": ["_pilot/Abschluesse/20261220-llm-wiki-abgleich.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/01_verstehen/check.md"]}
+{"edge": ["_pilot/Abschluesse/20261220-llm-wiki-abgleich.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/02_bearbeiten/check.md"]}
+{"edge": ["_pilot/Abschluesse/20261220-llm-wiki-abgleich.md", "_pilot/Pruefhinweise/offen/20261220-llm-wiki-abgleich--01.md"]}
+{"edge": ["_pilot/Abschluesse/20261220-llm-wiki-abgleich.md", "_pilot/Pruefhinweise/offen/20261220-llm-wiki-abgleich--02.md"]}
+{"edge": ["_pilot/Abschluesse/20261220-llm-wiki-abgleich.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/03_abschluss/check.md"]}
+{"edge": ["_pilot/Abschluesse/20261220-llm-wiki-abgleich.md", "pflege/01_analyse/output/2026-12-20-llm-wiki-als-konzept-aufnehmen.md"]}
+{"edge": ["_pilot/Abschluesse/20261220-llm-wiki-abgleich.md", "pflege/entscheidungen/2026-12-20-llm-wiki-als-konzept-aufnehmen.md"]}
+{"edge": ["_pilot/AGENTS.md", "_pilot/CONTEXT.md"]}
+{"edge": ["_pilot/AGENTS.md", "_pilot/_vorlagen/CONTEXT.md"]}
+{"edge": ["_pilot/AGENTS.md", "pflege/CONTEXT.md"]}
+{"edge": ["_pilot/AGENTS.md", "pflege/01_analyse/CONTEXT.md"]}
+{"edge": ["_pilot/Auftraege/20261220-llm-wiki-abgleich/auftrag.md", "_pilot/Abschluesse/20261220-llm-wiki-abgleich.md"]}
+{"edge": ["_pilot/Auftraege/20261220-llm-wiki-abgleich/auftrag.md", "_pilot/Pruefhinweise/offen/20261220-llm-wiki-abgleich--01.md"]}
+{"edge": ["_pilot/Auftraege/20261220-llm-wiki-abgleich/auftrag.md", "_pilot/Pruefhinweise/offen/20261220-llm-wiki-abgleich--02.md"]}
+{"edge": ["_pilot/Auftraege/20261220-llm-wiki-abgleich/auftrag.md", "pflege/01_analyse/output/2026-12-20-llm-wiki-als-konzept-aufnehmen.md"]}
+{"edge": ["_pilot/Auftraege/20261220-llm-wiki-abgleich/auftrag.md", "pflege/entscheidungen/2026-12-20-llm-wiki-als-konzept-aufnehmen.md"]}
+{"edge": ["_pilot/Auftraege/20261220-llm-wiki-abgleich/CONTEXT.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/auftrag.md"]}
+{"edge": ["_pilot/Auftraege/20261220-llm-wiki-abgleich/CONTEXT.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/01_verstehen/CONTEXT.md"]}
+{"edge": ["_pilot/Auftraege/20261220-llm-wiki-abgleich/CONTEXT.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/02_bearbeiten/CONTEXT.md"]}
+{"edge": ["_pilot/Auftraege/20261220-llm-wiki-abgleich/CONTEXT.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/03_abschluss/CONTEXT.md"]}
+{"edge": ["_pilot/Auftraege/_vorlage/CONTEXT.md", "_pilot/Auftraege/_vorlage/auftrag.md"]}
+{"edge": ["_pilot/Auftraege/_vorlage/CONTEXT.md", "_pilot/Auftraege/_vorlage/01_verstehen/CONTEXT.md"]}
+{"edge": ["_pilot/Auftraege/_vorlage/CONTEXT.md", "_pilot/Auftraege/_vorlage/02_bearbeiten/CONTEXT.md"]}
+{"edge": ["_pilot/Auftraege/_vorlage/CONTEXT.md", "_pilot/Auftraege/_vorlage/03_abschluss/CONTEXT.md"]}
+{"edge": ["_pilot/beispiele/CONTEXT.md", "_pilot/beispiele/pitch-test.md"]}
+{"edge": ["_pilot/CONTEXT.md", "_pilot/AGENTS.md"]}
+{"edge": ["_pilot/CONTEXT.md", "pflege/CONTEXT.md"]}
+{"edge": ["_pilot/CONTEXT.md", "pflege/01_analyse/CONTEXT.md"]}
+{"edge": ["_pilot/CONTEXT.md", "_pilot/beispiele/pitch-test.md"]}
+{"edge": ["_pilot/Laeufe/20261220-143952.md", "_pilot/Eingang/verarbeitet/20261220-llm-wiki-abgleich.md"]}
+{"edge": ["_pilot/Laeufe/20261220-143952.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/auftrag.md"]}
+{"edge": ["_pilot/Laeufe/20261220-143952.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/02_bearbeiten/output/llm-wiki-abgleich.md"]}
+{"edge": ["_pilot/Laeufe/20261220-143952.md", "_pilot/Abschluesse/20261220-llm-wiki-abgleich.md"]}
+{"edge": ["_pilot/Laeufe/20261220-143952.md", "_pilot/Pruefhinweise/offen/20261220-llm-wiki-abgleich--01.md"]}
+{"edge": ["_pilot/Laeufe/20261220-143952.md", "_pilot/Pruefhinweise/offen/20261220-llm-wiki-abgleich--02.md"]}
+{"edge": ["_pilot/UEBERSICHT.md", "_pilot/CONTEXT.md"]}
+{"edge": ["_pilot/UEBERSICHT.md", "_meta/entscheidungen.md"]}
+{"edge": ["_pilot/UEBERSICHT.md", "_pilot/Auftraege/20261220-llm-wiki-abgleich/auftrag.md"]}
+{"edge": ["_pilot/UEBERSICHT.md", "_pilot/Pruefhinweise/offen/20261220-llm-wiki-abgleich--01.md"]}
+{"edge": ["_pilot/UEBERSICHT.md", "_pilot/Pruefhinweise/offen/20261220-llm-wiki-abgleich--02.md"]}
+{"edge": ["_pilot/UEBERSICHT.md", "_pilot/Abschluesse/20261220-llm-wiki-abgleich.md"]}
+{"edge": ["_pilot/UEBERSICHT.md", "_pilot/Laeufe/20261220-143952.md"]}
 {"edge": ["AGENTS.md", "CONTEXT.md"]}
 {"edge": ["AGENTS.md", "concepts/01_produktabsicht.md"]}
 {"edge": ["AGENTS.md", "concepts/12_pflege-durch-reparatur.md"]}
@@ -36,6 +122,9 @@
 {"edge": ["AGENTS.md", "pflege/CONTEXT.md"]}
 {"edge": ["AGENTS.md", "_meta/check.md"]}
 {"edge": ["AGENTS.md", "_meta/schema.md"]}
+{"edge": ["AGENTS.md", "_pilot/AGENTS.md"]}
+{"edge": ["AGENTS.md", "_pilot/CONTEXT.md"]}
+{"edge": ["AGENTS.md", "_meta/entscheidungen.md"]}
 {"edge": ["CLAUDE.md", "AGENTS.md"]}
 {"edge": ["concepts/01_produktabsicht.md", "sources/dora-ai-capabilities.md"]}
 {"edge": ["concepts/01_produktabsicht.md", "claims/ki-als-verstaerker.md"]}
@@ -92,7 +181,10 @@
 {"edge": ["concepts/07_autonomiestufen.md", "concepts/11_menschliche-verantwortung.md"]}
 {"edge": ["concepts/07_autonomiestufen.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "sources/claude-code.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/autoresearch-mechanik.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/autoresearch-kein-llm-wiki-bezug.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/durchsatz-und-instabilitaet.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "sources/autoresearch.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "sources/openai-harness.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "sources/dora-2025.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "concepts/02_spec-first.md"]}
@@ -219,6 +311,7 @@
 {"edge": ["CONTEXT.md", "concepts/_index.md"]}
 {"edge": ["CONTEXT.md", "_meta/beziehungen.md"]}
 {"edge": ["CONTEXT.md", "_meta/schema.md"]}
+{"edge": ["CONTEXT.md", "_meta/entscheidungen.md"]}
 {"edge": ["CONTEXT.md", "pflege/CONTEXT.md"]}
 {"edge": ["CONTEXT.md", "log.md"]}
 {"edge": ["CONTEXT.md", "concepts/01_produktabsicht.md"]}
@@ -243,3 +336,4 @@
 {"edge": ["log.md", "_meta/check.md"]}
 {"edge": ["README.md", "AGENTS.md"]}
 {"edge": ["README.md", "CONTEXT.md"]}
+{"edge": ["README.md", "_meta/entscheidungen.md"]}

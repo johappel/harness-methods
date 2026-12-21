@@ -48,3 +48,10 @@ jeweiligen Vorgang und in [_meta/check.md](_meta/check.md).
   und die fünf Schichten an `icm-stufenvertrag` angebunden).
 - **Nachkontrolle:** **PASS** durch `pruefer`, 2026-12-20; Delta vollständig,
   keine unfreigegebene Änderung, beide Vorschauen aktuell und visuell geprüft.
+
+## 2026-12-21 — 2026-12-21-forschungsfrage-autoresearch-mechanik-fuer-llm-w
+
+- **Änderung:** Quelle `autoresearch` mit Rohauszug, zwei Claims (Messwert-Schleife; kein Bezug zum LLM-Wiki im Textbestand) und ein Absatz mit zwei Verweisen in Konzept 08 „Wo es endet“.
+- **Dateien:** `sources/autoresearch.md`, `sources/raw/autoresearch.md`, `claims/autoresearch-mechanik.md`, `claims/autoresearch-kein-llm-wiki-bezug.md`, `concepts/08_ausfuehrbare-pruefungen.md`, neu gebaute Kataloge und Visualisierungen.
+- **Prüfung:** `check.py` PASS (53 Notizen, 57 Blockzitate, 48 Beziehungen, 16 Konzeptknoten, 0 Fehler). `links.py` meldet drei vorhandene defekte Verweise in `_pilot/`, außerhalb dieses Falls.
+- **Freigabe:** Joachim, Revision 1, 2026-12-21. Nachkontrolle durch Mensch oder Prüf-Agent ausstehend.

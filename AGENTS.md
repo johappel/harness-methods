@@ -41,6 +41,13 @@ getrennte Regale, prüfbare Notizen, ein Gedanke pro Konzept.
   Sinnebene ist redaktionell und keine automatische Ableitung aus Ordnern.
 - Semantische Änderungen am Bestand laufen über die [Pflege-Pipeline](pflege/CONTEXT.md);
   erst Analyse, dann dokumentierte Freigabe, dann Anwendung und Prüfung.
+- Menschliche Gates werden aktiv vorgelegt: Beginnt ein interaktiver Chat ohne
+  konkreten Auftrag, zuerst [_meta/entscheidungen.md](_meta/entscheidungen.md)
+  lesen und offene Pflegeentscheidungen aktiv vorlegen; offene Freigaben mit
+  Prüfstand-Link und A/B/C nennen. Ohne
+  dokumentierte Antwort nicht fortfahren; der Agent gibt nie selbst frei. Nach
+  der Freigabe darf er die nächste Stufe im selben Lauf ausführen oder an einen
+  Subagenten delegieren. Einzelheiten: [Pflegevertrag](pflege/CONTEXT.md#entscheidungsdialog).
 - Keine Fakten erfinden: Fehlt ein Beleg, bleibt die Aussage als Lücke markiert.
 - Vor Änderungen die passende Vorlage aus `_templates/` verwenden. Danach die
   Befehle unter [Prüfung und Pflege](CONTEXT.md#prüfung-und-pflege) ausführen.

@@ -18,6 +18,7 @@ _SPEC = importlib.util.spec_from_file_location("icm_index", _INDEX_PATH)
 assert _SPEC is not None and _SPEC.loader is not None
 _INDEX = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_INDEX)
+_DECISIONS = _INDEX._DECISIONS
 
 ROOT = _INDEX.ROOT
 first_heading = _INDEX.first_heading
@@ -84,8 +85,10 @@ def check_entry_files() -> None:
         "AGENTS.md", "CONTEXT.md", "CLAUDE.md", "GEMINI.md",
         "_meta/schema.md", "_templates/concept.md", "_templates/source.md",
         "_templates/claim.md", "_templates/quelle-raw.md",
+        "_templates/pflege-entscheidung.md",
         "_meta/beziehungen.md", "_meta/graph.jsonl", "_meta/viz.html",
         "_tools/links.py", "_tools/viz.py", "_tools/new_pflegefall.py",
+        "_tools/entscheidungen.py",
         "log.md", "pflege/CONTEXT.md", "pflege/01_analyse/CONTEXT.md",
         "pflege/02_anwenden/CONTEXT.md",
         "_templates/pflege-auftrag.md", "_templates/pflege-analyse.md",
@@ -384,8 +387,9 @@ def write_report(
             "",
             "Geprüft wurden Pflichtfelder, Statuswerte, Querverweise, relative Links",
             "und Anker, Blockzitate gegen Rohauszüge, Index- und Visualisierungsgleichheit,",
-            "das Beziehungsregister, den Abgleich des ICM-Linkgraphen mit den Konzepten",
-            "sowie die Länge von `AGENTS.md`. Die inhaltliche Fairness der Paraphrasen",
+            "das Beziehungsregister, der Abgleich des ICM-Linkgraphen mit den Konzepten,",
+            "die Pflege-Entscheidungen samt Revisionsbindung sowie die Länge von",
+            "`AGENTS.md`. Die inhaltliche Fairness der Paraphrasen",
             "und Beziehungsbegründungen prüft zusätzlich eine Person (siehe Regalverträge).",
             "",
         ]
@@ -409,6 +413,8 @@ def main() -> int:
     relation_count = check_relations()
     structural_count = check_structural_graph()
     check_indexes()
+    for message in _DECISIONS.validate_all():
+        fail(message)
     write_report(published, quote_count, relation_count, structural_count)
     if ERRORS:
         print(f"FAIL – {len(ERRORS)} Fehler (siehe _meta/check.md)")

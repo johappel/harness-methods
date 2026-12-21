@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import html
+import importlib.util
 import json
 import math
 import re
@@ -12,6 +13,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
+_DECISIONS_PATH = Path(__file__).resolve().with_name("entscheidungen.py")
+_DECISIONS_SPEC = importlib.util.spec_from_file_location("icm_entscheidungen", _DECISIONS_PATH)
+assert _DECISIONS_SPEC is not None and _DECISIONS_SPEC.loader is not None
+_DECISIONS = importlib.util.module_from_spec(_DECISIONS_SPEC)
+_DECISIONS_SPEC.loader.exec_module(_DECISIONS)
 SHELVES = ("sources", "claims", "concepts")
 SHELF_TITLES = {"sources": "Quellen", "claims": "Claims", "concepts": "Konzepte"}
 RELATION_ORDER = ("baut_auf", "bedacht_in", "verstaerkt", "spannt")
@@ -855,6 +861,7 @@ def render_all() -> dict[str, str]:
     files = {f"{shelf}/_index.md": render_index(shelf) for shelf in SHELVES}
     files["_meta/beziehungen.svg"] = render_relations_svg()
     files["_meta/beziehungen.html"] = render_relations_html()
+    files["_meta/entscheidungen.md"] = _DECISIONS.render_overview()
     return files
 
 

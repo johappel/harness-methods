@@ -50,8 +50,18 @@ beweisen weder Sicherheit noch Nutzerwert noch Wartbarkeit. Mehr Prüfungen
 kosten Zeit und Rechenleistung. Claude- und OpenAI-Dokumente sind
 Praxiserfahrungen, kein Nachweis, dass Tests allein ausreichen.
 
+Eine Messwert-Schleife wie in `karpathy/autoresearch` braucht einen festen
+Maßstab, den der Agent nicht ändern kann
+([Claim: Messwert-Schleife](../claims/autoresearch-mechanik.md)). Ein
+Wissensbestand hat meist keinen Messwert dieser Art; dort bleibt die Prüfung eine
+Rückfrage an Menschen oder an eine externe Quelle. Das Repository verbindet sich
+im Textbefund nicht mit LLM-Wiki
+([Claim: kein Bezug](../claims/autoresearch-kein-llm-wiki-bezug.md)); das ist keine
+Aussage über die Absicht des Autors.
+
 ## Belege und Verbindungen
 
 - [Claim: Durchsatz und Instabilität](../claims/durchsatz-und-instabilitaet.md)
+- [Claim: Messwert-Schleife](../claims/autoresearch-mechanik.md) · [Claim: kein Bezug zum LLM-Wiki](../claims/autoresearch-kein-llm-wiki-bezug.md) · [Quelle: autoresearch](../sources/autoresearch.md)
 - [Quelle: Claude Code Best Practices](../sources/claude-code.md) · [OpenAI Harness Engineering](../sources/openai-harness.md) · [DORA 2025](../sources/dora-2025.md)
 - [02 Spec-first](02_spec-first.md) · [06 Architektur-Invarianten](06_architektur-invarianten.md) · [09 Deterministische Leitplanken](09_deterministische-leitplanken.md) · [10 Sicherheit als Pflichtprüfung](10_sicherheit-als-pflichtpruefung.md) · [11 Menschliche Verantwortung](11_menschliche-verantwortung.md)

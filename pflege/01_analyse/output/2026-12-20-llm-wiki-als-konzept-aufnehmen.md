@@ -1,7 +1,7 @@
 ---
 type: pflege-analyse
 id: 2026-12-20-llm-wiki-als-konzept-aufnehmen
-status: wartet_auf_freigabe
+status: vorschlag
 analysiert: 2026-12-20
 auftrag: "../../anfragen/2026-12-20-llm-wiki-als-konzept-aufnehmen.md"
 ---
@@ -146,11 +146,9 @@ Bestand eine Erfahrung als geprüfte Wirkung auf. Deshalb `beleglage: begrenzt`
 und `reife: aufkommend`. Die Anwendung ist mechanisch prüfbar; die
 inhaltliche Freigabe bleibt eine redaktionelle Entscheidung.
 
-## Freigabe
+## Übergabe
 
-<!-- Diesen Abschnitt füllt ausschließlich die freigebende Person oder ein getrennt benannter Prüf-Agent aus. -->
-
-entscheidung: offen
-freigegeben_von:
-freigegeben_am:
-anmerkung:
+Der aktuelle Entscheidungsstand steht im
+[Entscheidungsblatt](../../entscheidungen/2026-12-20-llm-wiki-als-konzept-aufnehmen.md).
+Dieses Dokument ist der vorgeschlagene Prüfstand; die Freigabe wird nicht mehr
+in der Analyse eingetragen.

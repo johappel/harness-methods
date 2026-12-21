@@ -1,13 +1,14 @@
 <!-- ERZEUGT von _tools/index.py – nicht von Hand bearbeiten. -->
 # Quellen
 
-12 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
+13 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
 
 | Key | Titel | Typ | Datum | Status |
 |---|---|---|---|---|
 | anthropic-context | [Effective context engineering for AI agents](anthropic-context.md) | anbieterdokumentation | 2025-09-29 | geprueft |
 | anthropic-multiagent | [How we built our multi-agent research system](anthropic-multiagent.md) | anbieterdokumentation | 2025-06-13 | geprueft |
 | arxiv-issue-resolution | [Agentic Software Issue Resolution with Large Language Models: A Survey](arxiv-issue-resolution.md) | preprint | 2026-08-06 | geprueft |
+| autoresearch | [karpathy/autoresearch – README und Agenten-Anweisung](autoresearch.md) | anbieterdokumentation | 2026-03 | geprueft |
 | claude-code | [Best practices for Claude Code](claude-code.md) | anbieterdokumentation | 2026-12-19 | geprueft |
 | dora-2025 | [DORA 2025: State of AI-assisted Software Development](dora-2025.md) | forschungsbericht | 2025-09 (Bericht); 2026-03-10 (Analyse) | geprueft |
 | dora-ai-capabilities | [DORA AI Capabilities Model](dora-ai-capabilities.md) | forschungsbericht | 2025-11 | geprueft |

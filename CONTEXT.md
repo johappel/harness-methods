@@ -17,6 +17,8 @@ die Richtung vor, das Repository trägt das Gedächtnis, Prüfungen liefern die 
 - [_meta/beziehungen.md](_meta/beziehungen.md): **kuratierte Sinnebene** – 48
   typisierte, begründete Beziehungen; [interaktive Visualisierung](_meta/beziehungen.html).
 - [_meta/schema.md](_meta/schema.md): Felder, Status, Evidenzstufen und Regeln.
+- [_meta/entscheidungen.md](_meta/entscheidungen.md): **erzeugte Ansicht** der
+  offenen menschlichen Entscheidungen mit Links auf Entscheidungsblätter und Prüfstand.
 - [_templates/](_templates): Vorlagen; [_tools/](_tools): Indexbau, Linkgraph,
   Visualisierung und Prüfung.
 - [pflege/](pflege/CONTEXT.md): zweistufige agentische Pflege-Pipeline für
@@ -106,6 +108,9 @@ lesen.
   und danach `python -I _tools/viz.py _meta/graph.jsonl -o _meta/viz.html`.
   Ohne `--skip` entsteht der Gesamtgraph inklusive Quellen und Claims.
 - **Kataloge und Sinngraph bauen:** `python -I _tools/index.py`
+- **Pflege-Entscheidungen prüfen:** `python -I _tools/entscheidungen.py pruefen`
+  (erzeugt mit `liste` auch `_meta/entscheidungen.md`; `index.py` schreibt sie
+  ebenfalls neu)
 - **Vollständige Prüfung:** `python -I _tools/check.py` (schreibt `_meta/check.md`)
 - Der ICM-Viewer lädt Cytoscape und marked beim Öffnen per CDN; die kuratierte
   Sinnebene und die statische SVG sind offline nutzbar.

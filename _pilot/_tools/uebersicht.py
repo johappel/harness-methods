@@ -78,6 +78,9 @@ def main() -> int:
         "",
         "Leitfaden: [Pilot-Landkarte](CONTEXT.md)",
         "",
+        "Offene Pflegefreigaben außerhalb des Piloten: "
+        "[globale Entscheidungsübersicht](../_meta/entscheidungen.md)",
+        "",
         "## Eingang",
     ]
 
@@ -114,7 +117,7 @@ def main() -> int:
     else:
         lines.append("- keine Aufträge")
 
-    lines.extend(["", "## Offene Entscheidungen"])
+    lines.extend(["", "## Offene Pilotentscheidungen"])
     decisions = visible(ROOT / "Entscheidungen" / "offen")
     pending = [p for p in decisions if frontmatter(p).get("status") != "entschieden"]
     answered = [p for p in decisions if frontmatter(p).get("status") == "entschieden"]

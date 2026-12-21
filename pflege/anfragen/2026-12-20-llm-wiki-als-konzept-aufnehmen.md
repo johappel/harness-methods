@@ -2,7 +2,7 @@
 type: pflege-auftrag
 id: 2026-12-20-llm-wiki-als-konzept-aufnehmen
 titel: "LLM-Wiki als Konzept aufnehmen"
-status: neu
+status: eingegangen
 erstellt: 2026-12-20
 ausloeser: "Übernahmevorschlag nach Pilotauftrag 20261220-llm-wiki-abgleich: Die Nutzerfrage, wie weit LLM-Wiki zu den Konzepten des Bundles passt, soll nicht nur im Pilot beantwortet bleiben."
 betroffen: [kontext-kuratierung, repo-als-gedaechtnis, ausfuehrbare-pruefungen, menschliche-verantwortung, deterministische-leitplanken, interpretable-context-methodology]

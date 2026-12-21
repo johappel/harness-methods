@@ -47,6 +47,7 @@ def main(argv: list[str]) -> int:
         suffix += 1
     for stage in ("01_analyse", "02_anwenden"):
         (ROOT / "pflege" / stage / "output").mkdir(parents=True, exist_ok=True)
+    (ROOT / "pflege" / "entscheidungen").mkdir(parents=True, exist_ok=True)
     text = template.read_text(encoding="utf-8")
     text = (
         text.replace("__ID__", run_id)

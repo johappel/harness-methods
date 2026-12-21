@@ -56,7 +56,7 @@ geführt wird die Übersicht über die Dateien oder auf Nachfrage im Harness.
    `UEBERSICHT.md` zeigt den neuen Stand.
 7. Trägt das Ergebnis allgemein in den Wissensbestand, kann der Agent
    „Übernahme vorschlagen“: Er legt nach den Pflege-Regeln einen Pflegefall an
-   und schreibt die 01-Analyse, die auf Freigabe wartet.
+   und schreibt die 01-Analyse samt Entscheidungsblatt, das auf Freigabe wartet.
 
 Alle Rollen- und Zustandsangaben stehen im Frontmatter der jeweiligen Datei.
 Ein Fakt hat einen Ort; die Stufe schreibt ihre Ergebnisse in `output/`, der
@@ -67,10 +67,10 @@ Abschlussbericht verlinkt sie, statt Inhalte zu kopieren.
 Ein abgeschlossener Auftrag kann einen Übernahmevorschlag auslösen. Der Agent
 legt dann nach den [Pflege-Regeln](../pflege/CONTEXT.md) einen Pflegefall an
 und führt die [01-Analyse](../pflege/01_analyse/CONTEXT.md) bis zur
-Freigabegrenze: `pflege/anfragen/<id>.md` und
-`pflege/01_analyse/output/<id>.md` mit `status: wartet_auf_freigabe` und
-`## Freigabe` → `entscheidung: offen`. Der Vorschlag verlinkt die Pilotbelege,
-statt sie zu kopieren.
+Freigabegrenze: `pflege/anfragen/<id>.md`,
+`pflege/01_analyse/output/<id>.md` und das Entscheidungsblatt
+`pflege/entscheidungen/<id>.md` mit `status: wartet_auf_freigabe`. Der
+Vorschlag verlinkt die Pilotbelege, statt sie zu kopieren.
 
 Das ist der einzige Schreibweg aus dem Pilot in den Bestand hinein. Erst ein
 Mensch (oder ein getrennt benannter Prüf-Agent) erteilt die Freigabe; ein

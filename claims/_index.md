@@ -1,12 +1,14 @@
 <!-- ERZEUGT von _tools/index.py – nicht von Hand bearbeiten. -->
 # Claims
 
-22 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
+24 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
 
 | Claim | Beleglage | Status |
 |---|---|---|
 | [Automatisierte Fehlerbehebung mit LLM-Agenten ist ein aktives Forschungsfeld mit langfristigen, feedbackgetriebenen Aufgaben](agentische-wartung.md) | mittel | geprueft |
 | [Anthropic empfiehlt für bestimmte Subagenten-Ergebnisse persistente Artefakte und nur leichte Verweise an den Lead](artefakt-uebergabe.md) | begrenzt | geprueft |
+| [Das Repository autoresearch nennt keine Wissensbasis oder Wiki; eine Verbindung zum LLM-Wiki steht darin nicht](autoresearch-kein-llm-wiki-bezug.md) | begrenzt | geprueft |
+| [Autoresearch verbessert einen festen, im Agentenlauf unveränderlichen Messwert in einer Schleife: Verbesserung bleibt, Rest wird verworfen](autoresearch-mechanik.md) | begrenzt | geprueft |
 | [Anthropic: Jeder Subagent braucht Ziel, Ausgabeformat, Hinweise zu Werkzeugen und Quellen sowie klare Aufgabengrenzen](delegationsauftrag.md) | begrenzt | geprueft |
 | [Höhere KI-Adoption geht bei DORA mit mehr Durchsatz und mehr Instabilität einher](durchsatz-und-instabilitaet.md) | mittel | geprueft |
 | [OpenAI berichtet über einen vollständig agenten-generierten Codebestand – als Einzelfall mit ausdrücklich begrenzter Übertragbarkeit](harness-einzelfall.md) | begrenzt | geprueft |

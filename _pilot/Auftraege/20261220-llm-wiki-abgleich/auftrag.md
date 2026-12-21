@@ -44,4 +44,4 @@ Das Konzept „LLM-Wiki“ anhand belastbarer Quellen präzisieren und mit den e
 - [20261220-llm-wiki-abgleich--02 – Begriffsumfang nur Karpathys Idea File](../../Pruefhinweise/offen/20261220-llm-wiki-abgleich--02.md)
 
 ## Übernahme in den Wissensbestand
-- [Übernahmevorschlag: LLM-Wiki als Konzept aufnehmen](../../../pflege/01_analyse/output/2026-12-20-llm-wiki-als-konzept-aufnehmen.md) – Pflegefall `2026-12-20-llm-wiki-als-konzept-aufnehmen`, Status `wartet_auf_freigabe`.
+- [Übernahmevorschlag: LLM-Wiki als Konzept aufnehmen](../../../pflege/01_analyse/output/2026-12-20-llm-wiki-als-konzept-aufnehmen.md) – Pflegefall `2026-12-20-llm-wiki-als-konzept-aufnehmen`; [Entscheidungsblatt](../../../pflege/entscheidungen/2026-12-20-llm-wiki-als-konzept-aufnehmen.md) mit Status `wartet_auf_freigabe`.

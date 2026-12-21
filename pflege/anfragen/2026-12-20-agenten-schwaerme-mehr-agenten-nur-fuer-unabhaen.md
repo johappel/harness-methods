@@ -2,7 +2,7 @@
 type: pflege-auftrag
 id: 2026-12-20-agenten-schwaerme-mehr-agenten-nur-fuer-unabhaen
 titel: "Agenten-Schwärme – Mehr Agenten nur für unabhängige Arbeit"
-status: neu
+status: eingegangen
 erstellt: 2026-12-20
 ausloeser: "Frage aus der Session am 2026-12-20: Welche Methoden gibt es zu Agent Swarms? Anschließend bestätigt: dazu eine Konzeptnotiz im Bundle und eine methodische Ausarbeitung."
 betroffen: [anthropic-multiagent, orchestrator-worker, schwarm-grenzen, schwarm-kosten, delegationsauftrag, agenten-schwaerme]

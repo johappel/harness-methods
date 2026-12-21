@@ -2,7 +2,7 @@
 type: pflege-auftrag
 id: __ID__
 titel: __TITEL_JSON__
-status: neu
+status: eingegangen
 erstellt: __DATUM__
 ausloeser: ""
 betroffen: []

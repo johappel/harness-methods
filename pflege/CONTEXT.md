@@ -19,39 +19,105 @@ ausgeführt. Ein Pflegefall ist für Änderungen gedacht, deren **Semantik** sic
 ## Ablauf
 
 1. **Vorgang anlegen:** `python -I _tools/new_pflegefall.py "Kurzer Titel"`.
-   Das Skript kopiert die Vorlage nach `anfragen/<id>.md` und setzt `status: neu`.
+   Das Skript kopiert die Vorlage nach `anfragen/<id>.md`. Diese Anfrage ist der
+   unveränderliche Eingang und trägt `status: eingegangen`; sie ist keine
+   Fortschrittsanzeige.
 2. **[01_analyse](01_analyse/CONTEXT.md):** Ein Agent kartiert die strukturelle
    und inhaltliche Nachbarschaft, entwirft das Delta und schreibt
-   `01_analyse/output/<id>.md` mit `status: wartet_auf_freigabe`. In dieser Stufe
-   werden keine Wissensnotizen geändert.
-3. **Freigabe:** Eine Person oder ein ausdrücklich benannter, vom analysierenden
-   Agenten getrennter Prüf-Agent trägt im Abschnitt `## Freigabe` der Analyse
-   `entscheidung: freigegeben`, `freigegeben_von` und `freigegeben_am` ein.
-   Der analysierende Agent darf seine eigene Analyse nicht freigeben.
-4. **[02_anwenden](02_anwenden/CONTEXT.md):** Ein Agent setzt ausschließlich das
-   freigegebene Delta um, baut Linkgraph, Sinngraph und Kataloge neu, lässt
-   `check.py` laufen, schreibt `02_anwenden/output/<id>.md` und hängt einen
-   Eintrag an [log.md](../log.md) an.
-5. **Nachkontrolle:** Ein Mensch oder der getrennte Prüf-Agent vergleicht den
+   `01_analyse/output/<id>.md` mit `status: vorschlag`. Zusätzlich legt er das
+   Entscheidungsblatt `entscheidungen/<id>.md` an. In dieser Stufe werden keine
+   Wissensnotizen geändert.
+3. **Entscheidung vorlegen:** Der analysierende Agent legt dem Menschen eine
+   knappe Entscheidungsnachricht mit Link zum Entscheidungsblatt und zum
+   Vorschlag sowie den Optionen **A genehmigen, B ablehnen, C Frage stellen**
+   vor und wartet. Der Ablauf steht unter [Entscheidungsdialog](#entscheidungsdialog).
+4. **Freigabe:** Nur eine Person oder ein ausdrücklich benannter, vom
+   analysierenden Agenten getrennter Prüf-Agent darf A oder B wählen. Die
+   Entscheidung wird für eine bestimmte Revision im Entscheidungsblatt
+   dokumentiert. Der analysierende Agent darf seine eigene Analyse nicht
+   freigeben.
+5. **[02_anwenden](02_anwenden/CONTEXT.md):** Erst mit der dokumentierten
+   Freigabe der aktuellen Revision darf ein Agent das Delta umsetzen. Er darf
+   diese Stufe selbst ausführen oder an einen Subagenten delegieren. Der Lauf
+   baut Linkgraph, Sinngraph und Kataloge neu, lässt `check.py` laufen, schreibt
+   `02_anwenden/output/<id>.md` und hängt einen Eintrag an [log.md](../log.md) an.
+6. **Nachkontrolle:** Ein Mensch oder der getrennte Prüf-Agent vergleicht den
    Diff mit der freigegebenen Analyse. Bei Abweichung wird der Vorgang nicht als
    `umgesetzt` abgeschlossen.
 
+## Entscheidungsdialog
+
+Das Entscheidungsblatt `pflege/entscheidungen/<id>.md` ist die einzige Quelle für
+den aktuellen Entscheidungszustand eines Falls. Die Anfrage bleibt
+`eingegangen`, der Vorschlag bleibt `vorschlag`; beide sind historische
+Momentaufnahmen.
+
+Beginnt ein interaktiver Chat ohne konkreten Arbeitsauftrag, ist der Einstieg
+die erzeugte Ansicht [_meta/entscheidungen.md](../_meta/entscheidungen.md).
+Steht dort ein Fall:
+
+- **`wartet_auf_freigabe`:** Öffne das Entscheidungsblatt und lege es knapp vor:
+  Links auf Blatt und Vorschlag, Kurzfassung, Revision und die drei Optionen.
+  Warte auf die Antwort des Menschen. Bei A oder B protokolliere die gewählte
+  Entscheidung; bei C die Frage.
+- **`rueckfrage_offen`:** Beantworte die offene Rückfrage anhand des Vorschlags
+  und der genannten Belege, halte Frage und Antwort im Entscheidungsblatt fest
+  und lege die Entscheidung danach **erneut** vor. Ändert die Antwort den
+  Vorschlag, gilt eine neue Revision.
+- **`freigegeben` oder `in_anwendung`:** Keine neue Freigabe einholen. Die
+  dokumentierte Freigabe gilt für genau die vermerkte Revision; setze Stufe 02
+  fort oder delegiere sie nach ihrem Vertrag.
+- **`blockiert`:** Grund nennen und auf Klärung warten; nichts eigenmächtig
+  weiterführen.
+
+Der Agent trifft die Entscheidung nicht selbst; er protokolliert nur die
+ausdrückliche Wahl des Menschen. Der sichere Weg für Zustandsänderungen ist:
+
+```powershell
+python -I _tools/entscheidungen.py frage <id> --von "<Name>" --text "<Frage>"
+python -I _tools/entscheidungen.py antwort <id> --text "<Antwort>"
+python -I _tools/entscheidungen.py freigeben <id> --von "<Name>"
+python -I _tools/entscheidungen.py ablehnen <id> --von "<Name>" --text "<Grund>"
+python -I _tools/entscheidungen.py start <id>
+python -I _tools/entscheidungen.py abschluss <id> --status umgesetzt
+```
+
+`antwort` berechnet den Hash des Vorschlags neu. Hat sich das Analyse-Dokument
+geändert, erhöht das Skript die Revision, setzt den Status zurück auf
+`wartet_auf_freigabe` und die Entscheidung muss erneut vorgelegt werden. Ohne
+Änderung bleibt die Revision gleich. Nach jeder Zustandsänderung wird
+`_meta/entscheidungen.md` neu geschrieben. Ist gerade kein Agent aktiv, wird
+kein Skript ausgeführt und nichts startet von selbst: Der nächste Mensch oder
+Agent nimmt den Faden über das Entscheidungsblatt wieder auf.
+
 ## Status aus Dateien
 
-- `anfragen/<id>.md` mit `status: neu` → noch nicht analysiert.
-- `01_analyse/output/<id>.md` mit `status: wartet_auf_freigabe` → wartet auf
-  Entscheidung; `## Freigabe` ist noch `offen`.
-- `02_anwenden/output/<id>.md` mit `status: umgesetzt` oder `blockiert` → Ergebnis.
-- Der jüngste Zustand steht immer im Output der späteren Stufe, nicht in einem
-  separaten Dashboard.
+- `entscheidungen/<id>.md` mit `status: wartet_auf_freigabe` → der Mensch muss
+  entscheiden. Der Agent legt die drei Optionen vor.
+- `entscheidungen/<id>.md` mit `status: rueckfrage_offen` → eine Frage ist
+  festgehalten und noch nicht beantwortet; Stufe 02 ist gesperrt.
+- `entscheidungen/<id>.md` mit `status: freigegeben` → genaue Revision ist
+  freigegeben, Stufe 02 noch nicht gestartet.
+- `entscheidungen/<id>.md` mit `status: in_anwendung` → Stufe 02 läuft oder muss
+  fortgesetzt werden.
+- `entscheidungen/<id>.md` mit `status: umgesetzt` oder `blockiert` → Ergebnis
+  der Anwendung; Details und Nachweis stehen im 02-Output beziehungsweise im
+  genannten Grund.
+- `entscheidungen/<id>.md` mit `status: abgelehnt` → keine Anwendung.
+
+Die beiden vor Einführung des Entscheidungsblatts abgeschlossenen Fälle wurden
+mit Entscheidungsblättern (`umgesetzt`) nachgetragen. Ihre historischen
+Analyse-Dokumente enthalten noch den damaligen Freigabeabschnitt; für den
+aktuellen Zustand ist das Entscheidungsblatt maßgeblich.
 
 ## Inputs und Referenzen
 
 - Vorlagen: `../_templates/pflege-auftrag.md`, `../_templates/pflege-analyse.md`,
-  `../_templates/pflege-ergebnis.md`.
+  `../_templates/pflege-entscheidung.md`, `../_templates/pflege-ergebnis.md`.
 - Regeln: `../_meta/schema.md`, `../_meta/beziehungen.md`.
 - Struktur: `../_meta/graph.jsonl`, `../_meta/viz.html`.
-- Prüfung: `../_tools/check.py`.
+- Prüfung: `../_tools/check.py`, `../_tools/entscheidungen.py`.
+- Erzeugte Ansicht offener Entscheidungen: `../_meta/entscheidungen.md`.
 
 ## Grenzen
 
@@ -60,4 +126,6 @@ inhaltliche Wahrheit. Sie darf Belege prüfen, formulieren und Änderungen
 vorschlagen; typisierte Beziehungen bleiben redaktionelle Entscheidungen. Kein
 Agent darf eine Änderung ohne dokumentierte Freigabe anwenden oder die Freigabe
 selbst erteilen. Jeder Lauf endet an einer Prüfung durch Skript, Mensch oder
-einen getrennt benannten Prüf-Agenten.
+einen getrennt benannten Prüf-Agenten. Die Entscheidungsnachricht und die
+Delegation an einen Subagenten setzen einen aktiven menschlichen oder vom
+Harness ausgelösten Agentenlauf voraus; ein Dateistatus allein startet nichts.
