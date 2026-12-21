@@ -53,4 +53,4 @@ Messung auf der eigenen Aufgabe.
 
 - [Claim: Kontext ist endlich](../claims/kontext-ist-endlich.md)
 - [Quelle: Anthropic – Effective context engineering](../sources/anthropic-context.md) · [Claude Code Best Practices](../sources/claude-code.md) · [OpenAI Harness Engineering](../sources/openai-harness.md)
-- [04 Repository als Gedächtnis](04_repo-als-gedaechtnis.md) · [02 Spec-first](02_spec-first.md) · [08 Ausführbare Prüfungen](08_ausfuehrbare-pruefungen.md) · [15 Agenten-Schwärme](15_agenten-schwaerme.md)
+- [04 Repository als Gedächtnis](04_repo-als-gedaechtnis.md) · [02 Spec-first](02_spec-first.md) · [08 Ausführbare Prüfungen](08_ausfuehrbare-pruefungen.md) · [15 Agenten-Schwärme](15_agenten-schwaerme.md) · [17 LLM-Wiki](17_llm-wiki.md)

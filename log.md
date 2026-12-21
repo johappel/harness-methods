@@ -55,3 +55,10 @@ jeweiligen Vorgang und in [_meta/check.md](_meta/check.md).
 - **Dateien:** `sources/autoresearch.md`, `sources/raw/autoresearch.md`, `claims/autoresearch-mechanik.md`, `claims/autoresearch-kein-llm-wiki-bezug.md`, `concepts/08_ausfuehrbare-pruefungen.md`, neu gebaute Kataloge und Visualisierungen.
 - **Prüfung:** `check.py` PASS (53 Notizen, 57 Blockzitate, 48 Beziehungen, 16 Konzeptknoten, 0 Fehler). `links.py` meldet drei vorhandene defekte Verweise in `_pilot/`, außerhalb dieses Falls.
 - **Freigabe:** Joachim, Revision 1, 2026-12-21. Nachkontrolle durch Mensch oder Prüf-Agent ausstehend.
+
+## 2026-12-21 — 2026-12-20-llm-wiki-als-konzept-aufnehmen
+
+- **Änderung:** Konzept 17 `llm-wiki` mit Quelle `llm-wiki` und Rohauszug (fester Gist-Commit `ac46de1`), vier Claims, sechs Beziehungszeilen, Navigationsverweise in 03, 04 und 16, Route und Zähler in `CONTEXT.md`, Darstellungseinträge in `_tools/index.py`.
+- **Dateien:** `concepts/17_llm-wiki.md`, `sources/llm-wiki.md`, `sources/raw/llm-wiki.md`, `claims/llm-wiki-*.md` (vier), `_meta/beziehungen.md`, `CONTEXT.md`, `concepts/03_kontext-kuratierung.md`, `concepts/04_repo-als-gedaechtnis.md`, `concepts/16_interpretable-context-methodology.md`, `_tools/index.py`, neu gebaute Kataloge und Visualisierungen.
+- **Prüfung:** `check.py` PASS (59 Notizen, 67 Blockzitate, 54 Beziehungen, 17 Konzeptknoten, 0 Fehler). `links.py` meldet die drei vorhandenen defekten Verweise in `_pilot/`.
+- **Freigabe:** Joachim, Revision 1, 2026-12-21. Nachkontrolle durch Mensch oder Prüf-Agent ausstehend.

@@ -1,7 +1,7 @@
 <!-- ERZEUGT von _tools/index.py – nicht von Hand bearbeiten. -->
 # Claims
 
-24 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
+28 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
 
 | Claim | Beleglage | Status |
 |---|---|---|
@@ -20,6 +20,10 @@
 | [Kleine Arbeitspakete verbessern laut DORA die Produktwirkung, kosten aber etwas individuelles Tempo](kleine-batches.md) | mittel | geprueft |
 | [Anthropic behandelt Kontext als endliche Aufmerksamkeitsressource und empfiehlt die kleinste hochsignale Tokenmenge](kontext-ist-endlich.md) | mittel | geprueft |
 | [LangGraph ist eine Orchestrierungs-Runtime für lang laufende, zustandsbehaftete Agenten – keine Methode für Produktabsicht, Kontext oder Verifikation](langgraph-rolle.md) | mittel | geprueft |
+| [LLM-Wiki beschreibt Ingest, Query und Lint als wiederkehrende Operationen mit Index und Log](llm-wiki-betrieb.md) | begrenzt | geprueft |
+| [Das LLM-Wiki-Idea-File ist abstrakt und belegt keine kontrollierte Evaluation; seine Aussagen zu Wartung und Skalierung sind Erfahrungsbehauptungen](llm-wiki-grenzen.md) | begrenzt | geprueft |
+| [LLM-Wiki baut aus Rohquellen ein persistentes, verlinktes Markdown-Wiki auf, statt bei jeder Frage neu zu synthetisieren](llm-wiki-kernidee.md) | begrenzt | geprueft |
+| [LLM-Wiki trennt unveränderliche Rohquellen, eine vom LLM gepflegte Wiki-Schicht und ein Schema](llm-wiki-schichten.md) | begrenzt | geprueft |
 | [Die Stack-Overflow-Umfrage 2025 zeigt hohe KI-Nutzung bei verhaltenem Vertrauen](nutzung-und-vertrauen.md) | mittel | geprueft |
 | [Anthropic beschreibt sein Research-System als Orchestrator-Worker-Aufbau mit parallelen Subagenten](orchestrator-worker.md) | begrenzt | geprueft |
 | [Anthropic nutzt in seinem Research-System Aufwandsregeln nach Aufgabenkomplexität](schwarm-aufwand.md) | begrenzt | geprueft |

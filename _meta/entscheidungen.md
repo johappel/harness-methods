@@ -10,7 +10,4 @@ Entscheidung aktiv vor: Link zum Entscheidungsblatt und zum Vorschlag,
 Kurzfassung und die Optionen **A genehmigen**, **B ablehnen**, **C Frage
 stellen**. Ein Dateistatus startet nichts von selbst.
 
-## Freigabe ausstehend
-
-- **[LLM-Wiki als Konzept aufnehmen](../pflege/entscheidungen/2026-12-20-llm-wiki-als-konzept-aufnehmen.md)** · Revision 1 · [Vorschlag](../pflege/01_analyse/output/2026-12-20-llm-wiki-als-konzept-aufnehmen.md)
-  - **A** genehmigen · **B** ablehnen · **C** Frage stellen
+Keine offenen menschlichen Entscheidungen.

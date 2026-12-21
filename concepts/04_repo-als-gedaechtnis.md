@@ -54,4 +54,4 @@ Dokumentationsprogramm in jedem Team wirkt.
 
 - [Claim: OpenAI-Harness-Bericht als Einzelfall](../claims/harness-einzelfall.md)
 - [Quelle: OpenAI Harness Engineering](../sources/openai-harness.md) · [Claude Code Best Practices](../sources/claude-code.md) · [GitHub Spec Kit](../sources/spec-kit.md)
-- [03 Kontext-Kuratierung](03_kontext-kuratierung.md) · [02 Spec-first](02_spec-first.md) · [06 Architektur-Invarianten](06_architektur-invarianten.md) · [12 Pflege durch Reparatur](12_pflege-durch-reparatur.md)
+- [03 Kontext-Kuratierung](03_kontext-kuratierung.md) · [02 Spec-first](02_spec-first.md) · [06 Architektur-Invarianten](06_architektur-invarianten.md) · [12 Pflege durch Reparatur](12_pflege-durch-reparatur.md) · [17 LLM-Wiki](17_llm-wiki.md)

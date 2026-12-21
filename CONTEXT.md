@@ -10,11 +10,11 @@ die Richtung vor, das Repository trägt das Gedächtnis, Prüfungen liefern die 
 
 - [sources/](sources/CONTEXT.md): Quellennotizen und wörtliche Rohauszüge.
 - [claims/](claims/CONTEXT.md): eine geprüfte Außenaussage pro Notiz.
-- [concepts/](concepts/CONTEXT.md): 16 Konzepte in vier Clustern; die
+- [concepts/](concepts/CONTEXT.md): 17 Konzepte in vier Clustern; die
   [Konzeptübersicht](concepts/_index.md) ist der Katalog.
 - [_meta/viz.html](_meta/viz.html): **ICM-Strukturgraph** – aus Markdown-Links
   und Frontmatter erzeugt; Daten in [_meta/graph.jsonl](_meta/graph.jsonl).
-- [_meta/beziehungen.md](_meta/beziehungen.md): **kuratierte Sinnebene** – 48
+- [_meta/beziehungen.md](_meta/beziehungen.md): **kuratierte Sinnebene** – 54
   typisierte, begründete Beziehungen; [interaktive Visualisierung](_meta/beziehungen.html).
 - [_meta/schema.md](_meta/schema.md): Felder, Status, Evidenzstufen und Regeln.
 - [_meta/entscheidungen.md](_meta/entscheidungen.md): **erzeugte Ansicht** der
@@ -80,6 +80,8 @@ Für arbeitsteilige Agentenläufe ergänzend
 Für den Aufbau eines dateibasierten Agenten-Arbeitsbereichs ergänzend
 [16 Interpretable Context Methodology (ICM)](concepts/16_interpretable-context-methodology.md)
 lesen.
+Für ein dauerhaft vom LLM gepflegtes Wissenswiki ergänzend
+[17 LLM-Wiki](concepts/17_llm-wiki.md) lesen.
 
 ### Route „Risiken prüfen“
 [09 Leitplanken](concepts/09_deterministische-leitplanken.md) →

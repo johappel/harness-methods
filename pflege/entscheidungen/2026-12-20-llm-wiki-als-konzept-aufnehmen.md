@@ -1,14 +1,14 @@
 ---
-typ: pflege-entscheidung
-id: 2026-12-20-llm-wiki-als-konzept-aufnehmen
-status: wartet_auf_freigabe
-revision: 1
+typ: "pflege-entscheidung"
+id: "2026-12-20-llm-wiki-als-konzept-aufnehmen"
+status: "umgesetzt"
+revision: "1"
 vorschlag: "../01_analyse/output/2026-12-20-llm-wiki-als-konzept-aufnehmen.md"
 vorschlag_sha256: "2481f841276831f97ae7d2161b92cfd68eff67429ead07f8bddf327bb28c7cc2"
-aktualisiert: 2026-12-20
-entschieden_von:
-entschieden_am:
-freigegeben_fuer_revision:
+aktualisiert: "2026-12-21"
+entschieden_von: "Joachim"
+entschieden_am: "2026-12-21"
+freigegeben_fuer_revision: "1"
 ---
 # Freigabe: LLM-Wiki als Konzept aufnehmen
 
@@ -37,5 +37,8 @@ Beschreibung, kein gemessener Nutzen; die Beleglage ist begrenzt.
 ## Verlauf
 
 - 2026-12-20: Vorschlag Revision 1 vorgelegt; wartet auf Freigabe.
+- 2026-12-21 — Freigabe (Joachim), Revision 1
+- 2026-12-21 — Anwendung gestartet, Revision 1
+- 2026-12-21 — umgesetzt (Orchestrator)
 
 ## Offene Rückfrage

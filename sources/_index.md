@@ -1,7 +1,7 @@
 <!-- ERZEUGT von _tools/index.py – nicht von Hand bearbeiten. -->
 # Quellen
 
-13 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
+14 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
 
 | Key | Titel | Typ | Datum | Status |
 |---|---|---|---|---|
@@ -14,6 +14,7 @@
 | dora-ai-capabilities | [DORA AI Capabilities Model](dora-ai-capabilities.md) | forschungsbericht | 2025-11 | geprueft |
 | icm-paper | [Interpretable Context Methodology: Folder Structure as Agent Architecture](icm-paper.md) | preprint | 2026-03 | geprueft |
 | langgraph-docs | [LangGraph overview](langgraph-docs.md) | anbieterdokumentation | o. D. (Abruf 2026-12-20) | geprueft |
+| llm-wiki | [LLM Wiki – A pattern for building personal knowledge bases using LLMs](llm-wiki.md) | erfahrungsbericht | 2026-04 | geprueft |
 | openai-harness | [Harness engineering: leveraging Codex in an agent-first world](openai-harness.md) | erfahrungsbericht | 2026-02-11 | geprueft |
 | spec-kit | [GitHub Spec Kit – Documentation](spec-kit.md) | anbieterdokumentation | 2026-11-04 | geprueft |
 | stackoverflow-2025 | [2025 Stack Overflow Developer Survey – AI](stackoverflow-2025.md) | umfrage | 2025-07 | geprueft |

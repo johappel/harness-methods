@@ -86,6 +86,7 @@ NODE_LABELS = {
     "graph-orchestrierung": ["Graph-", "Orchestrierung"],
     "agenten-schwaerme": ["Agenten-", "Schwärme"],
     "interpretable-context-methodology": ["ICM –", "Kontextmethodik"],
+    "llm-wiki": ["LLM-Wiki"],
 }
 CLUSTER_BOXES = {
     "richtung": {"x": 24, "y": 96, "w": 440, "h": 368},
@@ -110,6 +111,7 @@ NODE_CENTERS = {
     "graph-orchestrierung": (805, 380),
     "agenten-schwaerme": (590, 380),
     "interpretable-context-methodology": (1020, 300),
+    "llm-wiki": (1000, 430),
 }
 CARD_W, CARD_H = 192, 58
 CANVAS_W, CANVAS_H = 1344, 946

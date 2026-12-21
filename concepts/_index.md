@@ -1,7 +1,7 @@
 <!-- ERZEUGT von _tools/index.py – nicht von Hand bearbeiten. -->
 # Konzepte
 
-16 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
+17 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
 
 | Nr | Konzept | Cluster | Reife | Beleglage | Status |
 |---|---|---|---|---|---|
@@ -21,3 +21,4 @@
 | 14 | [14 Graph-Orchestrierung – Runtime-Option, nicht Voraussetzung für Zustand und Verzweigung](14_graph-orchestrierung.md) | arbeitsweise | aufkommend | begrenzt | aktuell |
 | 15 | [15 Agenten-Schwärme – Mehr Agenten nur für unabhängige Arbeit](15_agenten-schwaerme.md) | arbeitsweise | aufkommend | begrenzt | aktuell |
 | 16 | [16 Interpretable Context Methodology (ICM) – Ordnerstruktur als Orchestrierung](16_interpretable-context-methodology.md) | arbeitsweise | aufkommend | begrenzt | aktuell |
+| 17 | [17 LLM-Wiki – Wissensbasis, die das LLM dauerhaft pflegt](17_llm-wiki.md) | arbeitsweise | aufkommend | begrenzt | aktuell |
