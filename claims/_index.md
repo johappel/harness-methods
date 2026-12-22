@@ -1,10 +1,11 @@
 <!-- ERZEUGT von _tools/index.py – nicht von Hand bearbeiten. -->
 # Claims
 
-39 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
+47 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
 
 | Claim | Beleglage | Status |
 |---|---|---|
+| [OWASP empfiehlt minimale Werkzeuge und sperrende Hooks, die die Sandbox nicht ersetzen](agent-rechte-und-hooks.md) | begrenzt | geprueft |
 | [Automatisierte Fehlerbehebung mit LLM-Agenten ist ein aktives Forschungsfeld mit langfristigen, feedbackgetriebenen Aufgaben](agentische-wartung.md) | mittel | geprueft |
 | [Anthropic empfiehlt für bestimmte Subagenten-Ergebnisse persistente Artefakte und nur leichte Verweise an den Lead](artefakt-uebergabe.md) | begrenzt | geprueft |
 | [Das Repository autoresearch nennt keine Wissensbasis oder Wiki; eine Verbindung zum LLM-Wiki steht darin nicht](autoresearch-kein-llm-wiki-bezug.md) | begrenzt | geprueft |
@@ -13,12 +14,16 @@
 | [Anthropic bezeichnet Agent Teams in Claude Code als experimentell und standardmäßig deaktiviert](claude-code-teams-experimentell.md) | begrenzt | geprueft |
 | [Anthropic: Jeder Subagent braucht Ziel, Ausgabeformat, Hinweise zu Werkzeugen und Quellen sowie klare Aufgabengrenzen](delegationsauftrag.md) | begrenzt | geprueft |
 | [Höhere KI-Adoption geht bei DORA mit mehr Durchsatz und mehr Instabilität einher](durchsatz-und-instabilitaet.md) | mittel | geprueft |
+| [Regressions-Evals prüfen, ob früher Gelöstes weiter gelingt, und ersetzen andere Beobachtung nicht](evals-regression.md) | begrenzt | geprueft |
+| [Anthropic empfiehlt, Agenten-Evals mit 20 bis 50 Aufgaben aus echten Fehlern zu beginnen](evals-start-aus-fehlern.md) | begrenzt | geprueft |
 | [Im OpenAI Agents SDK erhält der übernehmende Agent bei einem Handoff standardmäßig die volle Gesprächshistorie](handoff-verlauf.md) | begrenzt | geprueft |
 | [OpenAI berichtet über einen vollständig agenten-generierten Codebestand – als Einzelfall mit ausdrücklich begrenzter Übertragbarkeit](harness-einzelfall.md) | begrenzt | geprueft |
 | [Die Autoren von ICM berichten selbstberichtete Praktikererfahrungen aus einer selbstgewählten Community und Tests mit einer Modellfamilie; eine kontrollierte Vergleichsstudie liegt nicht vor](icm-evidenz.md) | begrenzt | geprueft |
 | [ICM ist für sequenzielle, menschlich geprüfte Workflows gedacht und kein Ersatz für Multi-Agenten-Frameworks bei Echtzeit-Kollaboration, hoher Nebenläufigkeit oder komplexer automatischer Verzweigung](icm-grenzen.md) | begrenzt | geprueft |
 | [ICM orchestriert mehrstufige Agentenarbeit durch Dateisystemstruktur statt durch Framework-Code](icm-methode.md) | begrenzt | geprueft |
 | [ICM gliedert den Kontext in fünf Schichten, begrenzt ihn je Stufe über einen Stufenvertrag und macht jeden Zwischenstand zur bearbeitbaren Datei](icm-stufenvertrag.md) | begrenzt | geprueft |
+| [Eine verlässliche Verhinderung von Prompt Injection ist nicht bekannt](injection-keine-verlaessliche-abwehr.md) | begrenzt | geprueft |
+| [Private Daten, fremde Inhalte und Außenkanal zusammen ermöglichen Datenabfluss](injection-lethal-trifecta.md) | begrenzt | geprueft |
 | [DORA beschreibt KI als Verstärker des vorhandenen Engineering-Systems](ki-als-verstaerker.md) | mittel | geprueft |
 | [Kleine Arbeitspakete verbessern laut DORA die Produktwirkung, kosten aber etwas individuelles Tempo](kleine-batches.md) | mittel | geprueft |
 | [Anthropic behandelt Kontext als endliche Aufmerksamkeitsressource und empfiehlt die kleinste hochsignale Tokenmenge](kontext-ist-endlich.md) | mittel | geprueft |
@@ -30,9 +35,12 @@
 | [MAST beschreibt 14 Fehlermodi von Multi-Agenten-Systemen, gegliedert in 3 übergreifende Kategorien](mast-fehlermodi.md) | begrenzt | geprueft |
 | [MAST ordnet in Anhang A der Fassung v1 fünf, sechs und drei Fehlermodi den drei Kategorien zu](mast-kategorien-v1.md) | begrenzt | geprueft |
 | [Die MAST-Autoren führen viele Fehler auf Systemdesign und Agentenkoordination zurück, nicht allein auf das Modell](mast-systemdesign.md) | begrenzt | geprueft |
+| [OWASP empfiehlt für MCP: Ausgaben misstrauen, Definitionen festschreiben, isolieren, nicht automatisch freigeben](mcp-schutzmassnahmen.md) | begrenzt | geprueft |
 | [Laut MSEval verschiebt die Wahl der Koordinationstopologie bei gleichen Aufgaben und Modellen die Scores um über 30 Punkte](mseval-topologie-streuung.md) | begrenzt | geprueft |
 | [Die Stack-Overflow-Umfrage 2025 zeigt hohe KI-Nutzung bei verhaltenem Vertrauen](nutzung-und-vertrauen.md) | mittel | geprueft |
 | [Anthropic beschreibt sein Research-System als Orchestrator-Worker-Aufbau mit parallelen Subagenten](orchestrator-worker.md) | begrenzt | geprueft |
+| [Der Urheber der Ralph-Technik rät vom Einsatz in bestehenden Codebasen ab](ralph-grenze-bestandscode.md) | begrenzt | geprueft |
+| [Die Ralph-Schleife lässt einen Agenten mit festem Auftrag wiederholt und mit frischem Kontext laufen](ralph-mechanik.md) | begrenzt | geprueft |
 | [Anthropic nutzt in seinem Research-System Aufwandsregeln nach Aufgabenkomplexität](schwarm-aufwand.md) | begrenzt | geprueft |
 | [Anthropic meldet einen internen Evaluationsvorteil von 90,2 % für eine Multi-Agenten-Research-Konfiguration – eine Anbieterangabe mit begrenzter Aussagekraft](schwarm-eval.md) | begrenzt | geprueft |
 | [Anthropic nennt gemeinsamen Kontext und viele Abhängigkeiten als Hindernisse für Mehr-Agenten-Systeme und hält die meisten Coding-Aufgaben für weniger parallelisierbar als Recherche](schwarm-grenzen.md) | begrenzt | geprueft |

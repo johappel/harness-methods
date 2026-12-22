@@ -6,8 +6,8 @@ cluster: qualitaet
 reife: bewaehrt
 beleglage: mittel
 status: aktuell
-aktualisiert: 2026-12-20
-quellen: [claude-code, openai-harness, dora-2025]
+aktualisiert: 2026-12-22
+quellen: [claude-code, openai-harness, dora-2025, huntley-ralph, thoughtworks-ralph]
 ---
 # 08 Ausführbare Prüfungen – Fertig heißt bestanden
 
@@ -41,6 +41,13 @@ von mechanischer Fehlersuche.
    sind Teil des Reviews.
 5. **Flakiness und Lücken sichtbar halten:** Wiederholte Fehlschläge,
    ungetestete Annahmen und nicht abgedeckte Spezifikationspunkte dokumentieren.
+
+**Ralph-Schleife:** Ein Agent läuft mit festem Auftrag immer wieder mit frischem
+Kontext ([Claim](../claims/ralph-mechanik.md)). Guards dafür: Tests und statische
+Analyse als Gegendruck, eine Aufgabe je Durchlauf, Commit nur bei Grün, dazu
+Sandbox und ein Limit für Durchläufe und Kosten (die letzten beiden sind eigene
+Vorschläge). Nicht für bestehenden Code übernehmen, ohne die
+[Grenze des Urhebers](../claims/ralph-grenze-bestandscode.md) zu kennen.
 
 ## Wo es endet
 

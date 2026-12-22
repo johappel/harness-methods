@@ -53,6 +53,8 @@
 {"node": "concepts/17_llm-wiki.md", "type": "concept", "title": "17 LLM-Wiki – Wissensbasis, die das LLM dauerhaft pflegt", "description": "", "tags": ""}
 {"node": "concepts/18_skills-as-folders.md", "type": "concept", "title": "18 Skills-as-Folders – Wiederkehrende Fähigkeiten als Ordner, ohne festen Ablauf", "description": "", "tags": ""}
 {"node": "concepts/19_agenten-teams.md", "type": "concept", "title": "19 Agenten-Teams und Übergaben – Festlegen, wer steuert und was mitwandert", "description": "", "tags": ""}
+{"node": "concepts/20_prompt-injection.md", "type": "concept", "title": "20 Prompt Injection – Fremden Inhalt nicht handeln lassen", "description": "", "tags": ""}
+{"node": "concepts/21_agenten-evals.md", "type": "concept", "title": "21 Agenten-Evals – Änderungen am Setup messen", "description": "", "tags": ""}
 {"node": "concepts/_index.md", "type": "", "title": "Konzepte", "description": "", "tags": ""}
 {"node": "concepts/CONTEXT.md", "type": "", "title": "concepts – Das Wissen", "description": "", "tags": ""}
 {"node": "CONTEXT.md", "type": "", "title": "Landkarte – KI-gestützte Softwareentwicklung", "description": "", "tags": ""}
@@ -191,6 +193,8 @@
 {"edge": ["concepts/07_autonomiestufen.md", "concepts/11_menschliche-verantwortung.md"]}
 {"edge": ["concepts/07_autonomiestufen.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "sources/claude-code.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/ralph-mechanik.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/ralph-grenze-bestandscode.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/autoresearch-mechanik.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/autoresearch-kein-llm-wiki-bezug.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/durchsatz-und-instabilitaet.md"]}
@@ -211,6 +215,7 @@
 {"edge": ["concepts/09_deterministische-leitplanken.md", "concepts/06_architektur-invarianten.md"]}
 {"edge": ["concepts/09_deterministische-leitplanken.md", "concepts/18_skills-as-folders.md"]}
 {"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "claims/sicherheit-generierter-code.md"]}
+{"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "concepts/20_prompt-injection.md"]}
 {"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "sources/veracode-2025.md"]}
 {"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "sources/claude-code.md"]}
 {"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "sources/dora-ai-capabilities.md"]}
@@ -335,6 +340,23 @@
 {"edge": ["concepts/19_agenten-teams.md", "sources/mseval-coordination-mode.md"]}
 {"edge": ["concepts/19_agenten-teams.md", "concepts/14_graph-orchestrierung.md"]}
 {"edge": ["concepts/19_agenten-teams.md", "concepts/03_kontext-kuratierung.md"]}
+{"edge": ["concepts/20_prompt-injection.md", "claims/injection-lethal-trifecta.md"]}
+{"edge": ["concepts/20_prompt-injection.md", "claims/injection-keine-verlaessliche-abwehr.md"]}
+{"edge": ["concepts/20_prompt-injection.md", "claims/agent-rechte-und-hooks.md"]}
+{"edge": ["concepts/20_prompt-injection.md", "claims/mcp-schutzmassnahmen.md"]}
+{"edge": ["concepts/20_prompt-injection.md", "sources/willison-lethal-trifecta.md"]}
+{"edge": ["concepts/20_prompt-injection.md", "sources/owasp-agent-security.md"]}
+{"edge": ["concepts/20_prompt-injection.md", "sources/owasp-mcp-security.md"]}
+{"edge": ["concepts/20_prompt-injection.md", "concepts/09_deterministische-leitplanken.md"]}
+{"edge": ["concepts/20_prompt-injection.md", "concepts/10_sicherheit-als-pflichtpruefung.md"]}
+{"edge": ["concepts/20_prompt-injection.md", "concepts/07_autonomiestufen.md"]}
+{"edge": ["concepts/20_prompt-injection.md", "concepts/03_kontext-kuratierung.md"]}
+{"edge": ["concepts/21_agenten-evals.md", "claims/evals-start-aus-fehlern.md"]}
+{"edge": ["concepts/21_agenten-evals.md", "claims/evals-regression.md"]}
+{"edge": ["concepts/21_agenten-evals.md", "sources/anthropic-agent-evals.md"]}
+{"edge": ["concepts/21_agenten-evals.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
+{"edge": ["concepts/21_agenten-evals.md", "concepts/18_skills-as-folders.md"]}
+{"edge": ["concepts/21_agenten-evals.md", "concepts/13_wirkung-statt-output.md"]}
 {"edge": ["concepts/_index.md", "concepts/01_produktabsicht.md"]}
 {"edge": ["concepts/_index.md", "concepts/02_spec-first.md"]}
 {"edge": ["concepts/_index.md", "concepts/03_kontext-kuratierung.md"]}
@@ -354,6 +376,8 @@
 {"edge": ["concepts/_index.md", "concepts/17_llm-wiki.md"]}
 {"edge": ["concepts/_index.md", "concepts/18_skills-as-folders.md"]}
 {"edge": ["concepts/_index.md", "concepts/19_agenten-teams.md"]}
+{"edge": ["concepts/_index.md", "concepts/20_prompt-injection.md"]}
+{"edge": ["concepts/_index.md", "concepts/21_agenten-evals.md"]}
 {"edge": ["concepts/CONTEXT.md", "concepts/_index.md"]}
 {"edge": ["concepts/CONTEXT.md", "CONTEXT.md"]}
 {"edge": ["concepts/CONTEXT.md", "_meta/beziehungen.md"]}
@@ -380,10 +404,12 @@
 {"edge": ["CONTEXT.md", "concepts/12_pflege-durch-reparatur.md"]}
 {"edge": ["CONTEXT.md", "concepts/11_menschliche-verantwortung.md"]}
 {"edge": ["CONTEXT.md", "concepts/13_wirkung-statt-output.md"]}
+{"edge": ["CONTEXT.md", "concepts/21_agenten-evals.md"]}
 {"edge": ["CONTEXT.md", "concepts/19_agenten-teams.md"]}
 {"edge": ["CONTEXT.md", "concepts/16_interpretable-context-methodology.md"]}
 {"edge": ["CONTEXT.md", "concepts/17_llm-wiki.md"]}
 {"edge": ["CONTEXT.md", "concepts/18_skills-as-folders.md"]}
+{"edge": ["CONTEXT.md", "concepts/20_prompt-injection.md"]}
 {"edge": ["CONTEXT.md", "pflege/01_analyse/CONTEXT.md"]}
 {"edge": ["CONTEXT.md", "pflege/02_anwenden/CONTEXT.md"]}
 {"edge": ["GEMINI.md", "AGENTS.md"]}

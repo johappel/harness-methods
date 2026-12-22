@@ -150,3 +150,7 @@ jeweiligen Vorgang und in [_meta/check.md](_meta/check.md).
 - **Änderung:** Vier Beziehungen zur Produktabsicht (Register jetzt 66), Links auf die Konzepte 03, 05 und 10 in Konzept 01.
 - **Prüfung:** `links.py` ohne kaputte Links, `pruefen` und `check.py` bestanden.
 - **Freigabe:** johappel, Revision 2, 2026-12-22 (Option A).
+
+## 2026-12-22 — 2026-12-22-luecken-mit-guards-injection-evals-mcp-review
+
+Konzepte 20 (Prompt Injection) und 21 (Agenten-Evals) aufgenommen, 08 und 10 ergänzt, sechs Quellen, acht Claims, fünf Beziehungen. check.py: PASS.

@@ -6,7 +6,7 @@ cluster: qualitaet
 reife: bewaehrt
 beleglage: mittel
 status: aktuell
-aktualisiert: 2026-12-20
+aktualisiert: 2026-12-22
 quellen: [veracode-2025, claude-code, dora-ai-capabilities]
 ---
 # 10 Sicherheit als Pflichtprüfung – Generierten Code nicht vertrauen
@@ -43,6 +43,9 @@ Teil des Auftrags, der Architektur und der automatisierten Lieferkette sein.
 5. **Begrenzen und beobachten:** Agenten in isolierten Umgebungen mit minimalen
    Rechten arbeiten lassen; Logs, Monitoring und Patchprozess für den Betrieb
    mitdenken. Sicherheit ist eine laufende Eigenschaft, kein einmaliges Gate.
+
+Angriffe über Inhalte, die der Agent selbst liest, behandelt
+[20 Prompt Injection](20_prompt-injection.md).
 
 ## Wo es endet
 

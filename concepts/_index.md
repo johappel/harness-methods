@@ -1,7 +1,7 @@
 <!-- ERZEUGT von _tools/index.py – nicht von Hand bearbeiten. -->
 # Konzepte
 
-19 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
+21 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
 
 | Nr | Konzept | Cluster | Reife | Beleglage | Status |
 |---|---|---|---|---|---|
@@ -24,3 +24,5 @@
 | 17 | [17 LLM-Wiki – Wissensbasis, die das LLM dauerhaft pflegt](17_llm-wiki.md) | arbeitsweise | aufkommend | begrenzt | aktuell |
 | 18 | [18 Skills-as-Folders – Wiederkehrende Fähigkeiten als Ordner, ohne festen Ablauf](18_skills-as-folders.md) | arbeitsweise | aufkommend | begrenzt | aktuell |
 | 19 | [19 Agenten-Teams und Übergaben – Festlegen, wer steuert und was mitwandert](19_agenten-teams.md) | arbeitsweise | aufkommend | begrenzt | aktuell |
+| 20 | [20 Prompt Injection – Fremden Inhalt nicht handeln lassen](20_prompt-injection.md) | qualitaet | aufkommend | begrenzt | aktuell |
+| 21 | [21 Agenten-Evals – Änderungen am Setup messen](21_agenten-evals.md) | qualitaet | aufkommend | begrenzt | aktuell |

@@ -103,3 +103,8 @@ und die daraus erzeugten Dateien. Die generierten Dateien nicht von Hand bearbei
 | sicherheit-als-pflichtpruefung | bedacht_in | produktabsicht | Datenschutz- und Sicherheitsrahmen gehören zu den Grenzen, die schon mit der Absicht gezogen werden. |
 | kleine-batches | verstaerkt | produktabsicht | Jede kleine Scheibe gibt Gelegenheit, das Erfolgssignal zu prüfen und die Annahme zu ändern oder zu stoppen. |
 | kontext-kuratierung | baut_auf | produktabsicht | Erst die Absicht sagt, welche Information für einen Auftrag zählt. |
+| prompt-injection | baut_auf | deterministische-leitplanken | Der Schutz hängt an erzwungenen Grenzen, nicht an Anweisungen. |
+| prompt-injection | bedacht_in | autonomiestufen | Die Kombination der Fähigkeiten begrenzt die vertretbare Autonomie. |
+| prompt-injection | bedacht_in | kontext-kuratierung | Jeder geladene Fremdinhalt ist ein möglicher Angriffsweg. |
+| agenten-evals | baut_auf | ausfuehrbare-pruefungen | Evals brauchen ein belastbares Bestehen/Fehlschlagen-Signal. |
+| agenten-evals | bedacht_in | skills-as-folders | Eine Skill-Änderung kann Verhalten unbemerkt verschlechtern. |

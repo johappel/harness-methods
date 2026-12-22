@@ -68,6 +68,9 @@ Sollen mehrere Agenten arbeitsteilig arbeiten, zusätzlich
 [11 Verantwortung](concepts/11_menschliche-verantwortung.md) →
 [13 Wirkung](concepts/13_wirkung-statt-output.md).
 
+Vor Änderungen am Agenten-Setup zusätzlich
+[21 Agenten-Evals](concepts/21_agenten-evals.md).
+
 ### Route „Team einführen“
 [13 Wirkung](concepts/13_wirkung-statt-output.md) →
 [05 Batches](concepts/05_kleine-batches.md) →
@@ -86,12 +89,17 @@ Für ein dauerhaft vom LLM gepflegtes Wissenswiki ergänzend
 Für wiederkehrende Fähigkeiten ohne festen Ablauf ergänzend
 [18 Skills-as-Folders](concepts/18_skills-as-folders.md) lesen.
 
+Vor Änderungen an Modell, Regeln oder Skills zusätzlich
+[21 Agenten-Evals](concepts/21_agenten-evals.md) lesen.
+
 ### Route „Risiken prüfen“
 [09 Leitplanken](concepts/09_deterministische-leitplanken.md) →
 [10 Sicherheit](concepts/10_sicherheit-als-pflichtpruefung.md) →
 [11 Verantwortung](concepts/11_menschliche-verantwortung.md) →
 [08 Prüfungen](concepts/08_ausfuehrbare-pruefungen.md) →
 [13 Wirkung](concepts/13_wirkung-statt-output.md).
+Liest der Agent fremde Inhalte oder nutzt MCP, zusätzlich
+[20 Prompt Injection](concepts/20_prompt-injection.md).
 
 ## Was hier bewusst fehlt
 
