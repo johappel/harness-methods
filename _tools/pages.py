@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_BLOB = "https://github.com/johappel/herness-methods/blob/main"
+DEFAULT_BLOB = "https://github.com/johappel/harness-methods/blob/main"
 
 
 def build(target: Path, blob: str = DEFAULT_BLOB) -> None:
