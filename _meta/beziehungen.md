@@ -70,6 +70,7 @@ und die daraus erzeugten Dateien. Die generierten Dateien nicht von Hand bearbei
 | kontext-kuratierung | spannt | repo-als-gedaechtnis | Mehr versioniertes Wissen ist nicht automatisch besserer Kontext: Auswahl, Aktualität und Auffindbarkeit müssen gegen Überladung ausbalanciert werden. |
 | deterministische-leitplanken | spannt | autonomiestufen | Harte Regeln ermöglichen Autonomie, begrenzen sie aber auch; zu viele Ausnahmen oder Verbote ersticken legitime Arbeit. |
 | kleine-batches | spannt | wirkung-statt-output | Kleine Batches verbessern Produktwirkung und Reibung, können aber den gefühlten persönlichen Durchsatz senken; Erfolg darf nicht nur am Individualtempo gemessen werden. |
+| ausfuehrbare-pruefungen | spannt | pflege-durch-reparatur | Eine Schleife mit festem Auftrag und Commit-Gate ist schnell, kann auf bestehendem Code aber Verhalten ändern, das kein Test festhält. Der Urheber rät dafür ab; Abwägung statt einfacher Regel. |
 | graph-orchestrierung | baut_auf | ausfuehrbare-pruefungen | Persistente Schleifen und Verzweigungen brauchen Tests und Evaluationen, sonst schleppen Zustände Fehler über viele Schritte weiter. |
 | kontext-kuratierung | bedacht_in | graph-orchestrierung | Checkpoints, Nachrichtenverlauf und Werkzeugergebnisse können den Kontext fluten; auch eine Runtime braucht Auswahl, Verdichtung und Begrenzung. |
 | deterministische-leitplanken | bedacht_in | graph-orchestrierung | Werkzeuge, Budgets und Übergänge brauchen harte Berechtigungen und Abbruchregeln, nicht nur Modellvertrauen. |

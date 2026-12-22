@@ -154,3 +154,9 @@ jeweiligen Vorgang und in [_meta/check.md](_meta/check.md).
 ## 2026-12-22 — 2026-12-22-luecken-mit-guards-injection-evals-mcp-review
 
 Konzepte 20 (Prompt Injection) und 21 (Agenten-Evals) aufgenommen, 08 und 10 ergänzt, sechs Quellen, acht Claims, fünf Beziehungen. check.py: PASS.
+
+## 2026-12-22 — 2026-12-22-ralph-grenze-mit-pflege-verbinden
+
+- **Änderung:** Konzept 08 und 12 verweisen aufeinander; Grenze der Ralph-Schleife bei bestehendem Code in 12 benannt; Beziehung `ausfuehrbare-pruefungen | spannt | pflege-durch-reparatur` (Register jetzt 72 typisierte Beziehungen).
+- **Prüfung:** `links.py` ohne kaputte Links, `pruefen` und `check.py` bestanden.
+- **Freigabe:** johappel, Revision 1, 2026-12-22 (Option A).

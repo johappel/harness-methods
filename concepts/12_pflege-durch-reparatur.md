@@ -6,7 +6,7 @@ cluster: pflege
 reife: aufkommend
 beleglage: begrenzt
 status: aktuell
-aktualisiert: 2026-12-20
+aktualisiert: 2026-12-22
 quellen: [openai-harness, arxiv-issue-resolution, claude-code, spec-kit]
 ---
 # 12 Pflege als Reparatur und Aufräumen – Nicht alles neu generieren
@@ -55,8 +55,14 @@ noch nicht, wie Architekturkohärenz über Jahre gelingt
 ([Claim](../claims/harness-einzelfall.md)). Manchmal ist eine Neuentwicklung
 eines kleinen, isolierten Moduls tatsächlich günstiger und sicherer.
 
+Eine Dauerschleife mit festem Auftrag ist für bestehenden Code laut Urheber nicht
+vorgesehen; er rät dort ausdrücklich ab ([Claim](../claims/ralph-grenze-bestandscode.md)).
+Auf bestehendem Code gilt deshalb die gezielte Reparatur aus Abschnitt 1 statt einer
+offenen Schleife. Die Ralph-Schleife in [08](08_ausfuehrbare-pruefungen.md) ist für
+Neuprojekte gedacht.
+
 ## Belege und Verbindungen
 
-- [Claim: Agentische Wartung](../claims/agentische-wartung.md) · [Claim: OpenAI-Harness-Bericht als Einzelfall](../claims/harness-einzelfall.md)
+- [Claim: Agentische Wartung](../claims/agentische-wartung.md) · [Claim: OpenAI-Harness-Bericht als Einzelfall](../claims/harness-einzelfall.md) · [Claim: Ralph-Grenze bei Bestandscode](../claims/ralph-grenze-bestandscode.md)
 - [Quelle: OpenAI Harness Engineering](../sources/openai-harness.md) · [Survey: Agentic Software Issue Resolution](../sources/arxiv-issue-resolution.md) · [Claude Code](../sources/claude-code.md) · [GitHub Spec Kit](../sources/spec-kit.md)
 - [04 Repository als Gedächtnis](04_repo-als-gedaechtnis.md) · [05 Kleine Batches](05_kleine-batches.md) · [06 Architektur-Invarianten](06_architektur-invarianten.md) · [08 Ausführbare Prüfungen](08_ausfuehrbare-pruefungen.md) · [13 Wirkung statt Output](13_wirkung-statt-output.md)

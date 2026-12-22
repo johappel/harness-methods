@@ -195,6 +195,7 @@
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "sources/claude-code.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/ralph-mechanik.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/ralph-grenze-bestandscode.md"]}
+{"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "concepts/12_pflege-durch-reparatur.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/autoresearch-mechanik.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/autoresearch-kein-llm-wiki-bezug.md"]}
 {"edge": ["concepts/08_ausfuehrbare-pruefungen.md", "claims/durchsatz-und-instabilitaet.md"]}
@@ -238,13 +239,14 @@
 {"edge": ["concepts/12_pflege-durch-reparatur.md", "claims/agentische-wartung.md"]}
 {"edge": ["concepts/12_pflege-durch-reparatur.md", "sources/openai-harness.md"]}
 {"edge": ["concepts/12_pflege-durch-reparatur.md", "claims/harness-einzelfall.md"]}
+{"edge": ["concepts/12_pflege-durch-reparatur.md", "claims/ralph-grenze-bestandscode.md"]}
+{"edge": ["concepts/12_pflege-durch-reparatur.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
 {"edge": ["concepts/12_pflege-durch-reparatur.md", "sources/arxiv-issue-resolution.md"]}
 {"edge": ["concepts/12_pflege-durch-reparatur.md", "sources/claude-code.md"]}
 {"edge": ["concepts/12_pflege-durch-reparatur.md", "sources/spec-kit.md"]}
 {"edge": ["concepts/12_pflege-durch-reparatur.md", "concepts/04_repo-als-gedaechtnis.md"]}
 {"edge": ["concepts/12_pflege-durch-reparatur.md", "concepts/05_kleine-batches.md"]}
 {"edge": ["concepts/12_pflege-durch-reparatur.md", "concepts/06_architektur-invarianten.md"]}
-{"edge": ["concepts/12_pflege-durch-reparatur.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
 {"edge": ["concepts/12_pflege-durch-reparatur.md", "concepts/13_wirkung-statt-output.md"]}
 {"edge": ["concepts/13_wirkung-statt-output.md", "claims/ki-als-verstaerker.md"]}
 {"edge": ["concepts/13_wirkung-statt-output.md", "claims/durchsatz-und-instabilitaet.md"]}

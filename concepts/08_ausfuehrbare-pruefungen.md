@@ -47,7 +47,7 @@ Kontext ([Claim](../claims/ralph-mechanik.md)). Guards dafür: Tests und statisc
 Analyse als Gegendruck, eine Aufgabe je Durchlauf, Commit nur bei Grün, dazu
 Sandbox und ein Limit für Durchläufe und Kosten (die letzten beiden sind eigene
 Vorschläge). Nicht für bestehenden Code übernehmen, ohne die
-[Grenze des Urhebers](../claims/ralph-grenze-bestandscode.md) zu kennen.
+[Grenze des Urhebers](../claims/ralph-grenze-bestandscode.md) zu kennen. Für Pflege an bestehendem Code gilt diese Grenze ausdrücklich; siehe [12 Pflege als Reparatur](12_pflege-durch-reparatur.md).
 
 ## Wo es endet
 
@@ -71,4 +71,4 @@ Aussage über die Absicht des Autors.
 - [Claim: Durchsatz und Instabilität](../claims/durchsatz-und-instabilitaet.md)
 - [Claim: Messwert-Schleife](../claims/autoresearch-mechanik.md) · [Claim: kein Bezug zum LLM-Wiki](../claims/autoresearch-kein-llm-wiki-bezug.md) · [Quelle: autoresearch](../sources/autoresearch.md)
 - [Quelle: Claude Code Best Practices](../sources/claude-code.md) · [OpenAI Harness Engineering](../sources/openai-harness.md) · [DORA 2025](../sources/dora-2025.md)
-- [02 Spec-first](02_spec-first.md) · [06 Architektur-Invarianten](06_architektur-invarianten.md) · [09 Deterministische Leitplanken](09_deterministische-leitplanken.md) · [10 Sicherheit als Pflichtprüfung](10_sicherheit-als-pflichtpruefung.md) · [11 Menschliche Verantwortung](11_menschliche-verantwortung.md)
+- [02 Spec-first](02_spec-first.md) · [06 Architektur-Invarianten](06_architektur-invarianten.md) · [09 Deterministische Leitplanken](09_deterministische-leitplanken.md) · [10 Sicherheit als Pflichtprüfung](10_sicherheit-als-pflichtpruefung.md) · [11 Menschliche Verantwortung](11_menschliche-verantwortung.md) · [12 Pflege als Reparatur](12_pflege-durch-reparatur.md)
