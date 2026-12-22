@@ -88,6 +88,9 @@ Für ein dauerhaft vom LLM gepflegtes Wissenswiki ergänzend
 [17 LLM-Wiki](concepts/17_llm-wiki.md) lesen.
 Für wiederkehrende Fähigkeiten ohne festen Ablauf ergänzend
 [18 Skills-as-Folders](concepts/18_skills-as-folders.md) lesen.
+Für Termine, Mails und andere Organisationsvorgänge ergänzend
+[22 Konnektoren und Rechte](concepts/22_konnektoren-und-rechte.md) und
+[23 Datenklassen](concepts/23_datenklassen.md) lesen.
 
 Vor Änderungen an Modell, Regeln oder Skills zusätzlich
 [21 Agenten-Evals](concepts/21_agenten-evals.md) lesen.
@@ -100,6 +103,9 @@ Vor Änderungen an Modell, Regeln oder Skills zusätzlich
 [13 Wirkung](concepts/13_wirkung-statt-output.md).
 Liest der Agent fremde Inhalte oder nutzt MCP, zusätzlich
 [20 Prompt Injection](concepts/20_prompt-injection.md).
+Hat der Agent Zugriff auf Systeme oder Daten der Organisation, zusätzlich
+[22 Konnektoren und Rechte](concepts/22_konnektoren-und-rechte.md) und
+[23 Datenklassen](concepts/23_datenklassen.md).
 
 ## Was hier bewusst fehlt
 

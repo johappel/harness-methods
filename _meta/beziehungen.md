@@ -107,5 +107,11 @@ und die daraus erzeugten Dateien. Die generierten Dateien nicht von Hand bearbei
 | prompt-injection | baut_auf | deterministische-leitplanken | Der Schutz hängt an erzwungenen Grenzen, nicht an Anweisungen. |
 | prompt-injection | bedacht_in | autonomiestufen | Die Kombination der Fähigkeiten begrenzt die vertretbare Autonomie. |
 | prompt-injection | bedacht_in | kontext-kuratierung | Jeder geladene Fremdinhalt ist ein möglicher Angriffsweg. |
+| konnektoren-und-rechte | baut_auf | deterministische-leitplanken | Rechte und Freigaben müssen vom Werkzeug durchgesetzt werden. |
+| konnektoren-und-rechte | bedacht_in | autonomiestufen | Schreibrechte bestimmen, welche Autonomie vertretbar ist. |
+| prompt-injection | bedacht_in | konnektoren-und-rechte | Ein Postfach-Konnektor bringt fremde Inhalte und Außenkanal zusammen. |
+| datenklassen | bedacht_in | konnektoren-und-rechte | Die Datenklasse entscheidet, was angebunden werden darf. |
+| datenklassen | bedacht_in | kontext-kuratierung | Geladener Kontext ist Datenverarbeitung. |
+| menschliche-verantwortung | bedacht_in | konnektoren-und-rechte | Handeln nach außen braucht eine verantwortliche Person. |
 | agenten-evals | baut_auf | ausfuehrbare-pruefungen | Evals brauchen ein belastbares Bestehen/Fehlschlagen-Signal. |
 | agenten-evals | bedacht_in | skills-as-folders | Eine Skill-Änderung kann Verhalten unbemerkt verschlechtern. |

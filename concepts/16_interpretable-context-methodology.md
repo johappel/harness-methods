@@ -6,7 +6,7 @@ cluster: arbeitsweise
 reife: aufkommend
 beleglage: begrenzt
 status: aktuell
-aktualisiert: 2026-12-20
+aktualisiert: 2026-12-22
 quellen: [icm-paper]
 ---
 # 16 Interpretable Context Methodology (ICM) – Ordnerstruktur als Orchestrierung
@@ -102,6 +102,8 @@ Prüfungen; die Ordnerstruktur allein garantiert weder Atomarität noch Sperren
 noch korrekte Ergebnisse ([08 Ausführbare Prüfungen](08_ausfuehrbare-pruefungen.md),
 [09 Deterministische Leitplanken](09_deterministische-leitplanken.md),
 [10 Sicherheit als Pflichtprüfung](10_sicherheit-als-pflichtpruefung.md)).
+Ordner erzwingen auch keine Rechte an angebundenen Systemen; das regelt
+[22 Konnektoren und Rechte](22_konnektoren-und-rechte.md).
 Auch die menschliche Prüfung lässt sich durch eine Datei nicht ersetzen
 ([11 Menschliche Verantwortung](11_menschliche-verantwortung.md)).
 

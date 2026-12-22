@@ -6,7 +6,7 @@ cluster: arbeitsweise
 reife: aufkommend
 beleglage: mittel
 status: aktuell
-aktualisiert: 2026-12-20
+aktualisiert: 2026-12-22
 quellen: [openai-harness, claude-code, spec-kit]
 ---
 # 04 Repository als Gedächtnis – Wissen versionieren
@@ -40,6 +40,9 @@ was nicht ohnehin aus dem Code hervorgeht.
 4. **Aktualität prüfen:** Dokumente mit Codeänderungen koppeln, Links und
    Befehle maschinell prüfen, regelmäßig veraltete Stellen per kleinem
    Aufräum-PR ersetzen. Geheimnisse und personenbezogene Daten gehören nicht hinein.
+5. **Wissen außerhalb des Repos (Praxisvorschlag ohne eigene Quelle):** Bei
+   Gesprächen, Mails und Terminen je Entscheidung oder Zusage Herkunft und
+   Datum notieren; das Original bleibt im Quellsystem.
 
 ## Wo es endet
 

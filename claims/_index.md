@@ -1,7 +1,7 @@
 <!-- ERZEUGT von _tools/index.py – nicht von Hand bearbeiten. -->
 # Claims
 
-47 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
+51 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
 
 | Claim | Beleglage | Status |
 |---|---|---|
@@ -16,6 +16,7 @@
 | [Höhere KI-Adoption geht bei DORA mit mehr Durchsatz und mehr Instabilität einher](durchsatz-und-instabilitaet.md) | mittel | geprueft |
 | [Regressions-Evals prüfen, ob früher Gelöstes weiter gelingt, und ersetzen andere Beobachtung nicht](evals-regression.md) | begrenzt | geprueft |
 | [Anthropic empfiehlt, Agenten-Evals mit 20 bis 50 Aufgaben aus echten Fehlern zu beginnen](evals-start-aus-fehlern.md) | begrenzt | geprueft |
+| [Anthropic beschreibt Rechte je Aktion, etwa Kalender lesen erlaubt, Einladen nur mit Freigabe](freigabe-je-aktion.md) | begrenzt | geprueft |
 | [Im OpenAI Agents SDK erhält der übernehmende Agent bei einem Handoff standardmäßig die volle Gesprächshistorie](handoff-verlauf.md) | begrenzt | geprueft |
 | [OpenAI berichtet über einen vollständig agenten-generierten Codebestand – als Einzelfall mit ausdrücklich begrenzter Übertragbarkeit](harness-einzelfall.md) | begrenzt | geprueft |
 | [Die Autoren von ICM berichten selbstberichtete Praktikererfahrungen aus einer selbstgewählten Community und Tests mit einer Modellfamilie; eine kontrollierte Vergleichsstudie liegt nicht vor](icm-evidenz.md) | begrenzt | geprueft |
@@ -28,6 +29,8 @@
 | [Kleine Arbeitspakete verbessern laut DORA die Produktwirkung, kosten aber etwas individuelles Tempo](kleine-batches.md) | mittel | geprueft |
 | [Anthropic behandelt Kontext als endliche Aufmerksamkeitsressource und empfiehlt die kleinste hochsignale Tokenmenge](kontext-ist-endlich.md) | mittel | geprueft |
 | [LangGraph ist eine Orchestrierungs-Runtime für lang laufende, zustandsbehaftete Agenten – keine Methode für Produktabsicht, Kontext oder Verifikation](langgraph-rolle.md) | mittel | geprueft |
+| [LfDI MV: Datenschutzgrundsätze und menschliche Letztentscheidung gelten auch für Agenten](lfdi-grundsaetze-agenten.md) | begrenzt | geprueft |
+| [LfDI MV: Zu freizügige Zugriffsrechte sind ein kaum beherrschbares Risiko](lfdi-zugriffsrechte.md) | begrenzt | geprueft |
 | [LLM-Wiki beschreibt Ingest, Query und Lint als wiederkehrende Operationen mit Index und Log](llm-wiki-betrieb.md) | begrenzt | geprueft |
 | [Das LLM-Wiki-Idea-File ist abstrakt und belegt keine kontrollierte Evaluation; seine Aussagen zu Wartung und Skalierung sind Erfahrungsbehauptungen](llm-wiki-grenzen.md) | begrenzt | geprueft |
 | [LLM-Wiki baut aus Rohquellen ein persistentes, verlinktes Markdown-Wiki auf, statt bei jeder Frage neu zu synthetisieren](llm-wiki-kernidee.md) | begrenzt | geprueft |
@@ -35,6 +38,7 @@
 | [MAST beschreibt 14 Fehlermodi von Multi-Agenten-Systemen, gegliedert in 3 übergreifende Kategorien](mast-fehlermodi.md) | begrenzt | geprueft |
 | [MAST ordnet in Anhang A der Fassung v1 fünf, sechs und drei Fehlermodi den drei Kategorien zu](mast-kategorien-v1.md) | begrenzt | geprueft |
 | [Die MAST-Autoren führen viele Fehler auf Systemdesign und Agentenkoordination zurück, nicht allein auf das Modell](mast-systemdesign.md) | begrenzt | geprueft |
+| [MCP verlangt keine Weitergabe fremder Tokens und empfiehlt enge Scopes](mcp-enge-scopes.md) | begrenzt | geprueft |
 | [OWASP empfiehlt für MCP: Ausgaben misstrauen, Definitionen festschreiben, isolieren, nicht automatisch freigeben](mcp-schutzmassnahmen.md) | begrenzt | geprueft |
 | [Laut MSEval verschiebt die Wahl der Koordinationstopologie bei gleichen Aufgaben und Modellen die Scores um über 30 Punkte](mseval-topologie-streuung.md) | begrenzt | geprueft |
 | [Die Stack-Overflow-Umfrage 2025 zeigt hohe KI-Nutzung bei verhaltenem Vertrauen](nutzung-und-vertrauen.md) | mittel | geprueft |

@@ -55,6 +55,8 @@
 {"node": "concepts/19_agenten-teams.md", "type": "concept", "title": "19 Agenten-Teams und Übergaben – Festlegen, wer steuert und was mitwandert", "description": "", "tags": ""}
 {"node": "concepts/20_prompt-injection.md", "type": "concept", "title": "20 Prompt Injection – Fremden Inhalt nicht handeln lassen", "description": "", "tags": ""}
 {"node": "concepts/21_agenten-evals.md", "type": "concept", "title": "21 Agenten-Evals – Änderungen am Setup messen", "description": "", "tags": ""}
+{"node": "concepts/22_konnektoren-und-rechte.md", "type": "concept", "title": "22 Konnektoren und Rechte – Entwurf statt Versand", "description": "", "tags": ""}
+{"node": "concepts/23_datenklassen.md", "type": "concept", "title": "23 Datenklassen – Vor dem Anbinden klären, was hinein darf", "description": "", "tags": ""}
 {"node": "concepts/_index.md", "type": "", "title": "Konzepte", "description": "", "tags": ""}
 {"node": "concepts/CONTEXT.md", "type": "", "title": "concepts – Das Wissen", "description": "", "tags": ""}
 {"node": "CONTEXT.md", "type": "", "title": "Landkarte – KI-gestützte Softwareentwicklung", "description": "", "tags": ""}
@@ -302,6 +304,7 @@
 {"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/14_graph-orchestrierung.md"]}
 {"edge": ["concepts/16_interpretable-context-methodology.md", "claims/icm-evidenz.md"]}
 {"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/10_sicherheit-als-pflichtpruefung.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/22_konnektoren-und-rechte.md"]}
 {"edge": ["concepts/16_interpretable-context-methodology.md", "_meta/beziehungen.md"]}
 {"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/05_kleine-batches.md"]}
 {"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/15_agenten-schwaerme.md"]}
@@ -359,6 +362,21 @@
 {"edge": ["concepts/21_agenten-evals.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
 {"edge": ["concepts/21_agenten-evals.md", "concepts/18_skills-as-folders.md"]}
 {"edge": ["concepts/21_agenten-evals.md", "concepts/13_wirkung-statt-output.md"]}
+{"edge": ["concepts/22_konnektoren-und-rechte.md", "claims/mcp-enge-scopes.md"]}
+{"edge": ["concepts/22_konnektoren-und-rechte.md", "claims/freigabe-je-aktion.md"]}
+{"edge": ["concepts/22_konnektoren-und-rechte.md", "concepts/20_prompt-injection.md"]}
+{"edge": ["concepts/22_konnektoren-und-rechte.md", "sources/mcp-authorization.md"]}
+{"edge": ["concepts/22_konnektoren-und-rechte.md", "sources/anthropic-trustworthy-agents.md"]}
+{"edge": ["concepts/22_konnektoren-und-rechte.md", "concepts/07_autonomiestufen.md"]}
+{"edge": ["concepts/22_konnektoren-und-rechte.md", "concepts/09_deterministische-leitplanken.md"]}
+{"edge": ["concepts/22_konnektoren-und-rechte.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["concepts/22_konnektoren-und-rechte.md", "concepts/23_datenklassen.md"]}
+{"edge": ["concepts/23_datenklassen.md", "claims/lfdi-zugriffsrechte.md"]}
+{"edge": ["concepts/23_datenklassen.md", "claims/lfdi-grundsaetze-agenten.md"]}
+{"edge": ["concepts/23_datenklassen.md", "sources/lfdi-mv-ki-leitfaden.md"]}
+{"edge": ["concepts/23_datenklassen.md", "concepts/03_kontext-kuratierung.md"]}
+{"edge": ["concepts/23_datenklassen.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["concepts/23_datenklassen.md", "concepts/22_konnektoren-und-rechte.md"]}
 {"edge": ["concepts/_index.md", "concepts/01_produktabsicht.md"]}
 {"edge": ["concepts/_index.md", "concepts/02_spec-first.md"]}
 {"edge": ["concepts/_index.md", "concepts/03_kontext-kuratierung.md"]}
@@ -380,6 +398,8 @@
 {"edge": ["concepts/_index.md", "concepts/19_agenten-teams.md"]}
 {"edge": ["concepts/_index.md", "concepts/20_prompt-injection.md"]}
 {"edge": ["concepts/_index.md", "concepts/21_agenten-evals.md"]}
+{"edge": ["concepts/_index.md", "concepts/22_konnektoren-und-rechte.md"]}
+{"edge": ["concepts/_index.md", "concepts/23_datenklassen.md"]}
 {"edge": ["concepts/CONTEXT.md", "concepts/_index.md"]}
 {"edge": ["concepts/CONTEXT.md", "CONTEXT.md"]}
 {"edge": ["concepts/CONTEXT.md", "_meta/beziehungen.md"]}
@@ -411,6 +431,8 @@
 {"edge": ["CONTEXT.md", "concepts/16_interpretable-context-methodology.md"]}
 {"edge": ["CONTEXT.md", "concepts/17_llm-wiki.md"]}
 {"edge": ["CONTEXT.md", "concepts/18_skills-as-folders.md"]}
+{"edge": ["CONTEXT.md", "concepts/22_konnektoren-und-rechte.md"]}
+{"edge": ["CONTEXT.md", "concepts/23_datenklassen.md"]}
 {"edge": ["CONTEXT.md", "concepts/20_prompt-injection.md"]}
 {"edge": ["CONTEXT.md", "pflege/01_analyse/CONTEXT.md"]}
 {"edge": ["CONTEXT.md", "pflege/02_anwenden/CONTEXT.md"]}
