@@ -144,3 +144,9 @@ jeweiligen Vorgang und in [_meta/check.md](_meta/check.md).
 - **Änderung:** `index.py` läuft vor Linkgraph und Viewer; offene Freigaben sind in jedem Chat vorzulegen.
 - **Prüfung:** Nachkontrolle mit `check.py` und `pruefen`.
 - **Freigabe:** Joachim, Revision 1, 2026-12-22 (Option A).
+
+## 2026-12-22 — 2026-12-22-beziehungen-der-produktabsicht-ergaenzen
+
+- **Änderung:** Vier Beziehungen zur Produktabsicht (Register jetzt 66), Links auf die Konzepte 03, 05 und 10 in Konzept 01.
+- **Prüfung:** `links.py` ohne kaputte Links, `pruefen` und `check.py` bestanden.
+- **Freigabe:** johappel, Revision 2, 2026-12-22 (Option A).

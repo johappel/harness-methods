@@ -6,7 +6,7 @@ cluster: richtung
 reife: bewaehrt
 beleglage: mittel
 status: aktuell
-aktualisiert: 2026-12-20
+aktualisiert: 2026-12-22
 quellen: [dora-ai-capabilities]
 ---
 # 01 Produktabsicht – Nutzen vor Code
@@ -50,4 +50,4 @@ Zusammenhang, keinen Garantiesatz für jedes Team.
 
 - [Claim: KI als Verstärker](../claims/ki-als-verstaerker.md)
 - [Quelle: DORA AI Capabilities Model](../sources/dora-ai-capabilities.md)
-- [02 Spec-first](02_spec-first.md) · [13 Wirkung statt Output](13_wirkung-statt-output.md) · [11 Menschliche Verantwortung](11_menschliche-verantwortung.md)
+- [02 Spec-first](02_spec-first.md) · [13 Wirkung statt Output](13_wirkung-statt-output.md) · [11 Menschliche Verantwortung](11_menschliche-verantwortung.md) · [03 Kontext-Kuratierung](03_kontext-kuratierung.md) · [05 Kleine Batches](05_kleine-batches.md) · [10 Sicherheit als Pflichtprüfung](10_sicherheit-als-pflichtpruefung.md)

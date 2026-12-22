@@ -136,6 +136,9 @@
 {"edge": ["concepts/01_produktabsicht.md", "concepts/02_spec-first.md"]}
 {"edge": ["concepts/01_produktabsicht.md", "concepts/13_wirkung-statt-output.md"]}
 {"edge": ["concepts/01_produktabsicht.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["concepts/01_produktabsicht.md", "concepts/03_kontext-kuratierung.md"]}
+{"edge": ["concepts/01_produktabsicht.md", "concepts/05_kleine-batches.md"]}
+{"edge": ["concepts/01_produktabsicht.md", "concepts/10_sicherheit-als-pflichtpruefung.md"]}
 {"edge": ["concepts/02_spec-first.md", "sources/spec-kit.md"]}
 {"edge": ["concepts/02_spec-first.md", "claims/spec-first-reifegrad.md"]}
 {"edge": ["concepts/02_spec-first.md", "sources/dora-ai-capabilities.md"]}

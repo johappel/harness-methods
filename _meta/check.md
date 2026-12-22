@@ -1,7 +1,7 @@
 pass
 
 Geprüft am 2026-12-22 durch `_tools/check.py`.
-80 veröffentlichte Notizen, 87 geprüfte Blockzitate, 62 typisierte Beziehungen, 19 Konzeptknoten im ICM-Linkgraphen, 0 Fehler.
+80 veröffentlichte Notizen, 87 geprüfte Blockzitate, 66 typisierte Beziehungen, 19 Konzeptknoten im ICM-Linkgraphen, 0 Fehler.
 
 Geprüft wurden Pflichtfelder, Statuswerte, Querverweise, relative Links
 und Anker, Blockzitate gegen Rohauszüge, Index- und Visualisierungsgleichheit,

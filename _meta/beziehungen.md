@@ -2,7 +2,7 @@
 type: relation-register
 titel: "Inhaltliche Beziehungen zwischen den Konzepten"
 status: aktuell
-aktualisiert: 2026-12-20
+aktualisiert: 2026-12-22
 ---
 # Inhaltliche Beziehungen zwischen den Konzepten
 
@@ -99,3 +99,7 @@ und die daraus erzeugten Dateien. Die generierten Dateien nicht von Hand bearbei
 | agenten-teams | baut_auf | kontext-kuratierung | Jede Übergabe entscheidet, welcher Kontext mitwandert. |
 | menschliche-verantwortung | bedacht_in | agenten-teams | Wechselnde oder verteilte Steuerung braucht einen benannten Eigentümer. |
 | deterministische-leitplanken | bedacht_in | agenten-teams | Selbst zugewiesene Aufgaben brauchen mechanische Grenzen für Dateien, Werkzeuge und Budgets. |
+| menschliche-verantwortung | bedacht_in | produktabsicht | Ziele setzen und über Risiken entscheiden bleibt Aufgabe des Teams; eine Produktabsicht braucht jemanden, der für sie einsteht. |
+| sicherheit-als-pflichtpruefung | bedacht_in | produktabsicht | Datenschutz- und Sicherheitsrahmen gehören zu den Grenzen, die schon mit der Absicht gezogen werden. |
+| kleine-batches | verstaerkt | produktabsicht | Jede kleine Scheibe gibt Gelegenheit, das Erfolgssignal zu prüfen und die Annahme zu ändern oder zu stoppen. |
+| kontext-kuratierung | baut_auf | produktabsicht | Erst die Absicht sagt, welche Information für einen Auftrag zählt. |
