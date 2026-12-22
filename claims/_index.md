@@ -1,7 +1,7 @@
 <!-- ERZEUGT von _tools/index.py – nicht von Hand bearbeiten. -->
 # Claims
 
-51 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
+53 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
 
 | Claim | Beleglage | Status |
 |---|---|---|
@@ -13,6 +13,8 @@
 | [Anthropic schreibt, Agent Teams erzeugen Koordinationsaufwand und verbrauchen deutlich mehr Tokens als eine Sitzung](claude-code-teams-aufwand.md) | begrenzt | geprueft |
 | [Anthropic bezeichnet Agent Teams in Claude Code als experimentell und standardmäßig deaktiviert](claude-code-teams-experimentell.md) | begrenzt | geprueft |
 | [Anthropic: Jeder Subagent braucht Ziel, Ausgabeformat, Hinweise zu Werkzeugen und Quellen sowie klare Aufgabengrenzen](delegationsauftrag.md) | begrenzt | geprueft |
+| [Die 39 % ROI im DORA-Bericht sind ein Rechenbeispiel aus Annahmen, kein Messergebnis](dora-roi-beispielrechnung.md) | begrenzt | geprueft |
+| [DORA erwartet bei der KI-Einführung einen vorübergehenden Einbruch mit offener Tiefe und Dauer](dora-roi-j-kurve.md) | begrenzt | geprueft |
 | [Höhere KI-Adoption geht bei DORA mit mehr Durchsatz und mehr Instabilität einher](durchsatz-und-instabilitaet.md) | mittel | geprueft |
 | [Regressions-Evals prüfen, ob früher Gelöstes weiter gelingt, und ersetzen andere Beobachtung nicht](evals-regression.md) | begrenzt | geprueft |
 | [Anthropic empfiehlt, Agenten-Evals mit 20 bis 50 Aufgaben aus echten Fehlern zu beginnen](evals-start-aus-fehlern.md) | begrenzt | geprueft |

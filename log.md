@@ -172,3 +172,9 @@ Konzepte 20 (Prompt Injection) und 21 (Agenten-Evals) aufgenommen, 08 und 10 erg
 - **Änderung:** Befehl `entscheidungen.py erledigt`; die Übersicht lässt markierte Blockadefälle aus. Sieben Fälle vom 2026-12-21 markiert.
 - **Prüfung:** Probelauf in einer Kopie; Nachkontrolle mit `check.py` und `pruefen`.
 - **Freigabe:** Joachim, Revision 1, 2026-12-22 (Option A).
+
+## 2026-12-22 — 2026-12-22-dora-roi-bericht-2026-aufnehmen
+
+- **Änderung:** Quelle DORA ROI 2026 mit Rohauszug, zwei Claims (J-Kurve, Beispielrechnung), ROI-Abschnitt in 13; PDF per `.gitignore` ausgeschlossen.
+- **Prüfung:** `links.py`, `pruefen` und `check.py` bestanden.
+- **Freigabe:** johappel, Revision 1, 2026-12-22 (Option A).

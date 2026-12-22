@@ -1,7 +1,7 @@
 <!-- ERZEUGT von _tools/index.py – nicht von Hand bearbeiten. -->
 # Quellen
 
-31 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
+32 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
 
 | Key | Titel | Typ | Datum | Status |
 |---|---|---|---|---|
@@ -18,6 +18,7 @@
 | claude-code | [Best practices for Claude Code](claude-code.md) | anbieterdokumentation | 2026-12-19 | geprueft |
 | dora-2025 | [DORA 2025: State of AI-assisted Software Development](dora-2025.md) | forschungsbericht | 2025-09 (Bericht); 2026-03-10 (Analyse) | geprueft |
 | dora-ai-capabilities | [DORA AI Capabilities Model](dora-ai-capabilities.md) | forschungsbericht | 2025-11 | geprueft |
+| dora-roi-2026 | [DORA: ROI of AI-assisted Software Development](dora-roi-2026.md) | forschungsbericht | 2026 (Version 2026.1; PDF-Datei vom 2026-04-21) | geprueft |
 | huntley-ralph | [Ralph Wiggum as a 'software engineer'](huntley-ralph.md) | erfahrungsbericht | 2025-07-14 | geprueft |
 | icm-paper | [Interpretable Context Methodology: Folder Structure as Agent Architecture](icm-paper.md) | preprint | 2026-03 | geprueft |
 | langgraph-docs | [LangGraph overview](langgraph-docs.md) | anbieterdokumentation | o. D. (Abruf 2026-12-20) | geprueft |

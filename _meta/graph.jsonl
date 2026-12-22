@@ -253,11 +253,14 @@
 {"edge": ["concepts/13_wirkung-statt-output.md", "claims/ki-als-verstaerker.md"]}
 {"edge": ["concepts/13_wirkung-statt-output.md", "claims/durchsatz-und-instabilitaet.md"]}
 {"edge": ["concepts/13_wirkung-statt-output.md", "claims/nutzung-und-vertrauen.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "claims/dora-roi-j-kurve.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "claims/dora-roi-beispielrechnung.md"]}
 {"edge": ["concepts/13_wirkung-statt-output.md", "claims/harness-einzelfall.md"]}
 {"edge": ["concepts/13_wirkung-statt-output.md", "sources/dora-2025.md"]}
 {"edge": ["concepts/13_wirkung-statt-output.md", "sources/dora-ai-capabilities.md"]}
 {"edge": ["concepts/13_wirkung-statt-output.md", "sources/stackoverflow-2025.md"]}
 {"edge": ["concepts/13_wirkung-statt-output.md", "sources/openai-harness.md"]}
+{"edge": ["concepts/13_wirkung-statt-output.md", "sources/dora-roi-2026.md"]}
 {"edge": ["concepts/13_wirkung-statt-output.md", "concepts/01_produktabsicht.md"]}
 {"edge": ["concepts/13_wirkung-statt-output.md", "concepts/05_kleine-batches.md"]}
 {"edge": ["concepts/13_wirkung-statt-output.md", "concepts/11_menschliche-verantwortung.md"]}
