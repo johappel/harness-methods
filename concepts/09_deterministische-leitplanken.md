@@ -51,4 +51,4 @@ Plattformen nötig sind, damit Leitplanken wirksam werden
 ## Belege und Verbindungen
 
 - [Quelle: Claude Code Best Practices](../sources/claude-code.md) · [DORA AI Capabilities Model](../sources/dora-ai-capabilities.md) · [OpenAI Harness Engineering](../sources/openai-harness.md)
-- [07 Autonomiestufen](07_autonomiestufen.md) · [08 Ausführbare Prüfungen](08_ausfuehrbare-pruefungen.md) · [10 Sicherheit als Pflichtprüfung](10_sicherheit-als-pflichtpruefung.md) · [06 Architektur-Invarianten](06_architektur-invarianten.md)
+- [07 Autonomiestufen](07_autonomiestufen.md) · [08 Ausführbare Prüfungen](08_ausfuehrbare-pruefungen.md) · [10 Sicherheit als Pflichtprüfung](10_sicherheit-als-pflichtpruefung.md) · [06 Architektur-Invarianten](06_architektur-invarianten.md) · [18 Skills-as-Folders](18_skills-as-folders.md)

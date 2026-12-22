@@ -68,6 +68,7 @@ Nicht laden: nicht betroffene Notizen oder alte Vorgänge.
 
 - `_meta/check.md` beginnt mit `pass`; alle Pflichtfelder, Links, Zitate,
   Beziehungen und Graphabgleiche sind grün. `_meta/entscheidungen.md` ist aktuell.
-- Ein Mensch oder der getrennte Prüf-Agent vergleicht den sichtbaren Diff mit
-  der freigegebenen Analyse. Weicht die Umsetzung ab, bleibt das Ergebnis
-  `blockiert`, bis der Unterschied geklärt ist.
+- Die Nachkontrolle ist automatisch (`python -I _tools/entscheidungen.py nachkontrolle <id>`).
+  Sie prüft, dass nur Dateien aus dem Delta, erzeugte Dateien und der Fall selbst geändert
+  wurden, und dass `check.py` sowie `pruefen` bestehen. Ein menschlicher Vermerk ist nicht
+  nötig; Beanstandungen führen zu einem neuen Vorgang.

@@ -91,3 +91,7 @@ und die daraus erzeugten Dateien. Die generierten Dateien nicht von Hand bearbei
 | menschliche-verantwortung | bedacht_in | llm-wiki | Der Mensch kuratiert Quellen und trägt Verantwortung; die Schreibzuständigkeit des LLM ersetzt keine Prüfung und Freigabe. |
 | deterministische-leitplanken | bedacht_in | llm-wiki | Ein schreibender Wiki-Agent braucht Grenzen, Rechte und Schutzregeln; ein Schema allein erzwingt sie nicht. |
 | interpretable-context-methodology | spannt | llm-wiki | ICM orchestriert Arbeit in nummerierten Stufen mit expliziten Prüfgrenzen; LLM-Wiki akkumuliert Wissen in einer vom LLM gepflegten Schicht. Als ergänzende Wissensschicht kombinierbar, trägt es allein keine Stufenverträge. |
+| interpretable-context-methodology | spannt | skills-as-folders | ICM legt Reihenfolge, Übergaben und Prüfstellen in die Ordnerstruktur; ein Skill legt nur eine Fähigkeit ab. Für Abläufe mit Freigaben braucht es Stufen, für wiederkehrende Einzelfähigkeiten sind Skills passender. Abwägung, keine Ersetzung. |
+| skills-as-folders | baut_auf | kontext-kuratierung | Ein Skill wird nur geladen, wenn seine Beschreibung zur Aufgabe passt; die Auswahl hängt an deren Kuratierung. |
+| deterministische-leitplanken | bedacht_in | skills-as-folders | Eine SKILL.md ist Anweisung und keine Sperre; Skripte im Skill brauchen mechanische Grenzen. |
+| menschliche-verantwortung | bedacht_in | skills-as-folders | Skills, die Entwürfe für öffentliche Kanäle erzeugen, brauchen Freigabe vor Veröffentlichung. |

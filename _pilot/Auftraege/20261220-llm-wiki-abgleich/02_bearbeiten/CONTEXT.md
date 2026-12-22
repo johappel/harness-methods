@@ -3,7 +3,7 @@
 ## Inputs
 
 - `../auftrag.md`
-- `../01_verstehen/output/verstaendnis.md` (nur wenn `01_verstehen/check.md` mit `pass` beginnt)
+- `../01_verstehen/output/verstaendnis.md` (nur wenn `../01_verstehen/check.md` mit `pass` beginnt)
 - einschlägige Dateien aus `../../../_shared/` und vom Auftrag genannte Dateien
 - Antworten unter `../../../Entscheidungen/entschieden/` mit passender `auftrag`-ID
 

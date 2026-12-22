@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -39,6 +40,17 @@ QUESTION_OPEN = "rueckfrage_offen"
 APPROVED = {"freigegeben", "in_anwendung", "umgesetzt", "blockiert"}
 DECIDED = APPROVED | {"abgelehnt"}
 VALID_STATUS = {WAITING, QUESTION_OPEN} | DECIDED
+MANIFEST_DIR = ROOT / "pflege" / "02_anwenden" / "output"
+# Erzeugte Dateien, die die Umsetzung zwangsläufig ändert (siehe Nachkontrolle).
+GENERATED = {
+    "_meta/check.md",
+    "_meta/entscheidungen.md",
+    "_meta/graph.jsonl",
+    "_meta/viz.html",
+    "_meta/beziehungen.html",
+    "_meta/beziehungen.svg",
+    "log.md",
+}
 
 
 class FlowError(ValueError):
@@ -256,6 +268,18 @@ def render_overview() -> str:
             continue
         records.append((path, fields, body))
     records.sort(key=lambda item: item[0].stem)
+    # Anfragen ohne Entscheidungsblatt: Analyse noch ausstehend.
+    sheet_ids = {path.stem for path, _, _ in records}
+    requests = []
+    requests_dir = ROOT / "pflege" / "anfragen"
+    for req in sorted(requests_dir.glob("*.md")) if requests_dir.is_dir() else []:
+        if req.stem in sheet_ids:
+            continue
+        try:
+            req_fields, _ = _read_document(req)
+        except FlowError:
+            continue
+        requests.append((req, req_fields))
     stand = max((fields.get("aktualisiert", "") for _, fields, _ in records), default="—")
     lines = [
         "<!-- ERZEUGT von _tools/entscheidungen.py (auch über _tools/index.py) – nicht von Hand bearbeiten. -->",
@@ -302,6 +326,14 @@ def render_overview() -> str:
                 lines.append("  - Keine neue Freigabe nötig; Stufe 02 nach Vertrag fortsetzen.")
             else:
                 lines.append("  - Grund und Ergebnis stehen im Entscheidungsblatt und im 02-Output.")
+        lines.append("")
+    if requests:
+        any_open = True
+        lines.extend(["## Analyse ausstehend", ""])
+        for req, req_fields in requests:
+            title = req_fields.get("titel", req.stem)
+            lines.append(f"- **[{title}]({_relative(req)})** · eingegangen")
+            lines.append("  - Der Agent legt die Analyse vor (Stufe 01), danach die Entscheidung.")
         lines.append("")
     if not any_open:
         lines.extend(["Keine offenen menschlichen Entscheidungen.", ""])
@@ -400,6 +432,120 @@ def reject(record_id: str, von: str, reason: str = "") -> str:
     return f"Abgelehnt: {record_id}. Keine Wissensdatei wurde geändert."
 
 
+def _manifest_path(record_id: str) -> Path:
+    return MANIFEST_DIR / f"{record_id}.manifest.json"
+
+
+def _tracked_files() -> dict[str, str]:
+    """Hashes aller Workspace-Dateien; Dot-Ordner, Caches und Manifeste ausgenommen."""
+    files: dict[str, str] = {}
+    for path in sorted(ROOT.rglob("*")):
+        if not path.is_file():
+            continue
+        parts = path.relative_to(ROOT).parts
+        if any(part.startswith(".") or part == "__pycache__" for part in parts):
+            continue
+        rel = "/".join(parts)
+        if rel.endswith(".manifest.json"):
+            continue
+        files[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return files
+
+
+def _delta_patterns(proposal: Path) -> list[str]:
+    """Liest die Dateinamen aus der Tabelle unter '## 4.' der Analyse (erste Spalte, in Backticks)."""
+    lines = _norm_newlines(proposal.read_text(encoding="utf-8")).splitlines()
+    start = next((i for i, line in enumerate(lines) if line.startswith("## 4.")), None)
+    if start is None:
+        raise FlowError(f"{proposal.name}: Abschnitt '## 4.' mit dem Delta fehlt.")
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    patterns: list[str] = []
+    for line in lines[start + 1:end]:
+        if not line.startswith("|"):
+            continue
+        cells = line.split("|")
+        if len(cells) < 3:
+            continue
+        patterns.extend(token.strip() for token in re.findall(r"`([^`]+)`", cells[1]))
+    return patterns
+
+
+def _matches_delta(rel: str, patterns: list[str]) -> bool:
+    for pattern in patterns:
+        if "…" in pattern:
+            if rel.startswith(pattern.split("…", 1)[0]):
+                return True
+        elif pattern.endswith("/"):
+            if rel.startswith(pattern):
+                return True
+        elif rel == pattern:
+            return True
+    return False
+
+
+def _allowed_change(rel: str, record_id: str, patterns: list[str]) -> bool:
+    if rel in {f"pflege/entscheidungen/{record_id}.md", f"pflege/02_anwenden/output/{record_id}.md"}:
+        return True
+    if rel in GENERATED or rel.endswith("_index.md"):
+        return True
+    return _matches_delta(rel, patterns)
+
+
+def _declared_files(result_path: Path) -> Optional[set[str]]:
+    """Liest das Feld geaenderte_dateien (JSON-Liste) aus dem 02-Output; None, wenn es fehlt."""
+    if not result_path.is_file():
+        return None
+    fields, _ = _read_document(result_path)
+    raw = fields.get("geaenderte_dateien")
+    if raw is None:
+        return None
+    try:
+        values = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise FlowError(f"{result_path.name}: geaenderte_dateien ist keine JSON-Liste.") from exc
+    if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+        raise FlowError(f"{result_path.name}: geaenderte_dateien muss eine Liste von Pfaden sein.")
+    return {v.strip() for v in values}
+
+
+def _scope_findings(record_id: str, changed: list[str], patterns: list[str]) -> tuple[list[str], list[str]]:
+    """Regeln für Manifeste ab Version 2. Liefert (blockierende Befunde, fremde Dateien).
+
+    1. Jede gelistete Datei liegt im Delta oder bei den eigenen Vorgangsdateien.
+    2. Jede geänderte Delta-Datei steht in geaenderte_dateien.
+    3. Alles andere Geänderte ist fremd: gemeldet, aber nicht blockierend.
+    """
+    result_path = ROOT / "pflege" / "02_anwenden" / "output" / f"{record_id}.md"
+    try:
+        declared = _declared_files(result_path)
+    except FlowError as exc:
+        return [str(exc)], []
+    if declared is None:
+        return ["geaenderte_dateien fehlt im 02-Output"], []
+    problems: list[str] = []
+    for rel in sorted(declared):
+        if not _allowed_change(rel, record_id, patterns):
+            problems.append(f"gelistet, aber außerhalb des Deltas: {rel}")
+    own = {f"pflege/entscheidungen/{record_id}.md", f"pflege/02_anwenden/output/{record_id}.md"}
+    foreign: list[str] = []
+    for rel in changed:
+        if rel in declared or rel in own or rel in GENERATED or rel.endswith("_index.md"):
+            continue
+        if _matches_delta(rel, patterns):
+            problems.append(f"Delta-Datei geändert, aber nicht gelistet: {rel}")
+        else:
+            foreign.append(rel)
+    return problems, foreign
+
+
+def _run_check() -> tuple[bool, str]:
+    result = subprocess.run(
+        [sys.executable, "-I", str(ROOT / "_tools" / "check.py")],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    return result.returncode == 0, (result.stdout + result.stderr).strip()
+
+
 def start(record_id: str) -> str:
     path, fields, body = _load(record_id)
     _require_status(fields, "freigegeben", "start")
@@ -411,6 +557,17 @@ def start(record_id: str) -> str:
             f"{fields.get('freigegeben_fuer_revision')!r}, aktuell ist {revision}."
         )
     body = _append_history(body, f"{_today()} — Anwendung gestartet, Revision {revision}")
+    MANIFEST_DIR.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "id": record_id,
+        "revision": revision,
+        "erstellt": _today(),
+        "nachkontrolle_version": 2,
+        "dateien": _tracked_files(),
+    }
+    _manifest_path(record_id).write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     fields["status"] = "in_anwendung"
     _save_transition(path, fields, body)
     return f"In Anwendung: {record_id}, Revision {revision}."
@@ -437,6 +594,45 @@ def finish(record_id: str, result: str, von: str = "Orchestrator", reason: str =
     fields["status"] = result
     _save_transition(path, fields, body)
     return f"Abgeschlossen: {record_id} -> {result}."
+
+
+def nachkontrolle(record_id: str) -> tuple[bool, str]:
+    """Automatische Nachkontrolle: Änderungen gegen das Delta, check.py und pruefen.
+
+    Bei Erfolg wird der Fall als umgesetzt abgeschlossen, sonst als blockiert mit Grund.
+    Ein menschlicher Bestätigungsschritt ist nicht vorgesehen.
+    """
+    path, fields, body = _load(record_id)
+    _require_status(fields, "in_anwendung", "nachkontrolle")
+    _assert_hash(path, fields)
+    manifest_file = _manifest_path(record_id)
+    if not manifest_file.is_file():
+        raise FlowError(f"Manifest fehlt: {manifest_file.relative_to(ROOT)}; Stufe 02 wurde nicht über start gestartet.")
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+    baseline = manifest.get("dateien", {})
+    current = _tracked_files()
+    changed = sorted(rel for rel in set(baseline) | set(current) if baseline.get(rel) != current.get(rel))
+    patterns = _delta_patterns(_proposal_path(path, fields))
+    foreign: list[str] = []
+    if int(manifest.get("nachkontrolle_version", 1)) >= 2:
+        problems, foreign = _scope_findings(record_id, changed, patterns)
+    else:
+        problems = []
+        unexpected = [rel for rel in changed if not _allowed_change(rel, record_id, patterns)]
+        if unexpected:
+            problems.append("Änderungen außerhalb des Deltas: " + ", ".join(unexpected))
+    ok, _output = _run_check()
+    if not ok:
+        problems.append("check.py schlägt fehl (siehe _meta/check.md)")
+    errors = validate_all()
+    if errors:
+        problems.append(f"entscheidungen.py pruefen meldet {len(errors)} Fehler")
+    if problems:
+        reason = "; ".join(problems)
+        finish(record_id, "blockiert", von="Nachkontrolle", reason=reason)
+        return False, f"Nachkontrolle blockiert: {record_id}. {reason}"
+    note = ("Fremde Änderungen im Arbeitsbaum (nicht blockierend): " + ", ".join(foreign)) if foreign else ""
+    return True, finish(record_id, "umgesetzt", von="Nachkontrolle", reason=note)
 
 
 def _stage_status(path: Path) -> str:
@@ -504,7 +700,7 @@ def validate_all() -> list[str]:
             elif status == "blockiert":
                 if result_path.is_file() and _stage_status(result_path) != "blockiert":
                     raise FlowError("blockiert, aber 02-Output trägt einen anderen Status.")
-            elif result_path.is_file():
+            elif status != "in_anwendung" and result_path.is_file():
                 raise FlowError(f"02-Output existiert, obwohl der Fall den Status {status!r} hat.")
         except FlowError as exc:
             errors.append(f"{label}: {exc}")
@@ -564,6 +760,8 @@ def _build_parser() -> argparse.ArgumentParser:
     start = sub.add_parser("start", help="setzt einen freigegebenen Fall auf in_anwendung")
     start.add_argument("id")
 
+    nachk = sub.add_parser("nachkontrolle", help="prüft die Umsetzung gegen das Delta und schließt ab")
+    nachk.add_argument("id")
     abschluss = sub.add_parser("abschluss", help="schließt einen laufenden Fall ab")
     abschluss.add_argument("id")
     abschluss.add_argument("--status", choices=["umgesetzt", "blockiert"], required=True)
@@ -599,6 +797,10 @@ def main(argv: Optional[list[str]] = None) -> int:
             print(reject(args.id, args.von, args.text))
         elif args.command == "start":
             print(start(args.id))
+        elif args.command == "nachkontrolle":
+            ok, message = nachkontrolle(args.id)
+            print(message)
+            return 0 if ok else 1
         elif args.command == "abschluss":
             print(finish(args.id, args.status, args.von, args.text))
         return 0

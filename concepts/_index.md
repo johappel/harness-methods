@@ -1,7 +1,7 @@
 <!-- ERZEUGT von _tools/index.py – nicht von Hand bearbeiten. -->
 # Konzepte
 
-17 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
+18 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
 
 | Nr | Konzept | Cluster | Reife | Beleglage | Status |
 |---|---|---|---|---|---|
@@ -22,3 +22,4 @@
 | 15 | [15 Agenten-Schwärme – Mehr Agenten nur für unabhängige Arbeit](15_agenten-schwaerme.md) | arbeitsweise | aufkommend | begrenzt | aktuell |
 | 16 | [16 Interpretable Context Methodology (ICM) – Ordnerstruktur als Orchestrierung](16_interpretable-context-methodology.md) | arbeitsweise | aufkommend | begrenzt | aktuell |
 | 17 | [17 LLM-Wiki – Wissensbasis, die das LLM dauerhaft pflegt](17_llm-wiki.md) | arbeitsweise | aufkommend | begrenzt | aktuell |
+| 18 | [18 Skills-as-Folders – Wiederkehrende Fähigkeiten als Ordner, ohne festen Ablauf](18_skills-as-folders.md) | arbeitsweise | aufkommend | begrenzt | aktuell |

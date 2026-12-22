@@ -13,7 +13,8 @@ folder named with --skip:
   - backticked paths in list items under an Inputs heading, relative to the file or to ROOT.
     A reference (every-run) input must exist; any other input passes if its folder exists,
     since this run's output may not be made yet.
-Fenced code blocks are skipped.
+Fenced code blocks are skipped. Files under a _vorlage/ folder are templates: their inputs are
+not checked, their markdown links are.
 
 --graph FILE also writes the graph it walked, one JSON object per line: first the root (relative
 to FILE), then each file (path, type, title, description, tags) and each link between .md files.
@@ -112,6 +113,7 @@ def main():
 
     for f in files:
         rel = f.relative_to(root).as_posix()
+        is_template = "_vorlage" in f.relative_to(root).parts  # Vorlagen nennen Laufzeit-Eingaben
         front, body = front_matter(f.read_text(encoding="utf-8-sig", errors="replace"))
         for m in LINK_KEYS.finditer(front):
             for target in re.findall(r"[^\s\[\],\"']+\.md\b", m.group(1)):
@@ -129,7 +131,7 @@ def main():
                 link(f, rel, imp.group(1))
             for m in LINK.finditer(line):
                 link(f, rel, m.group(1)[1:-1] if m.group(1).startswith("<") else m.group(1))
-            if in_inputs and re.match(r"\s*[-*]\s", line):
+            if in_inputs and not is_template and re.match(r"\s*[-*]\s", line):
                 strict = "reference" in line.lower()  # every-run inputs must already exist
                 for m in TICK.finditer(line):
                     p = m.group(1)

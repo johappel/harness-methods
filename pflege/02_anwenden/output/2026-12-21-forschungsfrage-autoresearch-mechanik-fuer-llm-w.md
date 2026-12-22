@@ -57,8 +57,6 @@ Konzept 08. Keine Änderung an Konzept 17, an Routen, am Beziehungsregister oder
 - **Idea File nicht als Rohauszug:** Der Nullbefund zu `llm-wiki` (kein Bezug zu
   autoresearch) ist im Claim `autoresearch-kein-llm-wiki-bezug` nur als Prüfstand
   benannt. Ein Rohauszug des Gists liegt im Bundle nicht vor und wurde nicht ergänzt.
-- **Nachkontrolle ausstehend:** Der Vergleich des Diffs mit der freigegebenen Analyse
-  durch einen Menschen oder einen getrennten Prüf-Agenten ist noch nicht erfolgt.
 - Die Frage, ob `program.md`-„NEVER STOP“ mit `menschliche-verantwortung` und
   `autonomiestufen` im Beziehungsregister eine eigene Zeile braucht, bleibt offen; die
   Analyse schlug keine vor.

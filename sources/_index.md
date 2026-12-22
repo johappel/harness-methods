@@ -1,21 +1,29 @@
 <!-- ERZEUGT von _tools/index.py – nicht von Hand bearbeiten. -->
 # Quellen
 
-14 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
+22 Notizen. Neu erzeugen mit `python -I _tools/index.py`.
 
 | Key | Titel | Typ | Datum | Status |
 |---|---|---|---|---|
+| agentskills-client-implementation | [Agent Skills – Adding skills support (Client-Implementierung)](agentskills-client-implementation.md) | anbieterdokumentation | unbekannt | geprueft |
+| agentskills-spezifikation | [Agent Skills – Specification](agentskills-spezifikation.md) | anbieterdokumentation | unbekannt | geprueft |
 | anthropic-context | [Effective context engineering for AI agents](anthropic-context.md) | anbieterdokumentation | 2025-09-29 | geprueft |
 | anthropic-multiagent | [How we built our multi-agent research system](anthropic-multiagent.md) | anbieterdokumentation | 2025-06-13 | geprueft |
 | arxiv-issue-resolution | [Agentic Software Issue Resolution with Large Language Models: A Survey](arxiv-issue-resolution.md) | preprint | 2026-08-06 | geprueft |
 | autoresearch | [karpathy/autoresearch – README und Agenten-Anweisung](autoresearch.md) | anbieterdokumentation | 2026-03 | geprueft |
+| claude-code-agent-teams | [Orchestrate teams of Claude Code sessions](claude-code-agent-teams.md) | anbieterdokumentation | unbekannt | geprueft |
+| claude-code-skills | [Claude Code – Skills](claude-code-skills.md) | anbieterdokumentation | unbekannt | geprueft |
 | claude-code | [Best practices for Claude Code](claude-code.md) | anbieterdokumentation | 2026-12-19 | geprueft |
 | dora-2025 | [DORA 2025: State of AI-assisted Software Development](dora-2025.md) | forschungsbericht | 2025-09 (Bericht); 2026-03-10 (Analyse) | geprueft |
 | dora-ai-capabilities | [DORA AI Capabilities Model](dora-ai-capabilities.md) | forschungsbericht | 2025-11 | geprueft |
 | icm-paper | [Interpretable Context Methodology: Folder Structure as Agent Architecture](icm-paper.md) | preprint | 2026-03 | geprueft |
 | langgraph-docs | [LangGraph overview](langgraph-docs.md) | anbieterdokumentation | o. D. (Abruf 2026-12-20) | geprueft |
 | llm-wiki | [LLM Wiki – A pattern for building personal knowledge bases using LLMs](llm-wiki.md) | erfahrungsbericht | 2026-04 | geprueft |
+| mast-fehlertaxonomie | [Why Do Multi-Agent LLM Systems Fail?](mast-fehlertaxonomie.md) | preprint | 2025-10 | geprueft |
+| mseval-coordination-mode | [An Empirical Study of Coordination Mode as the First-Class Citizen in From-Scratch Multi-Agent Coding](mseval-coordination-mode.md) | preprint | 2026-07 | geprueft |
+| openai-agents-handoffs | [Handoffs – OpenAI Agents SDK (Python)](openai-agents-handoffs.md) | anbieterdokumentation | unbekannt | geprueft |
 | openai-harness | [Harness engineering: leveraging Codex in an agent-first world](openai-harness.md) | erfahrungsbericht | 2026-02-11 | geprueft |
+| skills-as-folders | [Skills-as-Folders – eingefügter Text (Sekundärdarstellung)](skills-as-folders.md) | erfahrungsbericht | unbekannt | geprueft |
 | spec-kit | [GitHub Spec Kit – Documentation](spec-kit.md) | anbieterdokumentation | 2026-11-04 | geprueft |
 | stackoverflow-2025 | [2025 Stack Overflow Developer Survey – AI](stackoverflow-2025.md) | umfrage | 2025-07 | geprueft |
 | veracode-2025 | [2025 GenAI Code Security Report (Pressemitteilung)](veracode-2025.md) | studie | 2025-07-30 | geprueft |

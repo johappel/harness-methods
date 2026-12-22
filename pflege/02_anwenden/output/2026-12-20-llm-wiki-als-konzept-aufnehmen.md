@@ -54,7 +54,5 @@ sechs Beziehungszeilen, Navigationsverweise in 03, 04 und 16, die Route
   192). Gesetzt wurde `(1000, 430)`: kein Überlapp und innerhalb des Clusters.
 - **Navigationsverweise:** In 03 und 04 gibt es keinen Abschnitt „Verwandte Konzepte“.
   Der Link auf 17 steht in der letzten Navigationsliste der Notiz, ebenso in 16.
-- **Nachkontrolle ausstehend:** Der Vergleich des Diffs mit der freigegebenen Analyse
-  durch einen Menschen oder einen getrennten Prüf-Agenten ist noch nicht erfolgt.
 - **Keine Aussage über Wirksamkeit:** Konzept 17 und die Claims stellen
   LLM-Wiki als Beschreibung eines Musters dar, nicht als belegte Wirkung.

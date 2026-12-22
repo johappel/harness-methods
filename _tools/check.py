@@ -5,7 +5,10 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import importlib.util
+import subprocess
+import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import unquote
@@ -107,6 +110,19 @@ def check_entry_files() -> None:
         path = ROOT / name
         if path.is_file() and pointer not in path.read_text(encoding="utf-8"):
             fail(f"{name} enthält nicht den Ein-Zeilen-Zeiger {pointer}.")
+
+
+def check_inputs() -> None:
+    """Eingaben in CONTEXT-Dateien (links.py) gehören zum Gate; Befunde lassen es fehlschlagen."""
+    result = subprocess.run(
+        [sys.executable, "-I", str(ROOT / "_tools" / "links.py"), str(ROOT),
+         "--skip", "sources", "--skip", "claims", "--skip", "_meta", "--skip", "pflege"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    if result.returncode != 0:
+        for line in result.stdout.splitlines():
+            if line.strip() and " broken" not in line:
+                fail(f"Eingabe oder Verweis nicht auffindbar (links.py): {line.strip()}")
 
 
 def check_links() -> None:
@@ -409,6 +425,7 @@ def write_report(
 def main() -> int:
     check_entry_files()
     check_links()
+    check_inputs()
     published, quote_count = check_notes()
     relation_count = check_relations()
     structural_count = check_structural_graph()

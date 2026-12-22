@@ -7,6 +7,9 @@ Writes viz.html beside the first graph file unless -o names another path. Standa
 The page loads cytoscape and marked from jsDelivr, so viewing it needs the internet.
 - A node is a .md file; catalogs and logs (AGENTS.md and its pointers, index.md, _index.md,
   log.md) are left out because they link to everything.
+- A file without a frontmatter type is not drawn at all, so its edges are left out too.
+- An edge that has a row in beziehungen.md (next to the graph file) shows that row's type and
+  reason when clicked; other edges say that no description exists.
 - Colors follow the frontmatter type, most common type first. The first node shown is the
   most-linked one.
 - Draw several graph files together and the links between them become edges.
@@ -31,6 +34,11 @@ PALETTE = ["#1d4ed8", "#15803d", "#c2410c", "#7e22ce", "#b45309", "#0e7490",
 CATALOGS = {"agents.md", "claude.md", "gemini.md", "index.md", "_index.md",
             "log.md", "context.md", "readme.md"}
 LINK = re.compile(r"\[([^\]]*)\]\((<[^>]+>|[^)\s]+)\)")
+# Zeilen des Beziehungsregisters (_meta/beziehungen.md): | von | typ | nach | warum |
+RELATION_LINE = re.compile(r"^\|\s*([a-z0-9-]+)\s*\|\s*(baut_auf|bedacht_in|verstaerkt|spannt)"
+                           r"\s*\|\s*([a-z0-9-]+)\s*\|\s*(.+?)\s*\|\s*$")
+RELATION_LABELS = {"baut_auf": "baut auf", "bedacht_in": "bedacht in",
+                   "verstaerkt": "verstärkt", "spannt": "spannt"}
 
 
 def load(path):
@@ -64,6 +72,19 @@ def heading_of(path):
     return ""
 
 
+def load_relations(path):
+    """Beziehungsregister: {(von, nach): {...}} mit Typ, Bezeichnung und Begründung."""
+    found = {}
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            match = RELATION_LINE.match(line)
+            if match:
+                von, typ, nach, warum = match.groups()
+                found[(von, nach)] = {"typ": typ, "label": RELATION_LABELS[typ], "von": von,
+                                      "nach": nach, "warum": warum}
+    return found
+
+
 def main():
     args = sys.argv[1:]
     out = None
@@ -78,22 +99,28 @@ def main():
     many = len(graphs) > 1
 
     folders = [root.name for root, _, _ in graphs]
-    ids, nodes, names = {}, [], []
+    ids, nodes, names, slugs = {}, [], [], {}
     for root, items, _ in graphs:
         names.append(heading_of(root / "AGENTS.md") or heading_of(root / "CLAUDE.md") or heading_of(root / "index.md") or root.name)
         prefix = root.name if folders.count(root.name) == 1 else f"{root.parent.name}/{root.name}"
         for n in items:
             if Path(n["node"]).name.lower() in CATALOGS:
                 continue
-            nid = (f"{prefix}/" if many else "") + n["node"][:-3]
+            # Ohne Frontmatter-Typ (z. B. Pilot-Vorgänge) wird kein Knoten gezeichnet:
+            # ein "untyped"-Kreis in eigener Farbe sagt dem Leser nichts.
+            if not n["type"]:
+                continue
+            nid =(f"{prefix}/" if many else "") + n["node"][:-3]
             ids[(root / n["node"]).resolve()] = nid
+            # Das Register nennt Konzepte ohne Nummer: 02_spec-first -> spec-first
+            slugs[nid] = re.sub(r"^\d+_", "", Path(n["node"]).stem)
             tags = [t.strip() for t in (n.get("tags") or "").strip("[]").split(",") if t.strip()]
             # Konzeptnotizen tragen im H1 zusätzlich eine Kurzbeschreibung nach
             # dem Gedankenstrich. Für den Graphen reicht der Kurzname.
             node_label = n["title"]
             if n["type"] == "concept" and " – " in node_label:
                 node_label = node_label.split(" – ", 1)[0]
-            nodes.append({"data": {"id": nid, "label": node_label, "type": n["type"] or "untyped",
+            nodes.append({"data": {"id": nid, "label": node_label, "type": n["type"],
                                    "description": n["description"], "tags": tags, "size": 30,
                                    "resource": Path(os.path.relpath(root / n["node"], out.parent)).as_posix()}})
 
@@ -135,8 +162,20 @@ def main():
         n["data"]["color"] = palette[n["data"]["type"]]
     nodes.sort(key=lambda n: (types.index(n["data"]["type"]), n["data"]["id"]))
 
+    # Kanten tragen die Beschreibung aus dem Beziehungsregister, falls es eine Zeile dazu gibt.
+    # Steht die Beziehung dort umgekehrt, wird das in der Beschreibung vermerkt.
+    register = load_relations(out.parent / "beziehungen.md")
+    edge_items = []
+    for s, t in sorted(edges):
+        data = {"id": f"{s}__{t}", "source": s, "target": t}
+        if (slugs[s], slugs[t]) in register:
+            data.update(register[(slugs[s], slugs[t])], reversed=False)
+        elif (slugs[t], slugs[s]) in register:
+            data.update(register[(slugs[t], slugs[s])], reversed=True)
+        edge_items.append({"data": data})
+
     bundle = {"nodes": nodes, "bodies": bodies, "types": types, "palette": palette,
-              "edges": [{"data": {"id": f"{s}__{t}", "source": s, "target": t}} for s, t in sorted(edges)],
+              "edges": edge_items,
               "root": max(degree, key=degree.get) if degree else (nodes[0]["data"]["id"] if nodes else "")}
     data = json.dumps(bundle, ensure_ascii=False).replace("</", "<\\/")
     html = SHELL.replace("__NAME__", json.dumps(" + ".join(names))).replace("__DATA__", data)
@@ -433,6 +472,7 @@ window.BUNDLE = __DATA__;
   });
 
   cy.on("tap", "node", (evt) => showDetail(evt.target.id()));
+  cy.on("tap", "edge", (evt) => showEdge(evt.target));
   cy.on("tap", (evt) => {
     if (evt.target === cy) clearSelection();
   });
@@ -570,6 +610,42 @@ window.BUNDLE = __DATA__;
     }
 
     if (center) cy.animate({ center: { eles: node } }, { duration: 200 });
+  }
+
+  // Kante anklicken: Beschreibung aus dem Beziehungsregister im Detailpanel zeigen
+  function showEdge(edge) {
+    const d = edge.data();
+    cy.elements().unselect();
+    edge.select();
+    applyFilters();
+
+    document.getElementById("detail-empty").hidden = true;
+    document.getElementById("detail-content").hidden = false;
+
+    const chip = document.getElementById("detail-type");
+    chip.textContent = d.label || "Verbindung";
+    chip.style.background = "#475569";
+
+    const name = (id) => nodeIndex[id]?.label || id;
+    document.getElementById("detail-title").textContent = `${name(d.source)} → ${name(d.target)}`;
+    document.getElementById("detail-id").textContent = `${d.source} → ${d.target}`;
+
+    let text = "Keine Beschreibung im Beziehungsregister.";
+    if (d.warum) {
+      text = d.reversed
+        ? `Im Register steht umgekehrt: ${d.von} ${d.label} ${d.nach}. ${d.warum}`
+        : d.warum;
+    }
+    document.getElementById("detail-description").textContent = text;
+
+    const resourceEl = document.getElementById("detail-resource");
+    resourceEl.innerHTML = "";
+    resourceEl.textContent = "—";
+    const tagsEl = document.getElementById("detail-tags");
+    tagsEl.innerHTML = "";
+    tagsEl.textContent = "—";
+    document.getElementById("detail-body").innerHTML = "";
+    document.getElementById("detail-backlinks").hidden = true;
   }
 
   function rewriteInternalLinks(root) {

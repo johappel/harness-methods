@@ -9,7 +9,10 @@ führen – ohne die inhaltliche Verantwortung an den Agenten abzugeben.
   soll aufgenommen werden;
 - ein bestehendes Konzept, ein Claim oder eine Quelle ändert sich;
 - eine Quellenänderung berührt Belege, Leserouten oder typisierte Beziehungen;
-- eine wiederkehrende Inkonsistenz soll dauerhaft in Regeln oder Prüfungen landen.
+- eine wiederkehrende Inkonsistenz soll dauerhaft in Regeln oder Prüfungen landen;
+- ein offener Befund, eine Lücke oder ein Architektur- oder Prüfkonfigurationsproblem
+  wird als Pflegefall angelegt und nicht nur im Chat genannt. Die Übersicht
+  `_meta/entscheidungen.md` zeigt jeden nicht abgeschlossenen Vorgang beim nächsten Start.
 
 Reine Tippfehler ohne Wirkung auf Aussagen, Links oder Beziehungen dürfen direkt
 korrigiert werden; danach werden die Generatoren neu gebaut und `check.py`
@@ -41,9 +44,17 @@ ausgeführt. Ein Pflegefall ist für Änderungen gedacht, deren **Semantik** sic
    diese Stufe selbst ausführen oder an einen Subagenten delegieren. Der Lauf
    baut Linkgraph, Sinngraph und Kataloge neu, lässt `check.py` laufen, schreibt
    `02_anwenden/output/<id>.md` und hängt einen Eintrag an [log.md](../log.md) an.
-6. **Nachkontrolle:** Ein Mensch oder der getrennte Prüf-Agent vergleicht den
-   Diff mit der freigegebenen Analyse. Bei Abweichung wird der Vorgang nicht als
-   `umgesetzt` abgeschlossen.
+6. **Nachkontrolle:** automatisch, ohne menschlichen Bestätigungsschritt:
+   `python -I _tools/entscheidungen.py nachkontrolle <id>` vergleicht die seit dem
+   Stufe-02-Start geänderten Dateien (Manifest) mit dem Delta der Analyse und mit der
+   Liste `geaenderte_dateien` im Frontmatter der Stufe-02-Ausgabe (JSON-Liste aller angelegten
+   oder geänderten Dateien). Gelistete Dateien liegen im Delta oder bei den Vorgangsdateien;
+   geänderte Delta-Dateien stehen in der Liste; alle übrigen Änderungen gelten als fremd und
+   werden im Verlauf vermerkt, blockieren aber nicht. Danach führt sie `check.py` sowie
+   `pruefen` aus. Manifeste ohne `nachkontrolle_version` (vor dieser Regel gestartet) werden
+   weiterhin gegen das Delta geprüft, wobei jede Fremdänderung blockiert. Bestehen alle Prüfungen, wird der Fall `umgesetzt`;
+   sonst `blockiert` mit Grund. Der Mensch greift nur ein, wenn er etwas zu bemängeln
+   hat; daraus entsteht ein neuer Vorgang.
 
 ## Entscheidungsdialog
 

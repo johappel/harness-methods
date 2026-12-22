@@ -4,6 +4,7 @@ id: <id>
 status: umgesetzt
 abgeschlossen: YYYY-MM-DD
 analyse: "../../01_analyse/output/<id>.md"
+geaenderte_dateien: ["<Pfad>"]
 ---
 # Pflegeergebnis: <Titel>
 
@@ -12,6 +13,9 @@ analyse: "../../01_analyse/output/<id>.md"
 <Was wurde gemäß Freigabe geändert? Bei Abweichung: warum und mit welcher Folge.>
 
 ## Geänderte Dateien
+
+Alle angelegten oder geänderten Dateien stehen im Frontmatter unter `geaenderte_dateien`
+(JSON-Liste). Die Liste gleicht die Nachkontrolle mit dem Delta und dem Manifest ab.
 
 - `<Pfad>` – <Aktion>
 

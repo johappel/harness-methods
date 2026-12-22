@@ -62,3 +62,67 @@ jeweiligen Vorgang und in [_meta/check.md](_meta/check.md).
 - **Dateien:** `concepts/17_llm-wiki.md`, `sources/llm-wiki.md`, `sources/raw/llm-wiki.md`, `claims/llm-wiki-*.md` (vier), `_meta/beziehungen.md`, `CONTEXT.md`, `concepts/03_kontext-kuratierung.md`, `concepts/04_repo-als-gedaechtnis.md`, `concepts/16_interpretable-context-methodology.md`, `_tools/index.py`, neu gebaute Kataloge und Visualisierungen.
 - **Prüfung:** `check.py` PASS (59 Notizen, 67 Blockzitate, 54 Beziehungen, 17 Konzeptknoten, 0 Fehler). `links.py` meldet die drei vorhandenen defekten Verweise in `_pilot/`.
 - **Freigabe:** Joachim, Revision 1, 2026-12-21. Nachkontrolle durch Mensch oder Prüf-Agent ausstehend.
+
+## 2026-12-21 — Pflegevorgänge Nachkontrolle, Übersicht, Prüfkonfiguration
+
+- **Nachkontrolle:** Automatischer Befehl `entscheidungen.py nachkontrolle <id>` mit Manifest beim Start der Stufe 02; Vorgang `nachkontrolle-als-automatische-pruefung-statt-be` umgesetzt.
+- **Übersicht:** `render_overview` zeigt alle nicht abgeschlossenen Vorgänge und Anfragen ohne Analyse; Vorgang `offene-punkte-als-vorgaenge-mit-status-beim-sitz` umgesetzt.
+- **Prüfkonfiguration:** `check.py` prüft Eingaben über `links.py`; Vorlagen unter `_vorlage/` ausgenommen. Vorgang `pruefkonfiguration-links-py-befunde-im-gate` blockiert: ein Pilot-Verweis (`01_verstehen/check.md`) fehlt; die Entscheidung liegt beim Nutzer.
+- **Freigaben:** Joachim, Revision 1, 2026-12-21.
+
+## 2026-12-21 — 2026-12-21-quellenaufnahme-agenten-teams
+
+- **Änderung:** Vier Quellen zu Peer-Koordination und Übergaben (MSEval, MAST, Claude-Code-Agent-Teams-Doku, OpenAI-Handoff-Doku) mit Rohauszügen und Quellennotizen; sechs Claims mit `beleglage: begrenzt`.
+- **Dateien:** `sources/raw/` und `sources/` (je vier neue Dateien), `claims/mseval-topologie-streuung.md`, `claims/mast-fehlermodi.md` (eingeschränkt), `claims/mast-systemdesign.md`, `claims/claude-code-teams-experimentell.md`, `claims/claude-code-teams-aufwand.md`, `claims/handoff-verlauf.md`, neu gebaute Kataloge, Graph und Visualisierung.
+- **Prüfung:** `check.py` pass (69 Notizen, 77 Blockzitate, 0 Fehler). `links.py`: 0 defekte Verweise.
+- **Abweichung:** Claim `mast-fehlermodi` nur mit wörtlich belegten Aussagen (14 Modi, 3 Kategorien). Zählungen je Kategorie und Modusnamen aus Anhang A nicht übernommen, weil Anhang A im Prüflauf nicht zeichengenau gelesen werden konnte. Vorgang `blockiert` bis zur Entscheidung.
+- **Freigabe:** Joachim, Revision 1, 2026-12-21.
+
+## 2026-12-21 — 2026-12-21-skills-as-folders-als-methode-aufnehmen
+
+- **Änderung:** keine. Stufe 02 gestartet, dann wegen einer Abweichung im freigegebenen Delta angehalten.
+- **Abweichung:** Claim `skills-zero-boilerplate` ist im Delta genannt, seine Quelle (eingefügter Text) ist als „nicht anlegen“ markiert. Ohne Quelle kein Claim.
+- **Prüfung:** siehe Abschlusslauf des Vorgangs; keine Wissensdatei geändert.
+- **Freigabe:** Joachim, Revision 2, 2026-12-21.
+
+## 2026-12-21 — 2026-12-21-mast-anhang-a-aus-v1-belegen
+
+- **Änderung:** Anhang-A-Zählungen der MAST-Fassung v1 (5, 6, 3 Fehlermodi je Kategorie) als eigener Rohauszugsabschnitt `anhang-a-v1` und als neuer Claim `mast-kategorien-v1` (`beleglage: begrenzt`). Der Claim `mast-fehlermodi` bleibt auf v3 beschränkt und verweist darauf.
+- **Dateien:** `sources/raw/mast-fehlertaxonomie.md`, `sources/mast-fehlertaxonomie.md`, `claims/mast-kategorien-v1.md` (neu), `claims/mast-fehlermodi.md`, neu gebaute Kataloge, Graph und Visualisierung.
+- **Prüfung:** Volltextprüfung der drei Zählsätze und der Überschriften A.1 bis A.3 durch einen getrennten Prüflauf (wörtlich bestätigt). `check.py` pass (70 Notizen, 80 Blockzitate, 0 Fehler). `links.py`: 0 defekte Verweise. `entscheidungen.py pruefen`: 12 konsistent.
+- **Freigabe:** Joachim, Revision 1, 2026-12-21 (Option A).
+- **Nachkontrolle:** blockiert. Im Arbeitsbaum sind während des Laufs drei untracked Dateien eines anderen Vorgangs (`2026-12-21-skills-as-folders-mit-sekundaerquelle-aufnehmen`) entstanden; der Manifest-Vergleich erfasst sie als Abweichung. Der Inhalt dieses Falls entspricht dem Delta.
+
+## 2026-12-21 — 2026-12-21-skills-as-folders-mit-sekundaerquelle-aufnehmen
+
+- **Änderung:** Quellen `agentskills-spezifikation`, `agentskills-client-implementation`, `claude-code-skills`, `skills-as-folders` mit Rohauszügen; Claims `skills-als-ordner`, `skills-laden-stufen`, `skills-pfade`, `skills-zero-boilerplate`; Konzept 18 `skills-as-folders`; Navigationslinks in Konzept 09 und 16; vier Zeilen im Beziehungsregister; `_tools/index.py` um Konzept 18 ergänzt.
+- **Prüfung:** `check.py` pass (79 Notizen, 0 Fehler); `links.py` 0 defekt. Nachkontrolle blockiert: Abschnittsnummer der Analyse stimmt nicht mit dem Delta-Abschnitt überein.
+- **Abweichungen:** `skills-als-ordner` mit `beleglage: begrenzt` statt `mittel`; `_tools/index.py` außerhalb des Deltas geändert.
+- **Freigabe:** Joachim, Revision 1, 2026-12-21.
+
+## 2026-12-21 — 2026-12-21-nachkontrolle-mast-anhang-a-abschliessen
+
+- **Änderung:** Verweis im Ergebnis des Ursprungsfalls `2026-12-21-mast-anhang-a-aus-v1-belegen` auf diesen Folgefall; Ergebnisbericht dieses Falls. Am Bestand keine Änderung.
+- **Zweck:** Abschluss des Ursprungsfalls, dessen Nachkontrolle wegen fremder untracked Dateien blockiert war. Der Ursprungsfall bleibt `blockiert`.
+- **Freigabe:** Joachim, Revision 1, 2026-12-21 (Option A).
+
+## 2026-12-21 — 2026-12-21-manifest-scope-der-nachkontrolle-eingrenzen
+
+- **Änderung:** Nachkontrolle erfasst fremde Änderungen im Arbeitsbaum nur noch als Hinweis. Die Stufe-02-Ausgabe listet ihre Dateien in `geaenderte_dateien`; das Manifest trägt ab jetzt `nachkontrolle_version: 2`. Umfang: `_tools/entscheidungen.py`, `pflege/CONTEXT.md` (Schritt 6), `_templates/pflege-ergebnis.md`.
+- **Prüfung:** Probelauf in einer Kopie mit vier Fällen (gelistet mit Fremdem: umgesetzt; ungelistete Delta-Änderung, Listung außerhalb des Deltas, fehlendes Feld: blockiert), alle wie erwartet. `pruefen`: 15 konsistent.
+- **Reichweite:** Gilt ab dem nächsten Start. Dieser Vorgang selbst prüft nach der alten Regel, weil er mit dem alten Startcode gestartet wurde.
+- **Nachkontrolle:** blockiert. Nach der alten Regel meldete sie drei fremde untracked Dateien eines parallelen Vorgangs (`2026-12-21-skills-as-folders-korrektur-der-nachkontrolle`). Der Status bleibt `blockiert`.
+- **Freigabe:** Joachim, Revision 1, 2026-12-21 (Option A).
+
+## 2026-12-21 — 2026-12-21-skills-as-folders-korrektur-der-nachkontrolle
+
+- **Änderung:** keine neuen Inhalte. Bestandsstand der Vorgänge `2026-12-21-skills-as-folders-als-methode-aufnehmen` und `2026-12-21-skills-as-folders-mit-sekundaerquelle-aufnehmen` als Delta dokumentiert (Abschnittsnummer, `_tools/index.py`, Beleglage `skills-als-ordner`).
+- **Prüfung:** Vorhandensein und Inhalt der 13 Delta-Dateien geprüft; `check.py` pass (79 Notizen, 0 Fehler); `pruefen` konsistent (15).
+- **Freigabe:** Joachim, Revision 1, 2026-12-21.
+- **Nachkontrolle (Korrektur):** blockiert, weil das Feld `geaenderte_dateien` im 02-Output zunächst fehlte; nach der Ergänzung war der Vorgang bereits abgeschlossen. Ein erneuter Lauf ist nicht vorgesehen.
+
+## 2026-12-21 — 2026-12-21-abschluss-manifest-scope-der-nachkontrolle
+
+- **Änderung:** Verweis im Ergebnis des Ursprungsvorgangs `2026-12-21-manifest-scope-der-nachkontrolle-eingrenzen` auf diesen Folgefall; Ergebnisbericht dieses Falls. Am Werkzeug und am Bestand keine Änderung.
+- **Zweck:** Abschluss des Ursprungsvorgangs, dessen Nachkontrolle nach der alten Regel blockiert war. Der Ursprungsvorgang bleibt `blockiert`.
+- **Freigabe:** Joachim, Revision 1, 2026-12-21 (Option A).

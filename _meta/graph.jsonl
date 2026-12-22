@@ -50,6 +50,7 @@
 {"node": "concepts/15_agenten-schwaerme.md", "type": "concept", "title": "15 Agenten-Schwärme – Mehr Agenten nur für unabhängige Arbeit", "description": "", "tags": ""}
 {"node": "concepts/16_interpretable-context-methodology.md", "type": "concept", "title": "16 Interpretable Context Methodology (ICM) – Ordnerstruktur als Orchestrierung", "description": "", "tags": ""}
 {"node": "concepts/17_llm-wiki.md", "type": "concept", "title": "17 LLM-Wiki – Wissensbasis, die das LLM dauerhaft pflegt", "description": "", "tags": ""}
+{"node": "concepts/18_skills-as-folders.md", "type": "concept", "title": "18 Skills-as-Folders – Wiederkehrende Fähigkeiten als Ordner, ohne festen Ablauf", "description": "", "tags": ""}
 {"node": "concepts/_index.md", "type": "", "title": "Konzepte", "description": "", "tags": ""}
 {"node": "concepts/CONTEXT.md", "type": "", "title": "concepts – Das Wissen", "description": "", "tags": ""}
 {"node": "CONTEXT.md", "type": "", "title": "Landkarte – KI-gestützte Softwareentwicklung", "description": "", "tags": ""}
@@ -202,6 +203,7 @@
 {"edge": ["concepts/09_deterministische-leitplanken.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
 {"edge": ["concepts/09_deterministische-leitplanken.md", "concepts/10_sicherheit-als-pflichtpruefung.md"]}
 {"edge": ["concepts/09_deterministische-leitplanken.md", "concepts/06_architektur-invarianten.md"]}
+{"edge": ["concepts/09_deterministische-leitplanken.md", "concepts/18_skills-as-folders.md"]}
 {"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "claims/sicherheit-generierter-code.md"]}
 {"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "sources/veracode-2025.md"]}
 {"edge": ["concepts/10_sicherheit-als-pflichtpruefung.md", "sources/claude-code.md"]}
@@ -290,6 +292,7 @@
 {"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/05_kleine-batches.md"]}
 {"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/15_agenten-schwaerme.md"]}
 {"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/17_llm-wiki.md"]}
+{"edge": ["concepts/16_interpretable-context-methodology.md", "concepts/18_skills-as-folders.md"]}
 {"edge": ["concepts/17_llm-wiki.md", "claims/llm-wiki-grenzen.md"]}
 {"edge": ["concepts/17_llm-wiki.md", "concepts/08_ausfuehrbare-pruefungen.md"]}
 {"edge": ["concepts/17_llm-wiki.md", "concepts/11_menschliche-verantwortung.md"]}
@@ -300,6 +303,18 @@
 {"edge": ["concepts/17_llm-wiki.md", "sources/llm-wiki.md"]}
 {"edge": ["concepts/17_llm-wiki.md", "concepts/03_kontext-kuratierung.md"]}
 {"edge": ["concepts/17_llm-wiki.md", "concepts/04_repo-als-gedaechtnis.md"]}
+{"edge": ["concepts/18_skills-as-folders.md", "claims/skills-als-ordner.md"]}
+{"edge": ["concepts/18_skills-as-folders.md", "claims/skills-laden-stufen.md"]}
+{"edge": ["concepts/18_skills-as-folders.md", "concepts/16_interpretable-context-methodology.md"]}
+{"edge": ["concepts/18_skills-as-folders.md", "claims/skills-pfade.md"]}
+{"edge": ["concepts/18_skills-as-folders.md", "concepts/09_deterministische-leitplanken.md"]}
+{"edge": ["concepts/18_skills-as-folders.md", "concepts/11_menschliche-verantwortung.md"]}
+{"edge": ["concepts/18_skills-as-folders.md", "claims/skills-zero-boilerplate.md"]}
+{"edge": ["concepts/18_skills-as-folders.md", "sources/agentskills-spezifikation.md"]}
+{"edge": ["concepts/18_skills-as-folders.md", "sources/agentskills-client-implementation.md"]}
+{"edge": ["concepts/18_skills-as-folders.md", "sources/claude-code-skills.md"]}
+{"edge": ["concepts/18_skills-as-folders.md", "sources/skills-as-folders.md"]}
+{"edge": ["concepts/18_skills-as-folders.md", "concepts/03_kontext-kuratierung.md"]}
 {"edge": ["concepts/_index.md", "concepts/01_produktabsicht.md"]}
 {"edge": ["concepts/_index.md", "concepts/02_spec-first.md"]}
 {"edge": ["concepts/_index.md", "concepts/03_kontext-kuratierung.md"]}
@@ -316,6 +331,8 @@
 {"edge": ["concepts/_index.md", "concepts/14_graph-orchestrierung.md"]}
 {"edge": ["concepts/_index.md", "concepts/15_agenten-schwaerme.md"]}
 {"edge": ["concepts/_index.md", "concepts/16_interpretable-context-methodology.md"]}
+{"edge": ["concepts/_index.md", "concepts/17_llm-wiki.md"]}
+{"edge": ["concepts/_index.md", "concepts/18_skills-as-folders.md"]}
 {"edge": ["concepts/CONTEXT.md", "concepts/_index.md"]}
 {"edge": ["concepts/CONTEXT.md", "CONTEXT.md"]}
 {"edge": ["concepts/CONTEXT.md", "_meta/beziehungen.md"]}
