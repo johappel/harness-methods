@@ -166,3 +166,9 @@ Konzepte 20 (Prompt Injection) und 21 (Agenten-Evals) aufgenommen, 08 und 10 erg
 - **Änderung:** Konzepte 22 (Konnektoren und Rechte) und 23 (Datenklassen), 04 und 16 ergänzt, drei Quellen, vier Claims, sechs Beziehungen (Register jetzt 78).
 - **Prüfung:** `links.py` ohne kaputte Links, `pruefen` und `check.py` bestanden.
 - **Freigabe:** johappel, Revision 1, 2026-12-22 (Option A).
+
+## 2026-12-22 — 2026-12-22-erledigte-blockaden-aus-der-uebersicht-nehmen
+
+- **Änderung:** Befehl `entscheidungen.py erledigt`; die Übersicht lässt markierte Blockadefälle aus. Sieben Fälle vom 2026-12-21 markiert.
+- **Prüfung:** Probelauf in einer Kopie; Nachkontrolle mit `check.py` und `pruefen`.
+- **Freigabe:** Joachim, Revision 1, 2026-12-22 (Option A).

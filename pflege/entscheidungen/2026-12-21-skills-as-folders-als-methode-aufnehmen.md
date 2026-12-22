@@ -5,10 +5,14 @@ status: "blockiert"
 revision: "2"
 vorschlag: "../01_analyse/output/2026-12-21-skills-as-folders-als-methode-aufnehmen.md"
 vorschlag_sha256: "333b0110f8d0321688873dede43c8fcdc8de1281576ac43d6b09c17e5382acd1"
-aktualisiert: "2026-12-21"
+aktualisiert: "2026-12-22"
 entschieden_von: "Joachim"
 entschieden_am: "2026-12-21"
 freigegeben_fuer_revision: "2"
+erledigt_am: "2026-12-22"
+erledigt_von: "Joachim"
+erledigt_grund: "Durch den Fall mit Sekundärquelle ersetzt."
+erledigt_durch: "2026-12-21-skills-as-folders-mit-sekundaerquelle-aufnehmen"
 ---
 # Freigabe: Skills-as-Folders als Methode aufnehmen
 
@@ -45,5 +49,6 @@ Revision 2 gegenüber Revision 1: Primärquellen eingebunden; Pfadhinweis
 - 2026-12-21 — Freigabe (Joachim), Revision 2
 - 2026-12-21 — Anwendung gestartet, Revision 2
 - 2026-12-21 — blockiert (Joachim): Abweichung im freigegebenen Delta: Claim skills-zero-boilerplate ohne Quelle. Entscheidung: Quelle ergänzen (neue Revision) oder Claim streichen.
+- 2026-12-22 — Erledigt (Joachim) durch 2026-12-21-skills-as-folders-mit-sekundaerquelle-aufnehmen: Durch den Fall mit Sekundärquelle ersetzt.
 
 ## Offene Rückfrage

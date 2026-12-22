@@ -5,10 +5,14 @@ status: "blockiert"
 revision: "1"
 vorschlag: "../01_analyse/output/2026-12-21-quellenaufnahme-agenten-teams.md"
 vorschlag_sha256: "108c18f64b8fd27d44067e09bd3138fa789a55d805d9ddadf05f5088cdcf2abb"
-aktualisiert: "2026-12-21"
+aktualisiert: "2026-12-22"
 entschieden_von: "Joachim"
 entschieden_am: "2026-12-21"
 freigegeben_fuer_revision: "1"
+erledigt_am: "2026-12-22"
+erledigt_von: "Joachim"
+erledigt_grund: "Die fehlenden Zählungen aus Anhang A sind nachgeholt."
+erledigt_durch: "2026-12-21-mast-anhang-a-aus-v1-belegen"
 ---
 # Freigabe: Quellenaufnahme Agenten-Teams
 
@@ -45,5 +49,6 @@ gegen den Volltext geprüft und müssen vor der Umsetzung geprüft werden.
 - 2026-12-21 — Freigabe (Joachim), Revision 1
 - 2026-12-21 — Anwendung gestartet, Revision 1
 - 2026-12-21 — blockiert (Orchestrator)
+- 2026-12-22 — Erledigt (Joachim) durch 2026-12-21-mast-anhang-a-aus-v1-belegen: Die fehlenden Zählungen aus Anhang A sind nachgeholt.
 
 ## Offene Rückfrage

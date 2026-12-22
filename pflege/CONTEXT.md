@@ -151,4 +151,7 @@ Harness ausgelösten Agentenlauf voraus; ein Dateistatus allein startet nichts.
   als die empfohlenen 8.000 Tokens, weil Freigabeprüfung und Beziehungsabgleich
   Vertrag, Vorschlag und Regeln gemeinsam brauchen.
 - `blockiert` ist ein historischer Endzustand. Er sagt nicht, ob der Punkt noch
-  offen ist; ein Folgefall kann ihn erledigt haben (siehe `../log.md`).
+  offen ist; ein Folgefall kann ihn erledigt haben (siehe `../log.md`). Stellt ein
+  Mensch das fest, wird der Fall markiert und verschwindet aus der Übersicht; Status
+  und Verlauf bleiben. Der Agent markiert nur auf ausdrückliche Wahl des Menschen:
+  `python -I _tools/entscheidungen.py erledigt <id> --von "<Name>" --text "<Grund>" [--durch <Fall-ID>]`

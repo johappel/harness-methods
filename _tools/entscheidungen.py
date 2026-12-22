@@ -304,7 +304,10 @@ def render_overview() -> str:
     ]
     any_open = False
     for status, heading in groups:
-        items = [item for item in records if item[1].get("status") == status]
+        items = [
+            item for item in records
+            if item[1].get("status") == status and not item[1].get("erledigt_am")
+        ]
         if not items:
             continue
         any_open = True
@@ -573,6 +576,25 @@ def start(record_id: str) -> str:
     return f"In Anwendung: {record_id}, Revision {revision}."
 
 
+def mark_done(record_id: str, von: str, reason: str, durch: str = "") -> str:
+    """Markiert einen blockierten Fall als erledigt; Status und Revision bleiben."""
+    reason = " ".join(reason.split())
+    if not von.strip() or not reason:
+        raise FlowError("Für die Markierung sind Name und Grund nötig.")
+    path, fields, body = _load(record_id)
+    _require_status(fields, "blockiert", "erledigt")
+    _assert_hash(path, fields)
+    if fields.get("erledigt_am"):
+        raise FlowError(f"{record_id}: ist bereits als erledigt markiert.")
+    if durch and (durch == record_id or not _record_path(durch).is_file()):
+        raise FlowError(f"Folgefall nicht gefunden: {durch!r}")
+    entry = f"{_today()} — Erledigt ({von})" + (f" durch {durch}" if durch else "") + f": {reason}"
+    body = _append_history(body, entry)
+    fields.update(erledigt_am=_today(), erledigt_von=von, erledigt_grund=reason, erledigt_durch=durch)
+    _save_transition(path, fields, body)
+    return f"Als erledigt markiert: {record_id}."
+
+
 def finish(record_id: str, result: str, von: str = "Orchestrator", reason: str = "") -> str:
     path, fields, body = _load(record_id)
     _require_status(fields, "in_anwendung", "abschluss")
@@ -688,6 +710,15 @@ def validate_all() -> list[str]:
                     raise FlowError(f"{status} braucht entschieden_von und entschieden_am.")
                 if approved_rev != str(revision):
                     raise FlowError("freigegeben_fuer_revision muss der aktuellen Revision entsprechen.")
+            marks = [fields.get(key, "").strip() for key in ("erledigt_am", "erledigt_von", "erledigt_grund")]
+            durch = fields.get("erledigt_durch", "").strip()
+            if any(marks) or durch:
+                if status != "blockiert":
+                    raise FlowError("Erledigt-Markierung ist nur bei blockiert erlaubt.")
+                if not all(marks):
+                    raise FlowError("erledigt braucht erledigt_am, erledigt_von und erledigt_grund.")
+                if durch and not _record_path(durch).is_file():
+                    raise FlowError(f"erledigt_durch nennt keinen Fall: {durch!r}")
             open_question = _section_text(body, "## Offene Rückfrage")
             if status == QUESTION_OPEN and not open_question:
                 raise FlowError("Rückfrage offen, aber der Abschnitt ist leer.")
@@ -767,6 +798,11 @@ def _build_parser() -> argparse.ArgumentParser:
     abschluss.add_argument("--status", choices=["umgesetzt", "blockiert"], required=True)
     abschluss.add_argument("--von", default="Orchestrator")
     abschluss.add_argument("--text", default="")
+    erledigt = sub.add_parser("erledigt", help="markiert einen blockierten Fall als erledigt")
+    erledigt.add_argument("id")
+    erledigt.add_argument("--von", required=True)
+    erledigt.add_argument("--text", required=True)
+    erledigt.add_argument("--durch", default="")
     return parser
 
 
@@ -801,6 +837,8 @@ def main(argv: Optional[list[str]] = None) -> int:
             ok, message = nachkontrolle(args.id)
             print(message)
             return 0 if ok else 1
+        elif args.command == "erledigt":
+            print(mark_done(args.id, args.von, args.text, args.durch))
         elif args.command == "abschluss":
             print(finish(args.id, args.status, args.von, args.text))
         return 0

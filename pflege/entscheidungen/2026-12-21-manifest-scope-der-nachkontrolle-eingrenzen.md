@@ -5,10 +5,14 @@ status: "blockiert"
 revision: "1"
 vorschlag: "../01_analyse/output/2026-12-21-manifest-scope-der-nachkontrolle-eingrenzen.md"
 vorschlag_sha256: "f4fca1eeb1bf00df0745f9edc969e8aadf525ae0cd46995a15e5045306327439"
-aktualisiert: "2026-12-21"
+aktualisiert: "2026-12-22"
 entschieden_von: "Joachim"
 entschieden_am: "2026-12-21"
 freigegeben_fuer_revision: "1"
+erledigt_am: "2026-12-22"
+erledigt_von: "Joachim"
+erledigt_grund: "Abschlussfall ist umgesetzt."
+erledigt_durch: "2026-12-21-abschluss-manifest-scope-der-nachkontrolle"
 ---
 # Freigabe: Manifest-Scope der Nachkontrolle eingrenzen
 
@@ -42,5 +46,6 @@ Vorlage für das Ergebnis.
 - 2026-12-21 — Freigabe (Joachim), Revision 1
 - 2026-12-21 — Anwendung gestartet, Revision 1
 - 2026-12-21 — blockiert (Nachkontrolle): Änderungen außerhalb des Deltas: pflege/01_analyse/output/2026-12-21-skills-as-folders-korrektur-der-nachkontrolle.md, pflege/anfragen/2026-12-21-skills-as-folders-korrektur-der-nachkontrolle.md, pflege/entscheidungen/2026-12-21-skills-as-folders-korrektur-der-nachkontrolle.md
+- 2026-12-22 — Erledigt (Joachim) durch 2026-12-21-abschluss-manifest-scope-der-nachkontrolle: Abschlussfall ist umgesetzt.
 
 ## Offene Rückfrage
