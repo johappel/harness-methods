@@ -31,6 +31,7 @@
 {"node": "_pilot/Pruefhinweise/offen/20261220-llm-wiki-abgleich--01.md", "type": "", "title": "Nutzenversprechen von LLM-Wiki sind nicht empirisch belegt", "description": "", "tags": ""}
 {"node": "_pilot/Pruefhinweise/offen/20261220-llm-wiki-abgleich--02.md", "type": "", "title": "Begriffsumfang: nur Karpathys Idea File geprüft", "description": "", "tags": ""}
 {"node": "_pilot/UEBERSICHT.md", "type": "", "title": "Pilot – Übersicht", "description": "", "tags": ""}
+{"node": "_tools/CONTEXT.md", "type": "", "title": "_tools – Skripte des Bundles", "description": "", "tags": ""}
 {"node": "AGENTS.md", "type": "", "title": "KI-gestützte Softwareentwicklung – Einstieg", "description": "", "tags": ""}
 {"node": "CLAUDE.md", "type": "", "title": "CLAUDE", "description": "", "tags": ""}
 {"node": "concepts/01_produktabsicht.md", "type": "concept", "title": "01 Produktabsicht – Nutzen vor Code", "description": "", "tags": ""}
@@ -51,6 +52,7 @@
 {"node": "concepts/16_interpretable-context-methodology.md", "type": "concept", "title": "16 Interpretable Context Methodology (ICM) – Ordnerstruktur als Orchestrierung", "description": "", "tags": ""}
 {"node": "concepts/17_llm-wiki.md", "type": "concept", "title": "17 LLM-Wiki – Wissensbasis, die das LLM dauerhaft pflegt", "description": "", "tags": ""}
 {"node": "concepts/18_skills-as-folders.md", "type": "concept", "title": "18 Skills-as-Folders – Wiederkehrende Fähigkeiten als Ordner, ohne festen Ablauf", "description": "", "tags": ""}
+{"node": "concepts/19_agenten-teams.md", "type": "concept", "title": "19 Agenten-Teams und Übergaben – Festlegen, wer steuert und was mitwandert", "description": "", "tags": ""}
 {"node": "concepts/_index.md", "type": "", "title": "Konzepte", "description": "", "tags": ""}
 {"node": "concepts/CONTEXT.md", "type": "", "title": "concepts – Das Wissen", "description": "", "tags": ""}
 {"node": "CONTEXT.md", "type": "", "title": "Landkarte – KI-gestützte Softwareentwicklung", "description": "", "tags": ""}
@@ -111,6 +113,7 @@
 {"edge": ["_pilot/UEBERSICHT.md", "_pilot/Pruefhinweise/offen/20261220-llm-wiki-abgleich--02.md"]}
 {"edge": ["_pilot/UEBERSICHT.md", "_pilot/Abschluesse/20261220-llm-wiki-abgleich.md"]}
 {"edge": ["_pilot/UEBERSICHT.md", "_pilot/Laeufe/20261220-143952.md"]}
+{"edge": ["_tools/CONTEXT.md", "CONTEXT.md"]}
 {"edge": ["AGENTS.md", "CONTEXT.md"]}
 {"edge": ["AGENTS.md", "concepts/01_produktabsicht.md"]}
 {"edge": ["AGENTS.md", "concepts/12_pflege-durch-reparatur.md"]}
@@ -273,6 +276,7 @@
 {"edge": ["concepts/15_agenten-schwaerme.md", "concepts/10_sicherheit-als-pflichtpruefung.md"]}
 {"edge": ["concepts/15_agenten-schwaerme.md", "claims/schwarm-synchronitaet.md"]}
 {"edge": ["concepts/15_agenten-schwaerme.md", "claims/schwarm-eval.md"]}
+{"edge": ["concepts/15_agenten-schwaerme.md", "concepts/19_agenten-teams.md"]}
 {"edge": ["concepts/15_agenten-schwaerme.md", "_meta/beziehungen.md"]}
 {"edge": ["concepts/16_interpretable-context-methodology.md", "claims/icm-methode.md"]}
 {"edge": ["concepts/16_interpretable-context-methodology.md", "sources/icm-paper.md"]}
@@ -315,6 +319,19 @@
 {"edge": ["concepts/18_skills-as-folders.md", "sources/claude-code-skills.md"]}
 {"edge": ["concepts/18_skills-as-folders.md", "sources/skills-as-folders.md"]}
 {"edge": ["concepts/18_skills-as-folders.md", "concepts/03_kontext-kuratierung.md"]}
+{"edge": ["concepts/19_agenten-teams.md", "concepts/15_agenten-schwaerme.md"]}
+{"edge": ["concepts/19_agenten-teams.md", "sources/claude-code-agent-teams.md"]}
+{"edge": ["concepts/19_agenten-teams.md", "claims/handoff-verlauf.md"]}
+{"edge": ["concepts/19_agenten-teams.md", "claims/mast-systemdesign.md"]}
+{"edge": ["concepts/19_agenten-teams.md", "claims/claude-code-teams-experimentell.md"]}
+{"edge": ["concepts/19_agenten-teams.md", "claims/claude-code-teams-aufwand.md"]}
+{"edge": ["concepts/19_agenten-teams.md", "claims/mseval-topologie-streuung.md"]}
+{"edge": ["concepts/19_agenten-teams.md", "claims/mast-fehlermodi.md"]}
+{"edge": ["concepts/19_agenten-teams.md", "sources/openai-agents-handoffs.md"]}
+{"edge": ["concepts/19_agenten-teams.md", "sources/mast-fehlertaxonomie.md"]}
+{"edge": ["concepts/19_agenten-teams.md", "sources/mseval-coordination-mode.md"]}
+{"edge": ["concepts/19_agenten-teams.md", "concepts/14_graph-orchestrierung.md"]}
+{"edge": ["concepts/19_agenten-teams.md", "concepts/03_kontext-kuratierung.md"]}
 {"edge": ["concepts/_index.md", "concepts/01_produktabsicht.md"]}
 {"edge": ["concepts/_index.md", "concepts/02_spec-first.md"]}
 {"edge": ["concepts/_index.md", "concepts/03_kontext-kuratierung.md"]}
@@ -333,6 +350,7 @@
 {"edge": ["concepts/_index.md", "concepts/16_interpretable-context-methodology.md"]}
 {"edge": ["concepts/_index.md", "concepts/17_llm-wiki.md"]}
 {"edge": ["concepts/_index.md", "concepts/18_skills-as-folders.md"]}
+{"edge": ["concepts/_index.md", "concepts/19_agenten-teams.md"]}
 {"edge": ["concepts/CONTEXT.md", "concepts/_index.md"]}
 {"edge": ["concepts/CONTEXT.md", "CONTEXT.md"]}
 {"edge": ["concepts/CONTEXT.md", "_meta/beziehungen.md"]}
@@ -359,8 +377,10 @@
 {"edge": ["CONTEXT.md", "concepts/12_pflege-durch-reparatur.md"]}
 {"edge": ["CONTEXT.md", "concepts/11_menschliche-verantwortung.md"]}
 {"edge": ["CONTEXT.md", "concepts/13_wirkung-statt-output.md"]}
+{"edge": ["CONTEXT.md", "concepts/19_agenten-teams.md"]}
 {"edge": ["CONTEXT.md", "concepts/16_interpretable-context-methodology.md"]}
 {"edge": ["CONTEXT.md", "concepts/17_llm-wiki.md"]}
+{"edge": ["CONTEXT.md", "concepts/18_skills-as-folders.md"]}
 {"edge": ["CONTEXT.md", "pflege/01_analyse/CONTEXT.md"]}
 {"edge": ["CONTEXT.md", "pflege/02_anwenden/CONTEXT.md"]}
 {"edge": ["GEMINI.md", "AGENTS.md"]}

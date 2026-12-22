@@ -88,6 +88,7 @@ NODE_LABELS = {
     "interpretable-context-methodology": ["ICM –", "Kontextmethodik"],
     "llm-wiki": ["LLM-Wiki"],
     "skills-as-folders": ["Skills-as-", "Folders"],
+    "agenten-teams": ["Agenten-Teams &", "Übergaben"],
 }
 CLUSTER_BOXES = {
     "richtung": {"x": 24, "y": 96, "w": 440, "h": 368},
@@ -114,6 +115,7 @@ NODE_CENTERS = {
     "interpretable-context-methodology": (1020, 300),
     "llm-wiki": (1000, 430),
     "skills-as-folders": (1225, 230),
+    "agenten-teams": (590, 300),
 }
 CARD_W, CARD_H = 192, 58
 CANVAS_W, CANVAS_H = 1344, 946

@@ -17,7 +17,8 @@ Nicht laden: alle anderen Claims oder den gesamten Quellenbestand.
 3. Prüfen: Was sagt die Quelle wirklich? Stichprobe, Methode, Datum und Interessen
    in „Prüfung“ und „Grenzen“ festhalten.
 4. Eine „sichere Formulierung“ schreiben, die keine Kausalität oder Allgemeingültigkeit erfindet.
-5. `python -I _tools/index.py` und `python -I _tools/check.py` ausführen.
+5. `python -I _tools/index.py` ausführen, den Linkgraphen neu bauen
+   ([Prüfung und Pflege](../CONTEXT.md#prüfung-und-pflege)), dann `python -I _tools/check.py`.
 
 ## Outputs
 

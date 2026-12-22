@@ -347,6 +347,28 @@ def check_relations() -> int:
     return len(relations)
 
 
+def check_graph_current(graph: Path) -> None:
+    """Erzeugt den Linkgraphen neu und vergleicht ihn mit dem gespeicherten."""
+    # Die Probe liegt neben dem Original, weil der Wurzelpfad relativ dazu ist.
+    probe = graph.with_name(".graph-check.tmp")
+    try:
+        subprocess.run(
+            [sys.executable, "-I", str(ROOT / "_tools" / "links.py"), str(ROOT),
+             "--skip", "sources", "--skip", "claims", "--skip", "_meta", "--skip", "pflege",
+             "--graph", str(probe)],
+            capture_output=True,
+        )
+        if not probe.is_file():
+            fail("ICM-Linkgraph konnte zum Vergleich nicht erzeugt werden.")
+        elif probe.read_text(encoding="utf-8") != graph.read_text(encoding="utf-8"):
+            fail(
+                "ICM-Linkgraph veraltet: `_tools/links.py --skip sources --skip claims "
+                "--skip _meta --skip pflege --graph _meta/graph.jsonl` neu ausführen."
+            )
+    finally:
+        probe.unlink(missing_ok=True)
+
+
 def check_structural_graph() -> int:
     """Vergleicht den mit links.py erzeugten Linkgraphen mit den Konzeptdateien."""
     graph = ROOT / "_meta" / "graph.jsonl"
@@ -367,6 +389,7 @@ def check_structural_graph() -> int:
     except (ValueError, KeyError, TypeError) as exc:
         fail(f"_meta/graph.jsonl nicht lesbar: {exc}")
         return 0
+    check_graph_current(graph)
     concept_files = {
         path.relative_to(ROOT).as_posix() for path, _, _ in load_notes("concepts")
     }

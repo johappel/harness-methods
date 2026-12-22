@@ -19,10 +19,14 @@
    und den nächsten Schritt.
 3. `../auftrag.md` aktualisieren: Fortschritt 03 abhaken,
    `status: abgeschlossen`, `aktualisiert` setzen, Abschlussbericht verlinken.
-4. `check.md` anlegen: `pass`, wenn der Bericht vollständig ist und alle Links
-   auf vorhandene Dateien zeigen; sonst `fail: <Grund>`.
+4. `check.md` nach dem Abschnitt „Check“ anlegen.
 
 ## Outputs
 
 - `../../../Abschluesse/<id>.md`
 - `check.md`
+
+## Check
+
+`check.md`, erste Zeile `pass`, wenn der Bericht vollständig ist und alle Links
+auf vorhandene Dateien zeigen; sonst `fail: <Grund>`.

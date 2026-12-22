@@ -11,6 +11,9 @@ Kataloge neu bauen, prüfen und den Abschluss dokumentieren.
   `../../log.md`, `../../_templates/pflege-ergebnis.md` sowie die im Delta
   genannten Notizen und Vorlagen.
 
+`log.md` nur am Ende ergänzen, nicht lesen. Aus `beziehungen.md` nur die
+betroffenen Zeilen lesen.
+
 Nicht laden: nicht betroffene Notizen oder alte Vorgänge.
 
 ## Process
@@ -39,9 +42,9 @@ Nicht laden: nicht betroffene Notizen oder alte Vorgänge.
 5. **Neu bauen und prüfen:**
 
    ```powershell
+   python -I _tools/index.py
    python -I _tools/links.py --skip sources --skip claims --skip _meta --skip pflege --graph _meta/graph.jsonl
    python -I _tools/viz.py _meta/graph.jsonl -o _meta/viz.html
-   python -I _tools/index.py
    python -I _tools/entscheidungen.py pruefen
    python -I _tools/check.py
    ```

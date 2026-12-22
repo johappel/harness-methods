@@ -22,9 +22,7 @@
    konkrete Prüffrage nennen; `artefakt_sha256` auf den aktuellen Stand setzen.
    Ist ohne Klärung keine verantwortbare Ausgabe möglich, stattdessen eine
    Entscheidung anfordern wie in Stufe 01 und stoppen.
-5. `check.md` anlegen. Erste Zeile `pass`, nur wenn das verlangte Ergebnis in
-   `output/` liegt, alle Außenaussagen belegt oder als Annahme markiert sind
-   und keine blockierende Frage offen ist. Sonst `fail: <Grund>` und stoppen.
+5. `check.md` nach dem Abschnitt „Check“ anlegen.
 6. Bei `pass`: In `../auftrag.md` Fortschritt 02 abhaken, Prüfhinweise
    verlinken, `aktualisiert` setzen.
 
@@ -34,3 +32,9 @@
 - `check.md`
 - ggf. Prüfhinweise unter `Pruefhinweise/offen/`
 - ggf. ein Entscheidungsantrag unter `Entscheidungen/offen/`
+
+## Check
+
+`check.md`, erste Zeile `pass`, nur wenn das verlangte Ergebnis in `output/`
+liegt, alle Außenaussagen belegt oder als Annahme markiert sind und keine
+blockierende Frage offen ist. Sonst `fail: <Grund>` und stoppen.

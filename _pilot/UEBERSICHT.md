@@ -1,6 +1,6 @@
 # Pilot – Übersicht
 
-Erzeugt am 2026-12-20 18:14 Mitteleuropäische Zeit durch `python -I _pilot/_tools/uebersicht.py`. Nicht von Hand bearbeiten.
+Erzeugt am 2026-12-22 10:18 Mitteleuropäische Zeit durch `python -I _pilot/_tools/uebersicht.py`. Nicht von Hand bearbeiten.
 
 Leitfaden: [Pilot-Landkarte](CONTEXT.md)
 
@@ -12,7 +12,7 @@ Offene Pflegefreigaben außerhalb des Piloten: [globale Entscheidungsübersicht]
 - verarbeitet: 1
 
 ## Aufträge
-- [20261220-llm-wiki-abgleich – Wie weit passt LLM-Wiki zu den Konzepten in harness-methods?](<Auftraege/20261220-llm-wiki-abgleich/auftrag.md>) · Status abgeschlossen · Übernahmevorschlag wartet auf Freigabe
+- [20261220-llm-wiki-abgleich – Wie weit passt LLM-Wiki zu den Konzepten in harness-methods?](<Auftraege/20261220-llm-wiki-abgleich/auftrag.md>) · Status abgeschlossen · Übernahmevorschlag: umgesetzt
 
 ## Offene Pilotentscheidungen
 - keine

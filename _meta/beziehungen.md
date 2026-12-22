@@ -95,3 +95,7 @@ und die daraus erzeugten Dateien. Die generierten Dateien nicht von Hand bearbei
 | skills-as-folders | baut_auf | kontext-kuratierung | Ein Skill wird nur geladen, wenn seine Beschreibung zur Aufgabe passt; die Auswahl hängt an deren Kuratierung. |
 | deterministische-leitplanken | bedacht_in | skills-as-folders | Eine SKILL.md ist Anweisung und keine Sperre; Skripte im Skill brauchen mechanische Grenzen. |
 | menschliche-verantwortung | bedacht_in | skills-as-folders | Skills, die Entwürfe für öffentliche Kanäle erzeugen, brauchen Freigabe vor Veröffentlichung. |
+| agenten-teams | baut_auf | agenten-schwaerme | Ob mehr als ein Agent nötig ist, wird zuerst entschieden; dann die Koordinationsform. |
+| agenten-teams | baut_auf | kontext-kuratierung | Jede Übergabe entscheidet, welcher Kontext mitwandert. |
+| menschliche-verantwortung | bedacht_in | agenten-teams | Wechselnde oder verteilte Steuerung braucht einen benannten Eigentümer. |
+| deterministische-leitplanken | bedacht_in | agenten-teams | Selbst zugewiesene Aufgaben brauchen mechanische Grenzen für Dateien, Werkzeuge und Budgets. |

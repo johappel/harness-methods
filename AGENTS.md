@@ -31,6 +31,8 @@ getrennte Regale, prüfbare Notizen, ein Gedanke pro Konzept.
 
 ## Spielregeln
 
+Die Gate-Regeln stehen bewusst hier: Sie gelten, bevor weitere Dateien gelesen werden.
+
 - Lade nur, was die Aufgabe braucht: diese Datei, den Vertrag des Regals und
   höchstens die genannten Notizen. Nicht den ganzen Workspace lesen.
 - Ein Konzept = eine Idee. Zahlen und Außenaussagen liegen in `claims/`, Rohtexte
@@ -41,13 +43,13 @@ getrennte Regale, prüfbare Notizen, ein Gedanke pro Konzept.
   Sinnebene ist redaktionell und keine automatische Ableitung aus Ordnern.
 - Semantische Änderungen am Bestand laufen über die [Pflege-Pipeline](pflege/CONTEXT.md);
   erst Analyse, dann dokumentierte Freigabe, dann Anwendung und Prüfung.
-- Menschliche Gates werden aktiv vorgelegt: Beginnt ein interaktiver Chat ohne
-  konkreten Auftrag, zuerst [_meta/entscheidungen.md](_meta/entscheidungen.md)
-  lesen und offene Pflegeentscheidungen aktiv vorlegen; offene Freigaben mit
-  Prüfstand-Link und A/B/C nennen. Ohne
-  dokumentierte Antwort nicht fortfahren; der Agent gibt nie selbst frei. Nach
-  der Freigabe darf er die nächste Stufe im selben Lauf ausführen oder an einen
-  Subagenten delegieren. Einzelheiten: [Pflegevertrag](pflege/CONTEXT.md#entscheidungsdialog).
+- Menschliche Gates werden in jedem Chat vorgelegt, auch bei anderem Auftrag:
+  spätestens am Ende der Antwort, mit Links, Revision, Kurzfassung und A/B/C.
+  Eine Erwähnung genügt nicht. Stand: [_meta/entscheidungen.md](_meta/entscheidungen.md).
+  Vorher prüfen, ob der Vorschlag noch zum Bestand passt, sonst darauf hinweisen.
+  Ohne dokumentierte Antwort nichts anwenden; der Agent gibt nie selbst frei.
+  Nach der Freigabe darf er die nächste Stufe im selben Lauf ausführen oder
+  delegieren. Einzelheiten: [Pflegevertrag](pflege/CONTEXT.md#entscheidungsdialog).
 - Keine Fakten erfinden: Fehlt ein Beleg, bleibt die Aussage als Lücke markiert.
 - Vor Änderungen die passende Vorlage aus `_templates/` verwenden. Danach die
   Befehle unter [Prüfung und Pflege](CONTEXT.md#prüfung-und-pflege) ausführen.

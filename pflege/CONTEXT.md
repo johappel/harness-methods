@@ -63,9 +63,10 @@ den aktuellen Entscheidungszustand eines Falls. Die Anfrage bleibt
 `eingegangen`, der Vorschlag bleibt `vorschlag`; beide sind historische
 Momentaufnahmen.
 
-Beginnt ein interaktiver Chat ohne konkreten Arbeitsauftrag, ist der Einstieg
-die erzeugte Ansicht [_meta/entscheidungen.md](../_meta/entscheidungen.md).
-Steht dort ein Fall:
+In jedem interaktiven Chat, auch mit anderem Auftrag, werden offene Fälle aus
+[_meta/entscheidungen.md](../_meta/entscheidungen.md) spätestens am Ende der
+Antwort vorgelegt; eine Erwähnung genügt nicht. Vor dem Vorlegen prüfen, ob der
+Vorschlag noch zum Bestand passt, sonst darauf hinweisen. Je nach Status:
 
 - **`wartet_auf_freigabe`:** Öffne das Entscheidungsblatt und lege es knapp vor:
   Links auf Blatt und Vorschlag, Kurzfassung, Revision und die drei Optionen.
@@ -140,3 +141,14 @@ selbst erteilen. Jeder Lauf endet an einer Prüfung durch Skript, Mensch oder
 einen getrennt benannten Prüf-Agenten. Die Entscheidungsnachricht und die
 Delegation an einen Subagenten setzen einen aktiven menschlichen oder vom
 Harness ausgelösten Agentenlauf voraus; ein Dateistatus allein startet nichts.
+
+## Ordner, Abweichungen und Endzustände
+
+- `anfragen/` enthält die unveränderlichen Eingänge, `entscheidungen/` je Fall ein
+  Entscheidungsblatt. Beide haben bewusst keine eigene `CONTEXT.md`:
+  `_tools/entscheidungen.py` liest dort jede `*.md` als Vorgang.
+- **Abweichung vom ICM-Kontextbudget:** Die Stufen laden nach grober Schätzung mehr
+  als die empfohlenen 8.000 Tokens, weil Freigabeprüfung und Beziehungsabgleich
+  Vertrag, Vorschlag und Regeln gemeinsam brauchen.
+- `blockiert` ist ein historischer Endzustand. Er sagt nicht, ob der Punkt noch
+  offen ist; ein Folgefall kann ihn erledigt haben (siehe `../log.md`).

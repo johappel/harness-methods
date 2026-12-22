@@ -34,6 +34,12 @@ def frontmatter(path: Path) -> dict[str, str]:
     return data
 
 
+def adoption_status(proposal: str) -> str:
+    """Status des Pflegefalls, dessen Analyse im Feld uebernahme steht."""
+    sheet = ROOT.parent / "pflege" / "entscheidungen" / Path(proposal).name
+    return frontmatter(sheet).get("status") or "Status unbekannt"
+
+
 def visible(folder: Path) -> list[Path]:
     if not folder.is_dir():
         return []
@@ -111,7 +117,7 @@ def main() -> int:
             if data.get("frist"):
                 parts.append(f"Frist {data['frist']}")
             if data.get("uebernahme"):
-                parts.append("Übernahmevorschlag wartet auf Freigabe")
+                parts.append(f"Übernahmevorschlag: {adoption_status(data['uebernahme'])}")
             label = f"{task.name} – {data.get('titel', 'ohne Titel')}"
             lines.append(f"- {link(task / 'auftrag.md', label)} · " + " · ".join(parts))
     else:

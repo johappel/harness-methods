@@ -1,14 +1,14 @@
 ---
-typ: pflege-entscheidung
-id: 2026-12-21-agenten-teams-und-uebergaben
-status: wartet_auf_freigabe
-revision: 1
+typ: "pflege-entscheidung"
+id: "2026-12-21-agenten-teams-und-uebergaben"
+status: "abgelehnt"
+revision: "1"
 vorschlag: "../01_analyse/output/2026-12-21-agenten-teams-und-uebergaben.md"
 vorschlag_sha256: "0754b7540cd46d54d240e5045e4fd3b29650dcca304a415a8bd98fdb13c0919f"
-aktualisiert: 2026-12-21
-entschieden_von:
-entschieden_am:
-freigegeben_fuer_revision:
+aktualisiert: "2026-12-22"
+entschieden_von: "Joachim"
+entschieden_am: "2026-12-22"
+freigegeben_fuer_revision: ""
 ---
 # Freigabe: Agenten-Teams und Übergaben
 
@@ -39,5 +39,6 @@ sobald eine Quelle benannt ist.
 ## Verlauf
 
 - 2026-12-21: Vorschlag Revision 1 vorgelegt; wartet auf Freigabe.
+- 2026-12-22 — Abgelehnt (Joachim): Vorschlag ueberholt: Quellen zu Agenten-Teams und Handoffs liegen inzwischen im Bestand.
 
 ## Offene Rückfrage

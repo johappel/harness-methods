@@ -13,6 +13,9 @@ Beziehungen sichtbar machen und ein freigabefähiges Delta vorschlagen.
 - Bei Bedarf: nur die im Auftrag genannten oder über den Graphen direkt
   benachbarten Notizen.
 
+`graph.jsonl` und `beziehungen.md` nicht ganz lesen, sondern nur nach den
+betroffenen IDs durchsuchen.
+
 Nicht laden: den gesamten Workspace, unabhängige Quellen oder alle Claims.
 
 ## Process

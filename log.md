@@ -126,3 +126,21 @@ jeweiligen Vorgang und in [_meta/check.md](_meta/check.md).
 - **Änderung:** Verweis im Ergebnis des Ursprungsvorgangs `2026-12-21-manifest-scope-der-nachkontrolle-eingrenzen` auf diesen Folgefall; Ergebnisbericht dieses Falls. Am Werkzeug und am Bestand keine Änderung.
 - **Zweck:** Abschluss des Ursprungsvorgangs, dessen Nachkontrolle nach der alten Regel blockiert war. Der Ursprungsvorgang bleibt `blockiert`.
 - **Freigabe:** Joachim, Revision 1, 2026-12-21 (Option A).
+
+## 2026-12-22 — 2026-12-22-icm-konformitaet-befunde-aus-dem-audit-beheben
+
+- **Änderung:** Zahlen und Route in `CONTEXT.md` korrigiert; `check.py` erkennt veralteten Linkgraphen; Pilot-Übersicht zeigt den echten Fallstatus; Ordnerbeschreibungen, Check-Abschnitte, Leseregeln und begründete Abweichungen ergänzt.
+- **Prüfung:** `check.py` vor Neubau `fail` (erwartet), danach `pass`; `pruefen` konsistent (17).
+- **Freigabe:** Joachim, Revision 1, 2026-12-22 (Option A).
+
+## 2026-12-22 — 2026-12-22-konzept-agenten-teams-und-uebergaben-aus-vorhand
+
+- **Änderung:** Konzept 19 „Agenten-Teams und Übergaben“, Verweis in Konzept 15, vier Beziehungen, Route „Team einführen“, Sinngraph-Eintrag.
+- **Prüfung:** Nachkontrolle mit `check.py` und `pruefen`.
+- **Freigabe:** Joachim, Revision 1, 2026-12-22 (Option A).
+
+## 2026-12-22 — 2026-12-22-baureihenfolge-und-vorlage-offener-freigaben
+
+- **Änderung:** `index.py` läuft vor Linkgraph und Viewer; offene Freigaben sind in jedem Chat vorzulegen.
+- **Prüfung:** Nachkontrolle mit `check.py` und `pruefen`.
+- **Freigabe:** Joachim, Revision 1, 2026-12-22 (Option A).

@@ -22,9 +22,7 @@
 4. Sonst `output/verstaendnis.md` anlegen mit: Ziel, Adressat, gewünschtes
    Ergebnis, Frist, Grenzen, Fakten aus dem Eingang, Annahmen, offene Punkte,
    nächster Schritt.
-5. `check.md` anlegen. Erste Zeile `pass`, wenn die Zusammenfassung vollständig
-   ist und offene Punkte nicht verschwiegen werden. Sonst
-   `fail: <Grund>` und stoppen.
+5. `check.md` nach dem Abschnitt „Check“ anlegen.
 6. Bei `pass`: `../auftrag.md` aktualisieren – Fortschritt 01 abhaken,
    `aktualisiert` setzen.
 
@@ -33,3 +31,8 @@
 - `output/verstaendnis.md`
 - `check.md`
 - bei Bedarf ein Entscheidungsantrag unter `Entscheidungen/offen/`
+
+## Check
+
+`check.md`, erste Zeile `pass`, wenn die Zusammenfassung vollständig ist und
+offene Punkte nicht verschwiegen werden. Sonst `fail: <Grund>` und stoppen.

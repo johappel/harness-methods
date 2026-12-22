@@ -6,7 +6,7 @@ cluster: arbeitsweise
 reife: aufkommend
 beleglage: begrenzt
 status: aktuell
-aktualisiert: 2026-12-20
+aktualisiert: 2026-12-22
 quellen: [anthropic-multiagent]
 ---
 # 15 Agenten-Schwärme – Mehr Agenten nur für unabhängige Arbeit
@@ -96,6 +96,9 @@ keine Schwellenwerte; sie beschreiben Anthropics Research-System. Auch ein
 Schwarm aus vielen Agenten braucht einen benannten Eigentümer und menschliche
 Verantwortung ([11 Menschliche Verantwortung](11_menschliche-verantwortung.md)).
 
+Agenten-Teams und Übergaben behandelt
+[19 Agenten-Teams und Übergaben](19_agenten-teams.md).
+
 ## Belege und Verbindungen
 
 - [Claim: Orchestrator-Worker](../claims/orchestrator-worker.md) · [Claim: Grenzen](../claims/schwarm-grenzen.md) · [Claim: Tokenkosten](../claims/schwarm-kosten.md)
@@ -103,4 +106,4 @@ Verantwortung ([11 Menschliche Verantwortung](11_menschliche-verantwortung.md)).
 - [Claim: Synchronität](../claims/schwarm-synchronitaet.md) · [Claim: Interne Evaluation](../claims/schwarm-eval.md)
 - [Quelle: Anthropic – How we built our multi-agent research system](../sources/anthropic-multiagent.md)
 - [Interaktiver Beziehungsgraph](../_meta/beziehungen.html) · [Register](../_meta/beziehungen.md)
-- Verwandte Konzepte: [03 Kontext-Kuratierung](03_kontext-kuratierung.md) · [04 Repository als Gedächtnis](04_repo-als-gedaechtnis.md) · [08 Ausführbare Prüfungen](08_ausfuehrbare-pruefungen.md) · [09 Deterministische Leitplanken](09_deterministische-leitplanken.md) · [10 Sicherheit als Pflichtprüfung](10_sicherheit-als-pflichtpruefung.md) · [11 Menschliche Verantwortung](11_menschliche-verantwortung.md) · [14 Graph-Orchestrierung](14_graph-orchestrierung.md)
+- Verwandte Konzepte: [19 Agenten-Teams](19_agenten-teams.md) · [03 Kontext-Kuratierung](03_kontext-kuratierung.md) · [04 Repository als Gedächtnis](04_repo-als-gedaechtnis.md) · [08 Ausführbare Prüfungen](08_ausfuehrbare-pruefungen.md) · [09 Deterministische Leitplanken](09_deterministische-leitplanken.md) · [10 Sicherheit als Pflichtprüfung](10_sicherheit-als-pflichtpruefung.md) · [11 Menschliche Verantwortung](11_menschliche-verantwortung.md) · [14 Graph-Orchestrierung](14_graph-orchestrierung.md)

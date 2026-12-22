@@ -16,7 +16,8 @@ Nicht laden: andere Quellen, Konzepte oder alte Rohauszüge.
 2. `source.md` nach der Vorlage ausfüllen: Was ist die Quelle, Kernaussagen, Grenzen.
 3. Quelle und Auszug mit Konzepten verlinken. Keine Behauptung aus einer Quelle
    ableiten, die deren Grenzen unterschlägt.
-4. `python -I _tools/index.py` und `python -I _tools/check.py` ausführen.
+4. `python -I _tools/index.py` ausführen, den Linkgraphen neu bauen
+   ([Prüfung und Pflege](../CONTEXT.md#prüfung-und-pflege)), dann `python -I _tools/check.py`.
 
 ## Outputs
 
@@ -29,3 +30,7 @@ Nicht laden: andere Quellen, Konzepte oder alte Rohauszüge.
 `python -I _tools/check.py` muss bestehen. Zusätzlich liest eine Person zwei
 Quellennotizen gegen den Rohauszug und prüft, ob Grenzen und Anbieterinteressen
 nicht verwischt wurden.
+
+## Ablage `raw/`
+
+`raw/` enthält nur unveränderliche Rohauszüge; dieser Vertrag beschreibt den Ordner mit.

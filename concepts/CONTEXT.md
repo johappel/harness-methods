@@ -22,7 +22,8 @@ Nicht laden: die übrigen Konzepte, alle Quellen oder den ganzen Workspace.
 6. Geändert sich eine inhaltliche Abhängigkeit, die passende Zeile im
    [Beziehungsregister](../_meta/beziehungen.md) ergänzen oder korrigieren. Die
    „Verwandten Konzepte“ am Notizende bleiben reine Navigationshilfen.
-7. `python -I _tools/index.py` und `python -I _tools/check.py` ausführen.
+7. `python -I _tools/index.py` ausführen, den Linkgraphen neu bauen
+   ([Prüfung und Pflege](../CONTEXT.md#prüfung-und-pflege)), dann `python -I _tools/check.py`.
 
 ## Outputs
 
