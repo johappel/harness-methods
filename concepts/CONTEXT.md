@@ -19,7 +19,7 @@ Nicht laden: die übrigen Konzepte, alle Quellen oder den ganzen Workspace.
 3. „So setzt man es um“ in konkrete, überprüfbare Schritte fassen.
 4. „Wo es endet“ nennt mindestens eine Grenze, Fehlanwendung oder Evidenzlücke.
 5. Zahlen nur als Link auf einen Claim nennen, nicht neu behaupten.
-6. Geändert sich eine inhaltliche Abhängigkeit, die passende Zeile im
+6. Ändert sich eine inhaltliche Abhängigkeit, die passende Zeile im
    [Beziehungsregister](../_meta/beziehungen.md) ergänzen oder korrigieren. Die
    „Verwandten Konzepte“ am Notizende bleiben reine Navigationshilfen.
 7. `python -I _tools/index.py` ausführen, den Linkgraphen neu bauen
