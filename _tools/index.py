@@ -6,7 +6,6 @@ from __future__ import annotations
 import html
 import importlib.util
 import json
-import math
 import re
 from collections import Counter
 from pathlib import Path
@@ -90,35 +89,8 @@ NODE_LABELS = {
     "skills-as-folders": ["Skills-as-", "Folders"],
     "agenten-teams": ["Agenten-Teams &", "Übergaben"],
 }
-CLUSTER_BOXES = {
-    "richtung": {"x": 24, "y": 96, "w": 440, "h": 368},
-    "arbeitsweise": {"x": 484, "y": 96, "w": 836, "h": 368},
-    "qualitaet": {"x": 24, "y": 478, "w": 756, "h": 436},
-    "pflege": {"x": 800, "y": 478, "w": 520, "h": 436},
-}
-NODE_CENTERS = {
-    "produktabsicht": (130, 220),
-    "spec-first": (350, 220),
-    "kontext-kuratierung": (240, 380),
-    "repo-als-gedaechtnis": (590, 220),
-    "kleine-batches": (805, 220),
-    "architektur-invarianten": (1020, 220),
-    "autonomiestufen": (1210, 380),
-    "sicherheit-als-pflichtpruefung": (130, 600),
-    "ausfuehrbare-pruefungen": (360, 600),
-    "deterministische-leitplanken": (630, 600),
-    "menschliche-verantwortung": (360, 815),
-    "pflege-durch-reparatur": (920, 625),
-    "wirkung-statt-output": (1140, 800),
-    "graph-orchestrierung": (805, 380),
-    "agenten-schwaerme": (590, 380),
-    "interpretable-context-methodology": (1020, 300),
-    "llm-wiki": (1000, 430),
-    "skills-as-folders": (1225, 230),
-    "agenten-teams": (590, 300),
-}
-CARD_W, CARD_H = 192, 58
-CANVAS_W, CANVAS_H = 1344, 946
+CARD_W, CARD_H = 184, 48
+COL_GAP, ROW_GAP, DUMMY_H, PAD_X, HEAD_H = 40, 12, 12, 16, 34
 RELATION_LINE = re.compile(
     r"^\|\s*([a-z0-9-]+)\s*\|\s*(baut_auf|bedacht_in|verstaerkt|spannt)"
     r"\s*\|\s*([a-z0-9-]+)\s*\|\s*(.+?)\s*\|\s*$"
@@ -205,12 +177,15 @@ def _concept_payload() -> list[dict]:
             title = str(fm.get("titel", cid)).split(" – ", 1)[0]
             label_lines = [title]
         cluster = str(fm.get("cluster", ""))
+        short = label_lines[0]
+        for part in label_lines[1:]:
+            short += part if short.endswith("-") else " " + part
         result.append(
             {
                 "id": cid,
                 "nr": path.stem.split("_", 1)[0],
                 "title": str(fm.get("titel", cid)),
-                "short": " ".join(label_lines),
+                "short": short,
                 "labelLines": label_lines,
                 "cluster": cluster,
                 "clusterLabel": CLUSTER_STYLE.get(cluster, {}).get("label", cluster),
@@ -233,7 +208,6 @@ def _relation_payload() -> list[dict]:
                 "typeLabel": info["short"],
                 "label": info["label"],
                 "inverse": info["inverse"],
-                "color": info["color"],
                 "why": relation["warum"],
             }
         )
@@ -244,181 +218,205 @@ def _esc(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
-def _boundary_point(source: tuple[float, float], target: tuple[float, float]) -> tuple[float, float]:
-    dx, dy = target[0] - source[0], target[1] - source[1]
-    if abs(dx) < 1e-9 and abs(dy) < 1e-9:
-        return source
-    limits = []
-    if abs(dx) > 1e-9:
-        limits.append((CARD_W / 2 + 4) / abs(dx))
-    if abs(dy) > 1e-9:
-        limits.append((CARD_H / 2 + 4) / abs(dy))
-    scale = min(limits)
-    return source[0] + dx * scale, source[1] + dy * scale
+def _layers(ids: list[str], edges: list[tuple[str, str]]) -> dict[str, int]:
+    """Stufe eines Konzepts = längste Kette von Grundlagen darunter."""
+    level = {cid: 0 for cid in ids}
+    for _ in ids:  # begrenzt die Durchläufe auch bei einem Zyklus
+        for upper, base in edges:
+            level[upper] = max(level[upper], level[base] + 1)
+    return level
+
+
+def _layout(concepts: list[dict], edges: list[tuple[str, str]]):
+    """Spalten je Stufe; lange Kanten bekommen Platzhalter, damit sie keine Karte queren."""
+    ids = [concept["id"] for concept in concepts]
+    level = _layers(ids, edges)
+    columns: list[list[str]] = [[] for _ in range(max(level.values(), default=0) + 1)]
+    for cid in ids:
+        columns[level[cid]].append(cid)
+    chains, links = [], []
+    for number, (upper, base) in enumerate(edges):
+        chain = [base]
+        for col in range(level[base] + 1, level[upper]):
+            dummy = f"~{number}-{col}"
+            columns[col].append(dummy)
+            chain.append(dummy)
+        chain.append(upper)
+        chains.append(chain)
+        links.extend(zip(chain, chain[1:]))
+
+    def height(item: str) -> int:
+        return DUMMY_H if item.startswith("~") else CARD_H
+
+    def total(column: list[str]) -> int:
+        return sum(height(i) for i in column) + ROW_GAP * max(len(column) - 1, 0)
+
+    full = max((total(c) for c in columns), default=CARD_H)
+    y: dict[str, float] = {}
+
+    def place(column: list[str]) -> None:
+        cursor = HEAD_H + (full - total(column)) / 2
+        for item in column:
+            y[item] = cursor + height(item) / 2
+            cursor += height(item) + ROW_GAP
+
+    for column in columns:
+        place(column)
+    # Schwerpunktverfahren gegen Kreuzungen, abwechselnd in beide Richtungen.
+    for sweep in range(8):
+        forward = sweep % 2 == 0
+        order = range(1, len(columns)) if forward else range(len(columns) - 2, -1, -1)
+        for col in order:
+            def weight(item: str) -> float:
+                near = [y[a] for a, b in links if b == item] if forward else [y[b] for a, b in links if a == item]
+                return sum(near) / len(near) if near else y[item]
+
+            columns[col].sort(key=weight)
+            place(columns[col])
+    x = {item: PAD_X + col * (CARD_W + COL_GAP) for col, column in enumerate(columns) for item in column}
+    width = PAD_X * 2 + len(columns) * CARD_W + (len(columns) - 1) * COL_GAP
+    return x, y, chains, width, int(full + HEAD_H + 12), len(columns)
 
 
 def _svg_style() -> str:
     return """<style>
     #graph { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
-    .cluster-bg { stroke-width: 1.3; }
-    .cluster-label { font-size: 16px; font-weight: 700; letter-spacing: .02em; pointer-events: none; }
-    .svg-caption { font-size: 13px; font-weight: 600; fill: #364152; letter-spacing: .01em; }
-    .svg-legend { font-size: 12px; fill: #536273; }
-    .node { cursor: pointer; outline: none; transition: opacity .12s ease; }
-    .node-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.4; transition: stroke .12s ease, stroke-width .12s ease; }
-    .node:hover .node-card, .node:focus .node-card { stroke: #0f172a; stroke-width: 2; }
-    .node.is-selected .node-card { stroke: #0f172a; stroke-width: 2.5; }
-    .node.is-dim { opacity: .28; }
-    .node-nr { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
-    .node-label { font-size: 13.2px; font-weight: 600; fill: #1e293b; }
-    .edge { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .34; transition: opacity .12s ease, stroke-width .12s ease; }
-    .edge.type-baut_auf { stroke: #2563eb; }
-    .edge.type-bedacht_in { stroke: #0d9488; stroke-dasharray: 2 7; }
-    .edge.type-verstaerkt { stroke: #65a30d; stroke-dasharray: 10 5; }
-    .edge.type-spannt { stroke: #d97706; stroke-dasharray: 5 6; }
-    .edge-hit { fill: none; stroke: transparent; stroke-width: 15; pointer-events: stroke; cursor: pointer; }
-    .edge-group:hover .edge { opacity: .95; stroke-width: 2.8; }
-    #graph.has-focus .edge { opacity: .07; }
-    #graph.has-focus .edge.is-active { opacity: 1; stroke-width: 3.2; }
-    #graph.has-focus .node:not(.is-selected):not(.is-neighbor) { opacity: .28; }
+    .col-label { font-size: 12.5px; fill: #5b6778; }
+    .node { cursor: pointer; outline: none; }
+    .node-card { fill: #fff; stroke: #d3d9e3; }
+    .node:hover .node-card, .node:focus-visible .node-card, .node.is-selected .node-card { stroke: #17202e; stroke-width: 2; }
+    .node-nr { font-size: 12px; font-weight: 700; }
+    .node-label { font-size: 13px; font-weight: 600; fill: #17202e; }
+    .edge { fill: none; stroke: #9aa8bd; stroke-width: 1.5; }
+    .edge-hit { fill: none; stroke: transparent; stroke-width: 11; cursor: pointer; }
+    .edge-group:hover .edge, .edge-group.is-active .edge { stroke: #2563eb; stroke-width: 2.6; }
+    #graph.has-focus .node.is-dim { opacity: .3; }
+    #graph.has-focus .edge-group:not(.is-active) .edge { opacity: .18; }
     </style>"""
 
 
 def render_relations_svg() -> str:
-    """Erzeugt die statische SVG-Grafik aus dem typisierten Register."""
+    """Erzeugt das Stufenbild der „baut auf“-Beziehungen."""
     concepts = _concept_payload()
     relations = load_relations()
     by_id = {concept["id"]: concept for concept in concepts}
-    pair_groups: dict[tuple[str, str], list[int]] = {}
-    for index, relation in enumerate(relations):
-        key = tuple(sorted((relation["von"], relation["nach"])))
-        pair_groups.setdefault(key, []).append(index)
-    parts = [
-        f'<svg id="graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {CANVAS_W} {CANVAS_H}" '
-        'role="img" aria-labelledby="graph-title graph-desc">',
-        f'<title id="graph-title">Inhaltliche Beziehungen zwischen {len(concepts)} Konzepten</title>',
-        f'<desc id="graph-desc">{len(concepts)} Konzeptknoten in vier Clustern, verbunden durch {len(relations)} typisierte Beziehungen.</desc>',
-        _svg_style(),
-        "<defs>",
-        '<filter id="card-shadow" x="-20%" y="-30%" width="140%" height="160%">'
-        '<feDropShadow dx="0" dy="2" stdDeviation="2.3" flood-color="#0f172a" flood-opacity="0.10"/>'
-        "</filter>",
-    ]
-    for typ in RELATION_ORDER:
-        info = RELATION_TYPES[typ]
-        if not info["arrow"]:
-            continue
-        parts.append(
-            f'<marker id="arrow-{typ}" viewBox="0 0 10 10" refX="9" refY="5" '
-            f'markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">'
-            f'<path d="M 0 0 L 10 5 L 0 10 z" fill="{info["color"]}"/></marker>'
-        )
-    parts.append("</defs>")
-    parts.append(
-        f'<text class="svg-caption" x="24" y="49">{len(concepts)} Konzepte · {len(relations)} typisierte Beziehungen</text>'
+    built = [(i, r) for i, r in enumerate(relations) if r["typ"] == "baut_auf"]
+    x, y, chains, width, height, column_count = _layout(
+        concepts, [(r["von"], r["nach"]) for _, r in built]
     )
-    legend_x = 752.0
-    for typ in RELATION_ORDER:
-        info = RELATION_TYPES[typ]
-        dash = f' stroke-dasharray="{info["dash"]}"' if info["dash"] else ""
-        parts.append(
-            f'<line x1="{legend_x:.0f}" y1="44" x2="{legend_x + 26:.0f}" y2="44" '
-            f'stroke="{info["color"]}" stroke-width="2.2"{dash}/>'
-        )
-        parts.append(
-            f'<text class="svg-legend" x="{legend_x + 33:.0f}" y="48">{_esc(info["short"])}</text>'
-        )
-        legend_x += 45 + len(info["short"]) * 6.6 + 16
+    parts = [
+        f'<svg id="graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        'role="group" aria-labelledby="graph-title graph-desc">',
+        '<title id="graph-title">Welches Konzept auf welchem aufbaut</title>',
+        f'<desc id="graph-desc">{len(concepts)} Konzepte in {column_count} Stufen, {len(built)} Beziehungen „baut auf“. '
+        "Grundlagen stehen links, Pfeile zeigen auf die Grundlage.</desc>",
+        _svg_style(),
+        '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" '
+        'markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b8aa3"/></marker></defs>',
+        f'<text class="col-label" x="{PAD_X}" y="18">Grundlagen</text>',
+        f'<text class="col-label" x="{width - PAD_X}" y="18" text-anchor="end">baut darauf auf →</text>',
+    ]
 
-    for cluster, box in CLUSTER_BOXES.items():
-        style = CLUSTER_STYLE[cluster]
-        parts.append(
-            f'<rect class="cluster-bg" data-cluster="{cluster}" x="{box["x"]}" y="{box["y"]}" '
-            f'width="{box["w"]}" height="{box["h"]}" rx="22" fill="{style["fill"]}" stroke="{style["stroke"]}"/>'
+    # Anschlüsse je Kartenseite auffächern, damit Pfeilspitzen nicht übereinanderliegen.
+    ports: dict[tuple[str, str], list[tuple[float, int]]] = {}
+    for n, chain in enumerate(chains):
+        ports.setdefault((chain[0], "out"), []).append((y[chain[1]], n))
+        ports.setdefault((chain[-1], "in"), []).append((y[chain[-2]], n))
+
+    def port(cid: str, side: str, n: int) -> float:
+        order = [number for _, number in sorted(ports[(cid, side)])]
+        step = min(9.0, (CARD_H - 14) / max(len(order) - 1, 1))
+        return y[cid] + (order.index(n) - (len(order) - 1) / 2) * step
+
+    for n, (chain, (index, relation)) in enumerate(zip(chains, built)):
+        # Gezeichnet von der aufbauenden Karte (rechts) zur Grundlage (links).
+        px, py = x[chain[-1]], port(chain[-1], "in", n)
+        d = f"M{px:.1f},{py:.1f}"
+        for item in reversed(chain[1:-1]):
+            d += f" C{px - COL_GAP / 2:.1f},{py:.1f} {x[item] + CARD_W + COL_GAP / 2:.1f},{y[item]:.1f} {x[item] + CARD_W:.1f},{y[item]:.1f}"
+            px, py = x[item], y[item]
+            d += f" L{px:.1f},{py:.1f}"
+        ex, ey = x[chain[0]] + CARD_W + 1, port(chain[0], "out", n)
+        d += f" C{px - COL_GAP / 2:.1f},{py:.1f} {ex + COL_GAP / 2:.1f},{ey:.1f} {ex:.1f},{ey:.1f}"
+        title = (
+            f'{by_id[relation["von"]]["short"]} baut auf {by_id[relation["nach"]]["short"]} – {relation["warum"]}'
         )
         parts.append(
-            f'<text class="cluster-label" x="{box["x"] + 20}" y="{box["y"] + 31}" '
-            f'fill="{style["accent"]}">{_esc(style["label"])}</text>'
+            f'<g class="edge-group" data-edge="{index}"><path class="edge" d="{d}" marker-end="url(#arrow)"/>'
+            f'<path class="edge-hit" d="{d}"/><title>{_esc(title)}</title></g>'
         )
 
-    parts.append('<g class="edges">')
-    for index, relation in enumerate(relations):
-        source_id, target_id, typ = relation["von"], relation["nach"], relation["typ"]
-        source, target = NODE_CENTERS[source_id], NODE_CENTERS[target_id]
-        key = tuple(sorted((source_id, target_id)))
-        group = pair_groups[key]
-        position = group.index(index)
-        if len(group) == 1:
-            bend = 16.0 if source_id < target_id else -16.0
-        else:
-            bend = (position - (len(group) - 1) / 2) * 34.0
-        start = _boundary_point(source, target)
-        end = _boundary_point(target, source)
-        mid_x, mid_y = (start[0] + end[0]) / 2, (start[1] + end[1]) / 2
-        dx, dy = end[0] - start[0], end[1] - start[1]
-        length = math.hypot(dx, dy) or 1.0
-        ctrl_x = mid_x - dy / length * bend
-        ctrl_y = mid_y + dx / length * bend
-        path = (
-            f"M {start[0]:.1f},{start[1]:.1f} "
-            f"Q {ctrl_x:.1f},{ctrl_y:.1f} {end[0]:.1f},{end[1]:.1f}"
-        )
-        info = RELATION_TYPES[typ]
-        marker = f' marker-end="url(#arrow-{typ})"' if info["arrow"] else ""
-        source_title = by_id.get(source_id, {}).get("short", source_id)
-        target_title = by_id.get(target_id, {}).get("short", target_id)
-        title = f"{source_title} {info['label']} {target_title} – {relation['warum']}"
-        parts.append(
-            f'<g class="edge-group" data-edge="{index}" data-from="{source_id}" data-to="{target_id}" data-type="{typ}">'
-            f'<path class="edge type-{typ}" d="{path}"{marker}/>'
-            f'<path class="edge-hit" d="{path}"/>'
-            f"<title>{_esc(title)}</title></g>"
-        )
-    parts.append("</g>")
-
-    parts.append('<g class="nodes">')
     for concept in concepts:
         cid = concept["id"]
-        cx, cy = NODE_CENTERS.get(cid, (0, 0))
-        style = CLUSTER_STYLE.get(concept["cluster"], CLUSTER_STYLE["qualitaet"])
+        accent = CLUSTER_STYLE.get(concept["cluster"], CLUSTER_STYLE["qualitaet"])["accent"]
         lines = concept["labelLines"]
-        if len(lines) == 1:
-            label = f'<text class="node-label" x="-42" y="4.5">{_esc(lines[0])}</text>'
-        else:
-            label = (
-                f'<text class="node-label" x="-42" y="-3">'
-                f'<tspan x="-42" dy="0">{_esc(lines[0])}</tspan>'
-                f'<tspan x="-42" dy="16">{_esc(lines[1])}</tspan></text>'
-            )
-        parts.append(
-            f'<g class="node" data-node="{cid}" transform="translate({cx},{cy})" tabindex="0" role="button" '
-            f'aria-label="{_esc(concept["nr"] + " " + concept["short"] + ", Cluster " + concept["clusterLabel"])}">'
-            f"<title>{_esc(concept['title'])}</title>"
-            f'<rect class="node-card" x="{-CARD_W // 2}" y="{-CARD_H // 2}" width="{CARD_W}" height="{CARD_H}" '
-            f'rx="14" filter="url(#card-shadow)"/>'
-            f'<circle cx="-68" cy="0" r="18" fill="{style["accent"]}"/>'
-            f'<text class="node-nr" x="-68" y="4" text-anchor="middle">{_esc(concept["nr"])}</text>'
-            f"{label}</g>"
+        spans = "".join(
+            f'<tspan x="38" y="{CARD_H / 2 + 4.5 + (i - (len(lines) - 1) / 2) * 16:.1f}">{_esc(line)}</tspan>'
+            for i, line in enumerate(lines)
         )
-    parts.append("</g>")
+        parts.append(
+            f'<g class="node" data-node="{cid}" transform="translate({x[cid]},{y[cid] - CARD_H / 2:.1f})" tabindex="0" role="button" '
+            f'aria-label="{_esc(concept["nr"] + " " + concept["short"] + ", Cluster " + concept["clusterLabel"])}">'
+            f'<title>{_esc(concept["title"])}</title>'
+            f'<rect class="node-card" width="{CARD_W}" height="{CARD_H}" rx="8"/>'
+            f'<rect x="6" y="8" width="4" height="{CARD_H - 16}" rx="2" fill="{accent}"/>'
+            f'<text class="node-nr" x="17" y="{CARD_H / 2 + 4.5:.1f}" fill="{accent}">{_esc(concept["nr"])}</text>'
+            f'<text class="node-label">{spans}</text></g>'
+        )
     parts.append("</svg>")
     return "\n".join(parts)
 
 
-def _filters_html(relation_count: int) -> str:
-    counts = Counter(relation["typ"] for relation in load_relations())
-    buttons = [
-        f'<button class="filter-btn" type="button" data-type="all" aria-pressed="true" '
-        f'style="--c:#64748b"><span>Alle</span><span class="filter-count">{relation_count}</span></button>'
-    ]
-    for typ in RELATION_ORDER:
-        info = RELATION_TYPES[typ]
-        buttons.append(
-            f'<button class="filter-btn" type="button" data-type="{typ}" aria-pressed="true" '
-            f'style="--c:{info["color"]}"><span class="swatch swatch-{typ}"></span>'
-            f'<span>{_esc(info["short"])}</span><span class="filter-count">{counts.get(typ, 0)}</span></button>'
+def _concept_button(concept: dict) -> str:
+    accent = CLUSTER_STYLE.get(concept["cluster"], CLUSTER_STYLE["qualitaet"])["accent"]
+    return (
+        f'<button type="button" class="chip" data-node="{concept["id"]}" style="--c:{accent}">'
+        f'<b>{_esc(concept["nr"])}</b> {_esc(concept["short"])}</button>'
+    )
+
+
+def _matrix_html(concepts: list[dict], relations: list[dict]) -> str:
+    """„bedacht in“ als Tabelle: Zeile = Konzept, Spalte = Querschnittsanliegen."""
+    by_id = {c["id"]: c for c in concepts}
+    cells = {(r["to"], r["from"]): r for r in relations if r["type"] == "bedacht_in"}
+    counts = Counter(source for _, source in cells)
+    sources = sorted(counts, key=lambda s: (-counts[s], by_id[s]["nr"]))
+    targets = sorted({target for target, _ in cells}, key=lambda t: by_id[t]["nr"])
+    head = "".join(f'<th scope="col">{_concept_button(by_id[s])}</th>' for s in sources)
+    rows = []
+    for target in targets:
+        row = [f'<th scope="row">{_concept_button(by_id[target])}</th>']
+        for source in sources:
+            relation = cells.get((target, source))
+            if relation is None:
+                row.append("<td></td>")
+                continue
+            label = f'{by_id[source]["short"]} wird bedacht in {by_id[target]["short"]}'
+            row.append(
+                f'<td><button type="button" class="dot" data-edge="{relation["index"]}" '
+                f'aria-label="{_esc(label)}" title="{_esc(relation["why"])}"></button></td>'
+            )
+        rows.append("<tr>" + "".join(row) + "</tr>")
+    return (
+        '<table><thead><tr><th scope="col" class="corner">wird bedacht in</th>'
+        + head + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table>"
+    )
+
+
+def _pairs_html(concepts: list[dict], relations: list[dict], typ: str) -> str:
+    by_id = {c["id"]: c for c in concepts}
+    symbol = "↔" if typ == "spannt" else "→"
+    items = []
+    for r in relations:
+        if r["type"] != typ:
+            continue
+        label = f'{by_id[r["from"]]["short"]} {r["label"]} {by_id[r["to"]]["short"]}'
+        items.append(
+            f'<li>{_concept_button(by_id[r["from"]])}'
+            f'<button type="button" class="link" data-edge="{r["index"]}" aria-label="{_esc(label)}" '
+            f'title="{_esc(r["why"])}">{symbol}</button>{_concept_button(by_id[r["to"]])}</li>'
         )
-    return "\n".join(buttons)
+    return '<ul class="pairs">' + "".join(items) + "</ul>"
 
 
 HTML_TEMPLATE = """<!doctype html>
@@ -428,124 +426,111 @@ HTML_TEMPLATE = """<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inhaltliche Beziehungen – KI-gestützte Softwareentwicklung</title>
   <style>
-    :root {
-      --bg: #f5f3ee; --paper: #ffffff; --ink: #18212f; --muted: #596879;
-      --line: #d9dee7; --shadow: 0 12px 34px rgba(24,33,47,.075);
-      --blue: #2563eb; --teal: #0d9488; --green: #65a30d; --orange: #d97706;
-    }
+    :root { --bg: #eef1f5; --paper: #fff; --ink: #17202e; --muted: #5b6778; --line: #dbe0e8;
+      --blue: #2563eb; --teal: #0f766e; --green: #4d7c0f; --orange: #b45309; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0; color: var(--ink); background: linear-gradient(180deg, #f8f6f1 0%, #eef2f5 100%);
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.5;
-    }
-    .page { max-width: 1560px; margin: 0 auto; padding: 28px 24px 32px; }
-    header { margin-bottom: 18px; }
-    .kicker { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: #8a5a18; font-weight: 700; margin-bottom: 7px; }
-    h1 { font-size: clamp(30px, 4vw, 43px); margin: 0 0 8px; letter-spacing: -.03em; line-height: 1.08; }
-    .lead { color: #52606f; max-width: 950px; margin: 0; font-size: 15px; }
-    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 18px; align-items: start; }
-    .canvas-card, .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
-    .canvas-card { padding: 14px 14px 10px; min-width: 0; }
-    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; padding: 3px 5px 11px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
-    .filter-btn {
-      display: inline-flex; align-items: center; gap: 7px; border: 1px solid #cbd5e1; background: #fff;
-      color: #334155; border-radius: 999px; padding: 6px 11px; font: 600 12.5px/1.2 "Segoe UI", system-ui, sans-serif;
-      cursor: pointer; transition: background .12s, opacity .12s, border-color .12s;
-    }
-    .filter-btn:hover { border-color: #64748b; }
-    .filter-btn[aria-pressed="true"] { background: #f1f5f9; border-color: #94a3b8; color: #0f172a; }
-    .filter-btn[aria-pressed="false"] { opacity: .42; text-decoration: line-through; background: #fff; }
-    .filter-btn .swatch { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid var(--c); }
-    .filter-btn .swatch-bedacht_in { border-top-style: dotted; }
-    .filter-btn .swatch-verstaerkt, .filter-btn .swatch-spannt { border-top-style: dashed; }
-    .filter-count { color: #64748b; font-weight: 600; font-size: 11.5px; background: #f1f5f9; border-radius: 999px; padding: 1px 6px; }
-    .filter-btn[aria-pressed="false"] .filter-count { background: transparent; }
-    .reset-btn {
-      border: 0; background: transparent; color: #64748b; cursor: pointer; font: 600 12.5px "Segoe UI", system-ui, sans-serif;
-      padding: 6px 4px; text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 3px;
-    }
-    .reset-btn:hover { color: #0f172a; }
-    .graph-wrap { border-radius: 14px; overflow: hidden; background: #fbfcfe; border: 1px solid #e8edf4; }
-    .graph-wrap svg { display: block; width: 100%; height: auto; }
-    .hint { color: #66768a; font-size: 12.5px; margin: 10px 5px 2px; }
-    .panel { padding: 22px 22px 24px; min-height: 674px; position: sticky; top: 18px; }
-    .eyebrow { font-size: 11px; letter-spacing: .13em; text-transform: uppercase; color: #7b8797; font-weight: 700; margin-bottom: 6px; }
-    .panel h2 { font-size: 23px; margin: 0 0 8px; letter-spacing: -.025em; line-height: 1.18; }
-    .panel h3 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .11em; color: #6b7a8c; margin: 24px 0 8px; }
-    .panel p { margin: 0 0 10px; }
-    .panel .muted { color: #607085; font-size: 13px; }
-    .open-link { display: inline-block; font-size: 13px; font-weight: 700; color: #8a4b08; text-decoration: none; margin: 4px 0 2px; }
-    .open-link:hover { text-decoration: underline; }
-    .clear-focus { display: block; border: 0; padding: 0; background: transparent; color: #64748b; font: 500 12.5px "Segoe UI", system-ui, sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; margin: 6px 0 0; }
-    .clear-focus:hover { color: #0f172a; }
-    .rel-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
-    .rel-item { border-left: 3px solid var(--c); background: #f8fafc; border-radius: 0 11px 11px 0; padding: 10px 11px 10px 12px; }
-    .rel-item.rel-baut_auf { --c: #2563eb; }
-    .rel-item.rel-bedacht_in { --c: #0d9488; }
-    .rel-item.rel-verstaerkt { --c: #65a30d; }
-    .rel-item.rel-spannt { --c: #d97706; }
-    .rel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 5px; }
-    .type-pill { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
-    .pill-baut_auf { color: #1d4ed8; background: #eaf2ff; }
-    .pill-bedacht_in { color: #0f766e; background: #e3f7f3; }
-    .pill-verstaerkt { color: #4d7c0f; background: #eef8dc; }
-    .pill-spannt { color: #b45309; background: #fff2dc; }
-    .rel-target { border: 0; padding: 0; background: transparent; color: #1e293b; font: 700 13.5px/1.3 "Segoe UI", system-ui, sans-serif; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 3px; }
-    .rel-target:hover { color: #0f172a; text-decoration-color: #0f172a; }
-    .why { color: #526273; font-size: 12.8px; line-height: 1.48; margin: 0; }
-    .empty-state .lead { color: #526273; font-size: 14px; max-width: none; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0 6px; }
-    .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px 10px; }
-    .stat strong { display: block; font-size: 23px; line-height: 1.1; letter-spacing: -.03em; }
-    .stat span { display: block; color: #69788a; font-size: 11px; line-height: 1.25; margin-top: 4px; }
-    .tips { margin: 10px 0 0; padding-left: 18px; color: #526273; font-size: 13px; }
-    .tips li { margin-bottom: 6px; }
-    .endpoint { font-size: 15px; margin: 0 0 5px; }
-    .edge-statement { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 9px 0 12px; }
-    .edge-symbol { font-size: 17px; font-weight: 700; color: #64748b; }
-    .legend-foot { color: #7b8797; font-size: 12px; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e8edf4; }
-    .legend-foot code { font: 12px Consolas, monospace; color: #526273; }
+    body { margin: 0; color: var(--ink); background: var(--bg); font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .page { max-width: 1540px; margin: 0 auto; padding: 24px 20px 40px; }
+    h1 { font-size: 28px; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 4px; }
+    header p { color: var(--muted); margin: 0 0 18px; max-width: 76ch; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+    section, .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+    section { margin-bottom: 16px; }
+    h2 { font-size: 18px; line-height: 1.3; margin: 0; }
+    section > p { color: var(--muted); margin: 2px 0 14px; max-width: 76ch; }
+    .scroll { overflow-x: auto; }
+    .scroll svg { display: block; width: 100%; min-width: 860px; height: auto; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 0; color: var(--muted); font-size: 12.5px; }
+    .legend span::before { content: ""; display: inline-block; width: 4px; height: 12px; border-radius: 2px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+    .chip { border: 0; border-left: 4px solid var(--c); background: none; padding: 2px 6px 2px 8px; text-align: left; line-height: 1.35; font-size: 13px; border-radius: 2px; }
+    .chip b { color: var(--c); font-size: 12px; margin-right: 3px; }
+    .chip:hover { background: #f1f4f8; }
+    .chip.is-selected { background: var(--ink); color: #fff; }
+    .chip.is-selected b { color: #fff; }
+    table { border-collapse: collapse; width: 100%; min-width: 680px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 3px 6px; }
+    th { font-weight: 500; text-align: left; }
+    thead th { vertical-align: bottom; width: 14%; }
+    thead th.corner { width: 30%; color: var(--muted); font-size: 12.5px; }
+    td { text-align: center; }
+    tbody tr:hover { background: #f7f9fb; }
+    .dot { width: 26px; height: 26px; border: 0; background: none; padding: 0; position: relative; }
+    .dot::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--teal); }
+    .dot:hover::after { inset: 5px; }
+    .dot.is-active::after { inset: 4px; background: var(--ink); }
+    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 16px; }
+    .two section { margin: 0; }
+    .pairs { list-style: none; margin: 0; padding: 0; }
+    .pairs li { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; border-bottom: 1px solid var(--line); padding: 4px 0; }
+    .link { border: 0; background: none; font-weight: 700; font-size: 17px; border-radius: 4px; color: var(--c); }
+    .v { --c: var(--green); } .s { --c: var(--orange); }
+    .pairs .chip { justify-self: start; }
+    .link.is-active { background: var(--ink); color: #fff; }
+    .has-focus .is-dim { opacity: .35; }
+    .panel { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+    .panel h2 { margin-bottom: 6px; }
+    .panel h3 { font-size: 14px; margin: 18px 0 6px; }
+    .panel p { margin: 0 0 8px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .panel a { color: var(--blue); }
+    .clear { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 4px 10px; margin: 6px 0; font-size: 13px; }
+    .rels { list-style: none; margin: 0; padding: 0; }
+    .rels li { border-bottom: 1px solid var(--line); padding: 8px 0; }
+    .kind { display: block; font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+    .baut_auf { color: var(--blue); } .bedacht_in { color: var(--teal); }
+    .verstaerkt { color: var(--green); } .spannt { color: var(--orange); }
+    .why { color: var(--muted); font-size: 13px; margin: 4px 0 0 !important; }
     @media (max-width: 1100px) {
-      .layout { grid-template-columns: 1fr; }
-      .panel { position: static; min-height: 0; }
-      .empty-state .stats { max-width: 520px; }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .panel { position: static; max-height: none; }
+      .panel.has-selection { position: sticky; bottom: 0; max-height: 40vh; box-shadow: 0 -6px 18px rgba(23,32,46,.14); }
     }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
   <div class="page">
     <header>
-      <div class="kicker">ICM-Wissensbundle · Beziehungsregister</div>
-      <h1>Konzepte hängen zusammen – aber nicht alle gleich.</h1>
-      <p class="lead">__NODE_COUNT__ Konzepte, __REL_COUNT__ typisierte Beziehungen: Manche Konzepte bauen auf anderen auf, manche sind Querschnittsanliegen, die in vielen anderen bedacht werden müssen. Wieder andere verstärken sich gegenseitig oder stehen in Spannung. Die Pfeile zeigen die Richtung der Aussage; ein Klick auf Knoten oder Kante erklärt sie.</p>
+      <h1>Wie die Konzepte zusammenhängen</h1>
+      <p>__NODE_COUNT__ Konzepte, __REL_COUNT__ Beziehungen, nach Art getrennt. Ein Klick auf ein Konzept hebt es überall hervor und zeigt alle Begründungen.</p>
     </header>
     <div class="layout">
-      <main class="canvas-card">
-        <div class="toolbar">
-          <div class="filters" role="group" aria-label="Beziehungstypen filtern">
-            __FILTERS__
-          </div>
-          <button class="reset-btn" id="reset" type="button">Alles zurücksetzen</button>
+      <main>
+        <section>
+          <h2>Was baut worauf auf?</h2>
+          <p>Links die Grundlagen. Jeder Pfeil zeigt auf das, was ein Konzept voraussetzt.</p>
+          <div class="scroll">__SVG__</div>
+          <div class="legend">__LEGEND__</div>
+        </section>
+        <section>
+          <h2>Was muss überall mitgedacht werden?</h2>
+          <p>Die Spalten sind Querschnittsanliegen. Ein Punkt heißt: beim Konzept dieser Zeile bewusst berücksichtigen.</p>
+          <div class="scroll">__MATRIX__</div>
+        </section>
+        <div class="two">
+          <section class="v">
+            <h2>Was verstärkt sich?</h2>
+            <p>Das linke Konzept macht das rechte wirksamer.</p>
+            __VERSTAERKT__
+          </section>
+          <section class="s">
+            <h2>Wo muss man abwägen?</h2>
+            <p>Spannungen, die keine einfache Regel auflöst.</p>
+            __SPANNT__
+          </section>
         </div>
-        <div class="graph-wrap">
-          __SVG__
-        </div>
-        <p class="hint">Knoten anklicken: ein- und ausgehende Beziehungen mit Begründung. Kante anklicken: einzelne Beziehung. Typen oben ein-/ausblenden.</p>
       </main>
       <aside class="panel" id="panel" aria-live="polite"></aside>
     </div>
   </div>
   <script>
   const DATA = __DATA__;
-  const REL = DATA.relationTypes;
   const concepts = new Map(DATA.concepts.map(c => [c.id, c]));
   const relations = DATA.relations;
-  const ALL_TYPES = Object.keys(REL);
-  const state = { node: null, edge: null, types: new Set(ALL_TYPES) };
-  const svg = document.getElementById('graph');
+  const state = { node: null, edge: null };
   const panel = document.getElementById('panel');
+  const main = document.querySelector('main');
 
   function make(tag, className, text) {
     const node = document.createElement(tag);
@@ -555,214 +540,104 @@ HTML_TEMPLATE = """<!doctype html>
   }
   function conceptButton(id) {
     const c = concepts.get(id);
-    const button = make('button', 'rel-target', c.nr + ' ' + c.short);
+    const button = make('button', 'chip', c.nr + ' ' + c.short);
     button.type = 'button';
-    button.dataset.node = id;
-    button.addEventListener('click', () => selectNode(id));
+    button.style.setProperty('--c', DATA.accents[c.cluster]);
+    button.addEventListener('click', () => select(id, null));
     return button;
   }
-  function clearSelection() {
-    state.node = null;
-    state.edge = null;
-    applyFocus();
-    renderPanel();
-  }
-  function selectNode(id) {
-    state.node = id;
-    state.edge = null;
-    applyFocus();
-    renderPanel();
-  }
-  function selectEdge(index) {
-    state.edge = index;
-    state.node = null;
+  function select(node, edge) {
+    state.node = node;
+    state.edge = edge;
     applyFocus();
     renderPanel();
   }
   function applyFocus() {
-    const hasFocus = state.node !== null || state.edge !== null;
-    svg.classList.toggle('has-focus', hasFocus);
-    const activeNodes = new Set();
-    document.querySelectorAll('.edge-group').forEach(group => {
-      const index = Number(group.dataset.edge);
-      const edge = relations[index];
-      const allowed = state.types.has(edge.type);
-      group.style.display = allowed ? '' : 'none';
-      let related = false;
-      if (allowed) {
-        if (state.edge !== null) related = index === state.edge;
-        else if (state.node !== null) related = edge.from === state.node || edge.to === state.node;
-      }
-      group.classList.toggle('is-active', related);
-      if (related) {
-        activeNodes.add(edge.from);
-        activeNodes.add(edge.to);
-      }
+    const focus = state.node !== null || state.edge !== null;
+    const active = r => state.edge !== null ? r.index === state.edge : r.from === state.node || r.to === state.node;
+    const near = new Set(state.node ? [state.node] : []);
+    if (focus) relations.filter(active).forEach(r => near.add(r.from).add(r.to));
+    main.classList.toggle('has-focus', focus);
+    document.getElementById('graph').classList.toggle('has-focus', focus);
+    main.querySelectorAll('[data-node]').forEach(el => {
+      el.classList.toggle('is-selected', el.dataset.node === state.node);
+      el.classList.toggle('is-dim', focus && !near.has(el.dataset.node));
     });
-    if (hasFocus && state.node !== null) activeNodes.add(state.node);
-    document.querySelectorAll('.node').forEach(node => {
-      const id = node.dataset.node;
-      node.classList.toggle('is-selected', state.node === id);
-      node.classList.toggle('is-neighbor', activeNodes.has(id));
-      node.classList.toggle('is-dim', hasFocus && !activeNodes.has(id));
+    main.querySelectorAll('[data-edge]').forEach(el => {
+      el.classList.toggle('is-active', focus && active(relations[Number(el.dataset.edge)]));
     });
   }
-  function syncFilters() {
-    document.querySelectorAll('.filter-btn').forEach(button => {
-      const type = button.dataset.type;
-      const on = type === 'all' ? state.types.size === ALL_TYPES.length : state.types.has(type);
-      button.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-  function addRelationList(title, items, outgoing) {
-    panel.append(make('h3', '', title + ' (' + items.length + ')'));
-    if (!items.length) {
-      panel.append(make('p', 'muted', 'Keine Beziehung dieses Typs.'));
-      return;
-    }
-    const list = make('ul', 'rel-list');
-    items.forEach(edge => {
-      const item = make('li', 'rel-item rel-' + edge.type);
-      const head = make('div', 'rel-head');
-      head.append(make('span', 'type-pill pill-' + edge.type, outgoing ? edge.label : edge.inverse));
-      head.append(conceptButton(outgoing ? edge.to : edge.from));
-      item.append(head);
-      item.append(make('p', 'why', edge.why));
+  function relationList(items, id) {
+    const list = make('ul', 'rels');
+    items.forEach(r => {
+      const outgoing = r.from === id;
+      const item = make('li');
+      item.append(make('span', 'kind ' + r.type, outgoing ? r.label : r.inverse));
+      item.append(conceptButton(outgoing ? r.to : r.from));
+      item.append(make('p', 'why', r.why));
       list.append(item);
     });
-    panel.append(list);
+    return list;
   }
-  function renderEmptyPanel() {
-    const box = make('div', 'empty-state');
-    box.append(make('div', 'eyebrow', 'Orientierung'));
-    box.append(make('h2', '', 'Konzept oder Kante wählen'));
-    box.append(make('p', 'lead', 'Die Grafik zeigt nicht nur „siehe auch“, sondern die Art der inhaltlichen Abhängigkeit. Wähle einen Knoten für alle ein- und ausgehenden Beziehungen oder eine Kante für eine einzelne Begründung.'));
-    const stats = make('div', 'stats');
-    [['Konzepte', DATA.stats.concepts], ['Beziehungen', DATA.stats.relations], ['Typen', DATA.stats.types]].forEach(pair => {
-      const item = make('div', 'stat');
-      item.append(make('strong', '', pair[1]));
-      item.append(make('span', '', pair[0]));
-      stats.append(item);
-    });
-    box.append(stats);
-    const tips = make('ul', 'tips');
-    DATA.hubs.forEach(hub => {
-      const c = concepts.get(hub.id);
-      const li = make('li');
-      li.append(document.createTextNode('Am häufigsten verknüpft: '));
-      li.append(conceptButton(hub.id));
-      li.append(document.createTextNode(' (' + hub.degree + ')'));
-      tips.append(li);
-    });
-    box.append(tips);
-    const foot = make('p', 'legend-foot');
-    foot.append(document.createTextNode('Register: '));
-    const link = make('a', 'open-link', 'alle Beziehungen als Tabelle');
-    link.href = 'beziehungen.md';
-    foot.append(link);
-    box.append(foot);
-    panel.replaceChildren(box);
+  function link(text, href) {
+    const a = make('a', '', text);
+    a.href = href;
+    const p = make('p');
+    p.append(a);
+    return p;
   }
-  function renderNodePanel(c) {
-    panel.replaceChildren();
-    panel.append(make('div', 'eyebrow', 'Konzept · ' + c.clusterLabel));
-    panel.append(make('h2', '', c.nr + ' ' + c.short));
-    const meta = make('p', 'muted', c.clusterLabel + ' · ' + c.title);
-    panel.append(meta);
-    const link = make('a', 'open-link', 'Konzeptnotiz öffnen ↗');
-    link.href = '../concepts/' + c.file;
-    panel.append(link);
-    const clear = make('button', 'clear-focus', 'Fokus aufheben');
-    clear.type = 'button';
-    clear.addEventListener('click', clearSelection);
-    panel.append(clear);
-    const outgoing = relations.filter(edge => edge.from === c.id);
-    const incoming = relations.filter(edge => edge.to === c.id);
-    addRelationList('Ausgehend', outgoing, true);
-    addRelationList('Eingehend', incoming, false);
-  }
-  function renderEdgePanel(edge) {
-    panel.replaceChildren();
-    panel.append(make('div', 'eyebrow', 'Beziehung · ' + edge.typeLabel));
-    panel.append(make('h2', '', edge.typeLabel));
-    const from = concepts.get(edge.from);
-    const to = concepts.get(edge.to);
-    const fr = make('p', 'endpoint');
-    fr.append(conceptButton(from.id));
-    const statement = make('div', 'edge-statement');
-    statement.append(make('span', 'edge-symbol', edge.type === 'spannt' ? '↔' : '→'));
-    statement.append(make('span', 'type-pill pill-' + edge.type, edge.label));
-    statement.append(conceptButton(to.id));
-    const clear = make('button', 'clear-focus', 'Fokus aufheben');
-    clear.type = 'button';
-    clear.addEventListener('click', clearSelection);
-    panel.append(fr, statement, make('p', 'why', edge.why));
-    panel.append(clear);
-    const links = make('p', 'muted');
-    links.style.marginTop = '14px';
-    links.append(document.createTextNode('Im Register: '));
-    const link = make('a', 'open-link', 'beziehungen.md');
-    link.href = 'beziehungen.md';
-    links.append(link);
-    panel.append(links);
+  function clearButton() {
+    const button = make('button', 'clear', 'Auswahl aufheben');
+    button.type = 'button';
+    button.addEventListener('click', () => select(null, null));
+    return button;
   }
   function renderPanel() {
+    panel.replaceChildren();
+    panel.scrollTop = 0;
+    panel.classList.toggle('has-selection', state.node !== null || state.edge !== null);
     if (state.edge !== null) {
-      renderEdgePanel(relations[state.edge]);
+      const r = relations[state.edge];
+      panel.append(make('h2', '', 'Eine Beziehung'), conceptButton(r.from),
+        make('span', 'kind ' + r.type, r.label), conceptButton(r.to),
+        make('p', 'why', r.why), clearButton(), link('Zum Register', 'beziehungen.md'));
     } else if (state.node !== null) {
-      renderNodePanel(concepts.get(state.node));
+      const c = concepts.get(state.node);
+      panel.append(make('h2', '', c.nr + ' ' + c.short), make('p', 'muted', c.title + ' (' + c.clusterLabel + ')'),
+        link('Konzeptnotiz öffnen', '../concepts/' + c.file), clearButton());
+      [['Von hier aus', r => r.from === c.id], ['Auf dieses Konzept', r => r.to === c.id]].forEach(([title, test]) => {
+        const items = relations.filter(test);
+        panel.append(make('h3', '', title + ' (' + items.length + ')'));
+        panel.append(items.length ? relationList(items, c.id) : make('p', 'muted', 'Keine Beziehung in dieser Richtung.'));
+      });
     } else {
-      renderEmptyPanel();
+      panel.append(make('h2', '', 'Nichts ausgewählt'),
+        make('p', 'muted', 'Wähle ein Konzept, einen Pfeil oder einen Punkt, um die Begründung zu lesen.'),
+        make('h3', '', 'Am häufigsten verknüpft'));
+      DATA.hubs.forEach(hub => {
+        const p = make('p');
+        p.append(conceptButton(hub.id), make('span', 'muted', hub.degree + ' Beziehungen'));
+        panel.append(p);
+      });
+      panel.append(link('Alle Beziehungen als Tabelle', 'beziehungen.md'));
     }
   }
 
-  document.querySelectorAll('.node').forEach(node => {
-    const id = node.dataset.node;
-    node.addEventListener('click', event => {
-      event.stopPropagation();
-      selectNode(id);
-    });
+  main.addEventListener('click', event => {
+    const el = event.target.closest('[data-node], [data-edge]');
+    if (!el) return;
+    if (el.dataset.node) select(el.dataset.node, null);
+    else select(null, Number(el.dataset.edge));
+  });
+  main.querySelectorAll('.node').forEach(node => {
     node.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
-        selectNode(id);
+        select(node.dataset.node, null);
       }
     });
   });
-  document.querySelectorAll('.edge-group').forEach(group => {
-    const index = Number(group.dataset.edge);
-    group.addEventListener('click', event => {
-      event.stopPropagation();
-      selectEdge(index);
-    });
-  });
-  svg.addEventListener('click', event => {
-    if (event.target === svg || event.target.classList.contains('cluster-bg')) clearSelection();
-  });
-  document.querySelectorAll('.filter-btn').forEach(button => {
-    button.addEventListener('click', () => {
-      const type = button.dataset.type;
-      if (type === 'all') {
-        state.types = new Set(ALL_TYPES);
-      } else {
-        if (state.types.has(type)) state.types.delete(type);
-        else state.types.add(type);
-        if (!state.types.size) state.types.add(type);
-      }
-      syncFilters();
-      applyFocus();
-    });
-  });
-  document.getElementById('reset').addEventListener('click', () => {
-    state.node = null;
-    state.edge = null;
-    state.types = new Set(ALL_TYPES);
-    syncFilters();
-    applyFocus();
-    renderPanel();
-  });
-  syncFilters();
-  applyFocus();
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') select(null, null); });
   renderPanel();
   </script>
 </body>
@@ -773,7 +648,6 @@ HTML_TEMPLATE = """<!doctype html>
 def render_relations_html() -> str:
     concepts = _concept_payload()
     relations = _relation_payload()
-    counts = Counter(relation["type"] for relation in relations)
     degrees = Counter()
     for relation in relations:
         degrees[relation["from"]] += 1
@@ -785,17 +659,27 @@ def render_relations_html() -> str:
     data = {
         "concepts": concepts,
         "relations": relations,
-        "relationTypes": RELATION_TYPES,
-        "stats": {"concepts": len(concepts), "relations": len(relations), "types": len(RELATION_ORDER)},
+        "accents": {key: style["accent"] for key, style in CLUSTER_STYLE.items()},
         "hubs": hubs,
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    svg = render_relations_svg()
-    page = HTML_TEMPLATE.replace("__SVG__", svg)
-    page = page.replace("__FILTERS__", _filters_html(len(relations)))
-    page = page.replace("__DATA__", payload)
-    page = page.replace("__NODE_COUNT__", str(len(concepts)))
-    page = page.replace("__REL_COUNT__", str(len(relations)))
+    legend = "".join(
+        f'<span style="--c:{style["accent"]}">{_esc(style["label"])}</span>'
+        for style in CLUSTER_STYLE.values()
+    )
+    replacements = {
+        "__SVG__": render_relations_svg(),
+        "__LEGEND__": legend,
+        "__MATRIX__": _matrix_html(concepts, relations),
+        "__VERSTAERKT__": _pairs_html(concepts, relations, "verstaerkt"),
+        "__SPANNT__": _pairs_html(concepts, relations, "spannt"),
+        "__NODE_COUNT__": str(len(concepts)),
+        "__REL_COUNT__": str(len(relations)),
+        "__DATA__": payload,
+    }
+    page = HTML_TEMPLATE
+    for marker, value in replacements.items():
+        page = page.replace(marker, value)
     return page
 
 
